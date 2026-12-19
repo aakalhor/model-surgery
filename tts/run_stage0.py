@@ -13,6 +13,7 @@ SUMMARY = ART / "stage0_summary.json"
 DETAIL = ART / "stage0_detail.json"
 GRAD_ROWS = ART / "grad_rows_rows.npz"
 OUT = Path(__file__).resolve().parent / "out" / "stage0"
+GRAD_STEPS, GRAD_LR = 300, 1e-3  # lr from the dev-loss sweep (grad_sweep); 1e-2 is not reproducible on GPU
 
 
 def _store(key, value, detail=None):
@@ -74,14 +75,31 @@ def main(step):
         _store("closed_form/fit", {"lam": fit["lam"], "loo_cos": fit["loo_cos"]})
         _eval_both("closed_form", closed_form_system(base))
     elif step == "grad_train":
-        from tts.baselines.closed_form import TARGETS
-        from tts.baselines.grad_rows import grad_rows_system
-        sysm, hist = grad_rows_system(load_base(), steps=300, lr=1e-2, seed=0)
-        st = sysm.base.model_state()
-        np.savez(GRAD_ROWS, **{f"{n}|{s}": st[n][sysm.base.vocab[s]] for n in sysm.base.table_names for s in TARGETS})
-        _store("grad_rows/train", {"steps": 300, "lr": 1e-2, "loss_first": hist[0], "loss_last": hist[-1]},
-               {"hist": hist})
-        print("grad_rows loss", hist[0], "->", hist[-1])
+        # resumable: each call runs at most 50 optimizer steps (keeps every call under 10 minutes)
+        from tts.baselines.closed_form import TARGETS, closed_form_system
+        from tts.baselines.grad_rows import ctc_items, fit_rows
+        base = load_base()
+        cf = closed_form_system(base)
+        rows = [cf.base.vocab[t] for t in TARGETS]
+        state, hist = fit_rows(cf.base, ctc_items(cf, "ctc"), rows, "ctc", steps=GRAD_STEPS, lr=GRAD_LR, seed=0,
+                               ckpt=ART.parent / "out" / "grad_rows_ckpt.pt", chunk=50)
+        print("grad_rows progress", len(hist) - 1, "/", GRAD_STEPS, "loss", round(hist[0], 4), "->", round(hist[-1], 4))
+        if len(hist) == GRAD_STEPS + 1:
+            np.savez(GRAD_ROWS, **{f"{n}|{t}": state[n][cf.base.vocab[t]] for n in base.table_names for t in TARGETS})
+            _store("grad_rows/train", {"steps": GRAD_STEPS, "lr": GRAD_LR, "loss_first": hist[0], "loss_last": hist[-1],
+                                       "loss_min": min(hist)}, {"hist": hist})
+            print("grad_rows DONE")
+    elif step == "grad_sweep":
+        from tts.baselines.closed_form import TARGETS, closed_form_system
+        from tts.baselines.grad_rows import ctc_items, fit_rows
+        base = load_base()
+        cf = closed_form_system(base)
+        items = ctc_items(cf, "ctc")
+        for lr in (float(x) for x in sys.argv[2:]):
+            _, hist = fit_rows(cf.base, items, [cf.base.vocab[t] for t in TARGETS], "ctc", steps=40, lr=lr, seed=0)
+            tail = float(np.mean(hist[-10:]))
+            _store(f"grad_rows/sweep/{lr:g}", {"loss_first": hist[0], "loss_last10_mean": tail}, {"hist": hist})
+            print("sweep", lr, round(hist[0], 4), "->", round(tail, 4))
     elif step == "grad_rows":
         _eval_both("grad_rows", _grad_rows_system(load_base()))
     elif step == "summary":
@@ -95,7 +113,7 @@ def main(step):
         checks = {
             "real_below_naive": s["real/whisper"]["cer_test"] < s["naive/whisper"]["cer_test"],
             "all_en_ok": all(s[f"{r}/{k}"]["en_ok"] for r in rows[1:] for k in ("whisper", "ctc")),
-            "pairs_60_trials": all(len(json.loads(DETAIL.read_text(encoding="utf-8"))[f"{r}/whisper"]
+            "pairs_scored": all(len(json.loads(DETAIL.read_text(encoding="utf-8"))[f"{r}/whisper"]
                                        ["pairs_acc_by_contrast"]) > 0 for r in rows[1:]),
         }
         _store("checks", checks)

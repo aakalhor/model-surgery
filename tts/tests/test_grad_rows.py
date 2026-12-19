@@ -44,3 +44,26 @@ def test_english_sanity(base):
     _, hist = fit_rows(broken, items, rows, "en", steps=50, lr=1e-2, seed=0)
     print("english loss step0", hist[0], "step50", hist[-1])
     assert hist[-1] < hist[0]
+
+
+def test_resume_matches_single_run(base, tmp_path):
+    items = ctc_items(base, "ctc")[:1]
+    rows = [base.vocab["x"]]
+    one, h1 = fit_rows(base, items, rows, "ctc", steps=4, lr=1e-3, seed=0)
+    ck = tmp_path / "ck.pt"
+    _, ha = fit_rows(base, items, rows, "ctc", steps=4, lr=1e-3, seed=0, ckpt=ck, chunk=2)
+    assert len(ha) == 2  # losses before step 1 and step 2
+    two, hb = fit_rows(base, items, rows, "ctc", steps=4, lr=1e-3, seed=0, ckpt=ck, chunk=2)
+    assert len(hb) == 5
+    for k in base.table_names:
+        assert np.array_equal(one[k], two[k]), k
+
+
+def test_training_is_deterministic(base):
+    items = ctc_items(base, "ctc")[:1]
+    rows = [base.vocab["x"]]
+    a, ha = fit_rows(base, items, rows, "ctc", steps=3, lr=1e-3, seed=0)
+    b, hb = fit_rows(base, items, rows, "ctc", steps=3, lr=1e-3, seed=0)
+    assert ha == hb
+    for k in base.table_names:
+        assert np.array_equal(a[k], b[k]), k

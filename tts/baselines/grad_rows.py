@@ -70,15 +70,20 @@ def _loss(base, proc, model, tokens, text, kind):
     x = to16k_torch(audio)
     x = (x - x.mean()) / torch.sqrt(x.var() + 1e-7)
     logp = model(x[None]).logits.log_softmax(-1)[0]  # T x V
-    tgt = torch.tensor(_targets(proc, text, kind), device=logp.device)
+    logp = logp.float().cpu()  # CUDA ctc_loss backward is non-deterministic; the CPU one is not
+    tgt = torch.tensor(_targets(proc, text, kind))
     return F.ctc_loss(logp[:, None], tgt[None], torch.tensor([logp.shape[0]]), torch.tensor([len(tgt)]),
                       blank=proc.tokenizer.pad_token_id, zero_infinity=True)
 
 
 def fit_rows(base: Base, items, rows: list[int], kind: str = "ctc", steps: int = 300, lr: float = 1e-2,
-             seed: int = 0):
-    """Fit only `rows` of both token tables. Returns (numpy state, per-step mean loss)."""
+             seed: int = 0, ckpt=None, chunk: int | None = None):
+    """Fit only `rows` of both token tables. Returns (numpy state, per-step loss history).
+    With `ckpt` (a path) and `chunk`, runs at most `chunk` optimizer steps per call and resumes from the
+    checkpoint; the run is finished when len(history) == steps + 1."""
     torch.manual_seed(seed)
+    prev_det = torch.are_deterministic_algorithms_enabled()
+    torch.use_deterministic_algorithms(True, warn_only=True)  # the vocoder's reflection-pad backward has no deterministic CUDA kernel
     proc, model = _ctc(kind)
     for p in model.parameters():
         p.requires_grad_(False)
@@ -93,8 +98,18 @@ def fit_rows(base: Base, items, rows: list[int], kind: str = "ctc", steps: int =
     opt = torch.optim.Adam(tables, lr=lr)
     idx = torch.tensor(rows, device=tables[0].device)
     hist = []
+    from pathlib import Path as _P
+    if ckpt is not None and _P(ckpt).exists():
+        ck = torch.load(ckpt, map_location=tables[0].device, weights_only=True)
+        with torch.no_grad():
+            for t, saved in zip(tables, ck["tables"]):
+                t.copy_(saved)
+        opt.load_state_dict(ck["opt"])
+        hist = list(ck["hist"])
+    budget = chunk if chunk is not None else steps + 1
+    done_steps = 0
     try:
-        for _ in range(steps + 1):
+        while len(hist) < steps + 1:
             opt.zero_grad()
             total = 0.0
             for toks, text in items:
@@ -103,6 +118,9 @@ def fit_rows(base: Base, items, rows: list[int], kind: str = "ctc", steps: int =
                 total += float(loss.detach())
             hist.append(total)
             if len(hist) == steps + 1:
+                break
+            if done_steps >= budget:
+                hist.pop()  # this loss is recomputed after resuming, before the next step
                 break
             for t in tables:  # only the chosen rows may move
                 mask = torch.ones(t.shape[0], dtype=torch.bool, device=t.device)
@@ -114,7 +132,11 @@ def fit_rows(base: Base, items, rows: list[int], kind: str = "ctc", steps: int =
                     mask = torch.ones(t.shape[0], dtype=torch.bool, device=t.device)
                     mask[idx] = False
                     t[mask] = k[mask]
+            done_steps += 1
     finally:
+        torch.use_deterministic_algorithms(prev_det)
+        if ckpt is not None:
+            torch.save({"tables": [t.detach().clone() for t in tables], "opt": opt.state_dict(), "hist": hist}, ckpt)
         for t in tables:
             t.requires_grad_(False)
     state = base.model_state()
