@@ -1,5 +1,5 @@
 # Datasets are downloaded by the scripts, never committed (licenses differ per dataset)
-data/
+/data/
 
 # Dataset images and arrays copied into editor workspaces
 spike/**/examples/
