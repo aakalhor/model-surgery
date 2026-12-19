@@ -1,0 +1,63 @@
+import numpy as np
+import pytest
+
+from tts.baselines.closed_form import FEATURES, closed_form_fit, closed_form_system
+from tts.baselines.naive import naive_system
+from tts.inventory import PERSIAN_PHONEMES, split_ipa
+from tts.kokoro_io import load_base
+
+
+@pytest.fixture(scope="module")
+def base():
+    return load_base()
+
+
+def test_naive_cannot_tell_x_from_k(base):
+    m = naive_system(base).phoneme_map
+    assert m(split_ipa("xɒr")) == m(split_ipa("kɒr"))
+
+
+def test_naive_maps_every_persian_symbol(base):
+    m = naive_system(base).phoneme_map
+    for s in PERSIAN_PHONEMES + (" ", ".", ",", "?", "!"):
+        assert m([s]), s
+
+
+def test_naive_uses_ipa_g(base):
+    m = naive_system(base).phoneme_map
+    assert m(["g"]) == [base.vocab["ɡ"]]
+
+
+def test_features_cover_persian_and_used_english():
+    import json
+    used = [r["symbol"] for r in json.load(open("tts/artifacts/row_audit.json", encoding="utf-8"))
+            if r["english_count"] > 0]
+    phon = [s for s in used if s not in " ,.?!ˈˌː̩"]
+    assert set(phon) <= set(FEATURES)
+    assert {"x", "ɢ", "r"} <= set(FEATURES)
+
+
+def test_closed_form_keeps_english_rows(base):
+    import json
+    used = {r["index"] for r in json.load(open("tts/artifacts/row_audit.json", encoding="utf-8"))
+            if r["english_count"] > 0}
+    s = closed_form_system(base)
+    a, b = base.model_state(), s.base.model_state()
+    for name in base.table_names:
+        for i in used:
+            assert np.array_equal(a[name][i], b[name][i])
+
+
+def test_closed_form_x_differs_from_k(base):
+    s = closed_form_system(base)
+    st = s.base.model_state()
+    te = base.table_names[1]
+    assert not np.allclose(st[te][base.vocab["x"]], st[te][base.vocab["k"]])
+    m = s.phoneme_map
+    assert m(split_ipa("xɒr")) != m(split_ipa("kɒr"))
+
+
+def test_closed_form_loo_positive(base):
+    fit = closed_form_fit(base)
+    print("lambda", fit["lam"], "LOO cosine", fit["loo_cos"])
+    assert fit["loo_cos"] > 0
