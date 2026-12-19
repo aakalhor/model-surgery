@@ -1,0 +1,144 @@
+{
+ "runs": {
+  "a": {
+   "cer_whisper": 0.13571023619898878,
+   "cer_ctc": 0.20082959094918895,
+   "pairs_whisper": 0.6724137931034483,
+   "pairs_ctc": 0.7586206896551724,
+   "pairs_by_contrast_whisper": {
+    "x/k": 0.625,
+    "x/h": 0.5,
+    "ɢ/g": 0.5,
+    "ɢ/k": 0.75,
+    "x/ɢ": 0.5,
+    "ʔ/none": 0.5,
+    "ɾ/l": 0.8333333333333334,
+    "ɒ/æ": 0.5,
+    "i/e": 1.0,
+    "o/u": 0.75,
+    "o/ɒ": 1.0,
+    "ʃ/s": 1.0,
+    "ʒ/dʒ": 1.0
+   },
+   "en_ok": true,
+   "grid_2x2": {
+    "naive_map|closed_form_weights": 0.22652762827636344,
+    "naive_map|editor_weights": 0.2260262205916848,
+    "editor_map|editor_weights": 0.13571023619898878,
+    "editor_map|closed_form_weights": 0.18203179506683628
+   },
+   "audit": [],
+   "deterministic": true,
+   "english_rows_changed": 0,
+   "asr_calls": 30
+  },
+  "b": {
+   "cer_whisper": 0.10634711474037818,
+   "cer_ctc": 0.17970830042259564,
+   "pairs_whisper": 0.6206896551724138,
+   "pairs_ctc": 0.7758620689655172,
+   "pairs_by_contrast_whisper": {
+    "x/k": 0.625,
+    "x/h": 0.3333333333333333,
+    "ɢ/g": 0.5,
+    "ɢ/k": 0.5,
+    "x/ɢ": 1.0,
+    "ʔ/none": 0.25,
+    "ɾ/l": 0.8333333333333334,
+    "ɒ/æ": 0.6666666666666666,
+    "i/e": 0.75,
+    "o/u": 0.75,
+    "o/ɒ": 0.5,
+    "ʃ/s": 1.0,
+    "ʒ/dʒ": 0.5
+   },
+   "en_ok": true,
+   "grid_2x2": {
+    "naive_map|closed_form_weights": 0.22652762827636344,
+    "naive_map|editor_weights": 0.22652762827636344,
+    "editor_map|editor_weights": 0.10634711474037818,
+    "editor_map|closed_form_weights": 0.20383312665169273
+   },
+   "audit": [],
+   "deterministic": true,
+   "english_rows_changed": 0,
+   "asr_calls": 27
+  },
+  "c": {
+   "cer_whisper": 0.16038103199574225,
+   "cer_ctc": 0.18505290853749984,
+   "pairs_whisper": 0.6379310344827587,
+   "pairs_ctc": 0.7758620689655172,
+   "pairs_by_contrast_whisper": {
+    "x/k": 0.75,
+    "x/h": 0.5,
+    "ɢ/g": 0.5,
+    "ɢ/k": 0.5,
+    "x/ɢ": 1.0,
+    "ʔ/none": 0.5,
+    "ɾ/l": 0.6666666666666666,
+    "ɒ/æ": 0.5,
+    "i/e": 0.75,
+    "o/u": 0.75,
+    "o/ɒ": 0.5,
+    "ʃ/s": 1.0,
+    "ʒ/dʒ": 0.5
+   },
+   "en_ok": true,
+   "grid_2x2": {
+    "naive_map|closed_form_weights": 0.22652762827636344,
+    "naive_map|editor_weights": 0.2260262205916848,
+    "editor_map|editor_weights": 0.16038103199574225,
+    "editor_map|closed_form_weights": 0.18609132445394466
+   },
+   "audit": [],
+   "deterministic": true,
+   "english_rows_changed": 0,
+   "asr_calls": 26
+  }
+ },
+ "baselines": {
+  "naive": {
+   "cer_whisper": 0.22652762827636344,
+   "cer_ctc": 0.30243270748109025
+  },
+  "as_is": {
+   "cer_whisper": 0.23145275309853708,
+   "cer_ctc": 0.2979340138199444
+  },
+  "closed_form": {
+   "cer_whisper": 0.22923767876049808,
+   "cer_ctc": 0.2957797000301513
+  },
+  "grad_rows": {
+   "cer_whisper": 0.23120526529665011,
+   "cer_ctc": 0.2974138601368061
+  }
+ },
+ "real": {
+  "cer_whisper": 0.04563819308294649,
+  "cer_ctc": 0.04696184427736717
+ },
+ "fable_mean": {
+  "cer_whisper": 0.13414612764503642,
+  "cer_whisper_min_max": [
+   0.10634711474037818,
+   0.16038103199574225
+  ],
+  "cer_ctc": 0.18853026663642813,
+  "cer_ctc_min_max": [
+   0.17970830042259564,
+   0.20082959094918895
+  ]
+ },
+ "success_bars": {
+  "clearly_below_naive": true,
+  "below_closed_form": true,
+  "at_least_grad_rows": true,
+  "pairs_above_chance_every_built_sound": {
+   "ɢ": false,
+   "x (trained row, see correction)": false
+  },
+  "english_held": true
+ }
+}

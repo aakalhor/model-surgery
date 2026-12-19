@@ -36,3 +36,11 @@ tts/**/*.npz
 tts/**/*.pth
 tts/editor_ws*/weights/
 tts/editor_ws_s1_pytest/
+# editor workspaces: keep what the editor wrote; template copies, dev audio and renders are rebuilt by make_ws
+tts/editor_ws*/dev/
+tts/editor_ws*/english/
+tts/editor_ws*/kokoro019/
+tts/editor_ws*/tools/
+tts/editor_ws*/**/*.png
+tts/editor_ws*/persian_sound_guide.md
+tts/editor_ws*/row_audit.json

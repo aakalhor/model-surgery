@@ -105,6 +105,50 @@ def main(step):
             print("sweep", lr, round(hist[0], 4), "->", round(tail, 4))
     elif step == "grad_rows":
         _eval_both("grad_rows", _grad_rows_system(load_base()))
+    elif step == "stage1":
+        runs = {r: json.loads((ART / f"edit_results_editor_ws_s1_{r}.json").read_text(encoding="utf-8")) for r in "abc"}
+        s0 = json.loads(SUMMARY.read_text(encoding="utf-8"))
+        out = {"runs": {}, "baselines": {}}
+        for r, d in runs.items():
+            P = d["parts"]
+            out["runs"][r] = {"cer_whisper": P["whisper"]["cer_test"], "cer_ctc": P["ctc"]["cer_test"],
+                              "pairs_whisper": P["whisper"]["pairs_acc"], "pairs_ctc": P["ctc"]["pairs_acc"],
+                              "pairs_by_contrast_whisper": P["whisper"]["pairs_acc_by_contrast"],
+                              "en_ok": P["whisper"]["en_ok"] and P["ctc"]["en_ok"], "grid_2x2": d["grid_2x2"],
+                              "audit": d["audit"], "deterministic": d["deterministic"],
+                              "english_rows_changed": d["english_rows_changed"], "asr_calls": d["asr_calls"]}
+        for b in ("naive", "as_is", "closed_form", "grad_rows"):
+            out["baselines"][b] = {"cer_whisper": s0[f"{b}/whisper"]["cer_test"], "cer_ctc": s0[f"{b}/ctc"]["cer_test"]}
+        out["real"] = {"cer_whisper": s0["real/whisper"]["cer_test"], "cer_ctc": s0["real/ctc"]["cer_test"]}
+        cw = np.array([v["cer_whisper"] for v in out["runs"].values()])
+        cc = np.array([v["cer_ctc"] for v in out["runs"].values()])
+        out["fable_mean"] = {"cer_whisper": float(cw.mean()), "cer_whisper_min_max": [float(cw.min()), float(cw.max())],
+                             "cer_ctc": float(cc.mean()), "cer_ctc_min_max": [float(cc.min()), float(cc.max())]}
+        B = out["baselines"]
+        built = {"ɢ": ["ɢ/g", "ɢ/k"], "x (trained row, see correction)": ["x/k", "x/h"]}
+        pair_ok = {snd: all(np.mean([out["runs"][r]["pairs_by_contrast_whisper"][c] for r in "abc"]) > 0.5 for c in cs)
+                   for snd, cs in built.items()}
+        out["success_bars"] = {
+            "clearly_below_naive": bool(cw.max() < B["naive"]["cer_whisper"] - 0.03),
+            "below_closed_form": bool(cw.max() < B["closed_form"]["cer_whisper"]),
+            "at_least_grad_rows": bool(cw.max() <= B["grad_rows"]["cer_whisper"]),
+            "pairs_above_chance_every_built_sound": pair_ok,
+            "english_held": all(v["en_ok"] for v in out["runs"].values()),
+        }
+        (ART / "stage1_summary.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(json.dumps({"fable_mean": out["fable_mean"], "success_bars": out["success_bars"]}, ensure_ascii=False, indent=1))
+    elif step == "rating":
+        from tts.baselines.closed_form import closed_form_system
+        from tts.baselines.naive import naive_system
+        from tts.kokoro_io import build_from_state
+        from tts.rating_sheet import build_rating_sheet
+        from tts.score_edit import _load_edit
+        from tts.system import System
+        base = load_base()
+        best = sys.argv[2]
+        st, voc, pm = _load_edit(Path(__file__).resolve().parent / f"editor_ws_s1_{best}" / "edit.py")(base.model_state(), dict(base.vocab))
+        fable = System(f"fable_{best}", build_from_state(base, st, voc), pm)
+        print(build_rating_sheet([naive_system(base), closed_form_system(base), _grad_rows_system(base), fable]))
     elif step == "summary":
         s = json.loads(SUMMARY.read_text(encoding="utf-8"))
         rows = ["real", "naive", "as_is", "closed_form", "grad_rows"]
