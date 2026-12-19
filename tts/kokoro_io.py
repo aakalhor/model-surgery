@@ -5,7 +5,6 @@ bert, bert_encoder, predictor, decoder, text_encoder.
 """
 from __future__ import annotations
 
-import copy
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -88,9 +87,38 @@ def n_rows(vocab: dict[str, int]) -> int:
     return max(vocab.values()) + 1
 
 
+def _new_model(device: str):
+    """Kokoro v0.19 architecture with untrained weights (build_model minus the weight loading).
+    Used instead of deepcopy: weight_norm keeps non-leaf tensors that cannot be deep-copied."""
+    import json
+
+    from munch import Munch
+
+    from tts.kokoro019.istftnet import Decoder
+    from tts.kokoro019.models import ProsodyPredictor, TextEncoder, recursive_munch
+    from tts.kokoro019.plbert import load_plbert
+
+    args = recursive_munch(json.loads((Path(__file__).resolve().parent / "kokoro019" / "config.json").read_text()))
+    decoder = Decoder(dim_in=args.hidden_dim, style_dim=args.style_dim, dim_out=args.n_mels,
+                      resblock_kernel_sizes=args.decoder.resblock_kernel_sizes,
+                      upsample_rates=args.decoder.upsample_rates,
+                      upsample_initial_channel=args.decoder.upsample_initial_channel,
+                      resblock_dilation_sizes=args.decoder.resblock_dilation_sizes,
+                      upsample_kernel_sizes=args.decoder.upsample_kernel_sizes,
+                      gen_istft_n_fft=args.decoder.gen_istft_n_fft, gen_istft_hop_size=args.decoder.gen_istft_hop_size)
+    text_encoder = TextEncoder(channels=args.hidden_dim, kernel_size=5, depth=args.n_layer, n_symbols=args.n_token)
+    predictor = ProsodyPredictor(style_dim=args.style_dim, d_hid=args.hidden_dim, nlayers=args.n_layer,
+                                 max_dur=args.max_dur, dropout=args.dropout)
+    bert = load_plbert()
+    bert_encoder = nn.Linear(bert.config.hidden_size, args.hidden_dim)
+    return Munch(bert=bert.to(device).eval(), bert_encoder=bert_encoder.to(device).eval(),
+                 predictor=predictor.to(device).eval(), decoder=decoder.to(device).eval(),
+                 text_encoder=text_encoder.to(device).eval())
+
+
 def build_from_state(base: Base, state: dict, vocab: dict[str, int]) -> Base:
-    """A new Base whose weights are `state`; token tables grow to len(vocab) if needed."""
-    model = copy.deepcopy(base.model)
+    """A new Base whose weights are `state`; token tables grow to n_rows(vocab) if needed."""
+    model = _new_model(base.device)
     n = n_rows(vocab)
     bert_emb = model["bert"].embeddings.word_embeddings
     if bert_emb.num_embeddings != n:
