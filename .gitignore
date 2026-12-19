@@ -30,3 +30,8 @@ spike/**/view/
 spike/**/viz_mnist.png
 spike/**/edited_weights.npz
 .superpowers/
+tts/out/
+tts/**/*.wav
+tts/**/*.npz
+tts/**/*.pth
+tts/editor_ws*/weights/
