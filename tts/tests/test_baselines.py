@@ -110,3 +110,15 @@ def test_rule_map_vowels_and_final_stress():
     got = s.phoneme_map(["ʔ", "k", "e", "t", "ɒ", "b", " ", "x", "o", "b", "."])
     want = [v[c] for c in ["k", "ɛ", "t", "ˈ", "ɑ", "b", " ", "k", "ˈ", "ɔ", "b", "."]]
     assert got == want
+
+
+def test_closed_form_map_is_naive_plus_own_rows():
+    """Baselines 2/3 = the naive map (ʔ dropped, e→ɛ, ...) with their own rows for x, ɢ, r."""
+    from tts.baselines.closed_form import closed_form_system
+    from tts.baselines.naive import naive_system
+    from tts.kokoro_io import load_base
+    b = load_base()
+    cf, nv = closed_form_system(b), naive_system(b)
+    v = b.vocab
+    assert cf.phoneme_map(["ʔ", "æ", "x", "ɢ", "r"]) == [v["æ"], v["x"], v["ɢ"], v["r"]]
+    assert cf.phoneme_map(["k", "æ", "l", " ", "b"]) == nv.phoneme_map(["k", "æ", "l", " ", "b"])

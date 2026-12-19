@@ -8,10 +8,15 @@ from tts.system import System
 NAIVE_FALLBACK = {"x": "k", "ɢ": "ɡ", "g": "ɡ", "ʔ": "", "r": "ɹ", "ɾ": "ɹ", "ɒ": "ɑ", "e": "ɛ", "o": "ɔ"}
 
 
-def naive_system(base: Base) -> System:
-    m = make_map(base, NAIVE_FALLBACK)
+def naive_map(base: Base, own_rows: dict[str, int] | None = None):
+    """The naive map; baselines 2 and 3 reuse it with their own rows for the sounds they build."""
+    m = make_map(base, NAIVE_FALLBACK, own_rows)
     # spec §7.3: the naive map drops ʔ; ʔ is English-used, so the fallback above never reaches it
-    return System("naive", base, lambda ipa: m([p for p in ipa if p != "ʔ"]))
+    return lambda ipa: m([p for p in ipa if p != "ʔ"])
+
+
+def naive_system(base: Base) -> System:
+    return System("naive", base, naive_map(base))
 
 
 VOWELS = ("æ", "e", "o", "ɒ", "i", "u")

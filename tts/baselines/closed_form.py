@@ -109,4 +109,5 @@ def closed_form_system(base: Base) -> System:
             state[name][base.vocab[s]] = v.astype(state[name].dtype)
     new = build_from_state(base, state, base.vocab)
     own = {s: base.vocab[s] for s in TARGETS}
-    return System("closed_form", new, make_map(new, {"g": "ɡ"}, own))
+    from tts.baselines.naive import naive_map
+    return System("closed_form", new, naive_map(new, own))

@@ -52,7 +52,8 @@ def _grad_rows_system(base):
             for s in TARGETS:
                 state[name][cf.base.vocab[s]] = z[f"{name}|{s}"]
     new = build_from_state(cf.base, state, cf.base.vocab)
-    return System("grad_rows", new, make_map(new, {"g": "ɡ"}, {s: new.vocab[s] for s in TARGETS}))
+    from tts.baselines.naive import naive_map
+    return System("grad_rows", new, naive_map(new, {s: new.vocab[s] for s in TARGETS}))
 
 
 def main(step):

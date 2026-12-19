@@ -175,4 +175,5 @@ def _rebind(cf: System, new_base: Base):
     from tts.baselines.closed_form import TARGETS
     from tts.baselines.common import make_map
 
-    return make_map(new_base, {"g": "ɡ"}, {s: new_base.vocab[s] for s in TARGETS})
+    from tts.baselines.naive import naive_map
+    return naive_map(new_base, {s: new_base.vocab[s] for s in TARGETS})
