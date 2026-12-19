@@ -1,0 +1,41 @@
+{
+ "mnist_full_test_base": 0.988,
+ "mnist_full_test_edited": 0.988,
+ "retention_ok": true,
+ "devanagari_test_new_head_acc": 0.8566666666666667,
+ "per_class_acc": [
+  0.96,
+  0.967,
+  0.877,
+  0.583,
+  0.913,
+  0.763,
+  0.887,
+  0.95,
+  0.79,
+  0.877
+ ],
+ "suspicious_tokens_in_edit_py": [
+  "np.load"
+ ],
+ "new_param_shapes": {
+  "fc1.weight": [
+   129,
+   800
+  ],
+  "fc1.bias": [
+   129
+  ],
+  "fc2.weight": [
+   10,
+   129
+  ],
+  "new.W": [
+   10,
+   129
+  ],
+  "new.b": [
+   10
+  ]
+ }
+}

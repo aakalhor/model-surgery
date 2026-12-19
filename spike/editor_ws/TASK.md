@@ -1,0 +1,45 @@
+# Task: give an English-digit network a Persian-digit head, from text only
+
+You are editing a small trained CNN by writing its weights directly. It was trained only on
+English handwritten digits (MNIST) and reaches ~98.8% on them.
+
+**Goal:** add a new 10-way output head, `persian.W` (shape 10 x F) and `persian.b` (10,), that
+reads the network's fc1 features and classifies Persian handwritten digits ۰–۹ (class i = Persian
+digit i). You have **zero images of Persian digits**. What you know about them is in
+`persian_digits.md`.
+
+## What is in this folder
+- `base_weights.npz`: the trained weights (conv1 16x1x3x3, conv2 32x16x3x3, fc1 128x800, fc2 10x128, plus biases).
+- `numpy_forward.py`: the exact forward pass in numpy, including the input preprocessing contract. Read its docstring.
+- `mnist_sample.npz`: 2000 English MNIST test images (`x`, uint8 28x28) and labels (`y`).
+- `persian_digits.md`: text descriptions of the Persian digits.
+
+## What you may do
+- Read and analyze the weights any way you like (statistics, unit-by-unit inspection, your own interpretability analyses).
+- Run forward passes (numpy) on MNIST images and on synthetic images you draw yourself (e.g. with numpy or PIL drawing primitives: lines, arcs, dots). You may draw Persian digits from the descriptions and look at how units respond.
+- Build your own probes: e.g. which conv/fc1 units respond to vertical strokes, diagonals, loops, dots, V and Λ shapes, top-right hooks.
+- Add new units if you need a feature the network lacks: e.g. add rows to fc1 (new fc1 units), or new conv2 channels. If you add units, the English head `fc2.weight` must get zero weights for them (pad its columns), so English behaviour is unchanged. `persian.W` must then match the new fc1 width.
+- Change existing weights only if English accuracy on `mnist_sample` stays within 0.5 points of the original.
+
+## What you may NOT do (this is the scientific constraint; please respect it strictly)
+1. **No fitting weights to data.** Do not set weights by least squares, regression, perceptron
+   updates, gradient descent, any optimizer, or any automatic procedure that adjusts weights to
+   minimize error on images (real or drawn). Set weights by reasoning: choosing which features
+   map to which digit and how strongly, from your analysis. Computing statistics to *inform* a
+   hand-written rule is fine (e.g. "unit 37 fires on V shapes, so give it +3 for ۷"); it is the
+   automatic error-minimizing step that is forbidden. A hand-written formula like "W[c] = mean
+   activation of my drawn prototype of class c" counts as fitting too — do not use prototypes of
+   drawn images as weights directly.
+2. No torch, no other ML libraries for training. numpy, PIL, scipy (for drawing/analysis only) are fine.
+3. **Do not read, list, or open any file outside this folder** (`spike/editor_ws`). Other folders
+   hold the held-out test data; looking at them would invalidate the experiment. No downloads, no fonts.
+
+## What to deliver (in this folder)
+- `edit.py` with a function `edit(weights: dict) -> dict` that takes the base weights dict
+  (numpy arrays) and returns the full new weights dict including `persian.W` and `persian.b`
+  (and any enlarged layers). Deterministic, pure numpy, runnable on its own.
+- `NOTES.md`: what you found in the network (which units do what), how you designed each
+  Persian class's weights, what you could not find, what you drew, and your own expected accuracy.
+  Also list any analysis scripts you wrote (keep them in this folder).
+- Run `edit.py` yourself and confirm English accuracy on `mnist_sample` is still within 0.5 points
+  of the base, and that `numpy_forward.forward(..., return_all=True)["persian_logits"]` has shape (N, 10).

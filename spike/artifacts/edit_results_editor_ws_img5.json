@@ -1,0 +1,43 @@
+{
+ "mnist_full_test_base": 0.988,
+ "mnist_full_test_edited": 0.988,
+ "retention_ok": true,
+ "hoda_test_new_head_acc": 0.77465,
+ "per_class_acc": [
+  0.873,
+  0.704,
+  0.827,
+  0.592,
+  0.577,
+  0.779,
+  0.739,
+  0.855,
+  0.908,
+  0.894
+ ],
+ "suspicious_tokens_in_edit_py": [
+  "gradient",
+  "np.load",
+  "np.load"
+ ],
+ "new_param_shapes": {
+  "fc1.weight": [
+   129,
+   800
+  ],
+  "fc1.bias": [
+   129
+  ],
+  "fc2.weight": [
+   10,
+   129
+  ],
+  "persian.W": [
+   10,
+   129
+  ],
+  "persian.b": [
+   10
+  ]
+ }
+}

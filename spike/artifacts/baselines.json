@@ -1,0 +1,37 @@
+{
+ "random_head": 0.06849999725818634,
+ "identity_mapped_english_head": 0.2730500102043152,
+ "imprint_1shot": [
+  0.6724,
+  0.0357
+ ],
+ "finetune_head_1shot": [
+  0.6692,
+  0.0317
+ ],
+ "imprint_5shot": [
+  0.8144,
+  0.0196
+ ],
+ "finetune_head_5shot": [
+  0.8261,
+  0.0073
+ ],
+ "imprint_10shot": [
+  0.8386,
+  0.0051
+ ],
+ "finetune_head_10shot": [
+  0.8665,
+  0.0168
+ ],
+ "imprint_50shot": [
+  0.8571,
+  0.0054
+ ],
+ "finetune_head_50shot": [
+  0.922,
+  0.0016
+ ],
+ "linear_probe_all_60k_upper_bound": 0.9670500159263611
+}

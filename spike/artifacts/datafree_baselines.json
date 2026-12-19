@@ -1,0 +1,7 @@
+{
+ "closed_form_ridge_lam0.1": 0.6563,
+ "closed_form_ridge_lam1": 0.6573,
+ "closed_form_ridge_lam10": 0.6668,
+ "closed_form_ridge_lam100": 0.6865,
+ "imprint_on_drawings": 0.62685
+}

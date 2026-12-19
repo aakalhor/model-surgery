@@ -1,0 +1,31 @@
+# Datasets are downloaded by the scripts, never committed (licenses differ per dataset)
+data/
+
+# Dataset images and arrays copied into editor workspaces
+spike/**/examples/
+spike/**/examples.npz
+spike/**/persian_examples.npz
+spike/**/mnist_sample.npz
+
+# Duplicated base weights inside each workspace (the canonical copy is spike/artifacts/base_seed0.pt)
+spike/editor_ws*/base_weights.npz
+
+# Incomplete / aborted runs
+spike/editor_ws_fable_text/
+spike/editor_ws_journal/
+
+# Report page (embeds dataset images)
+spike/report/
+
+# Private planning notes
+Weight-space capability grafting plan.md
+
+__pycache__/
+*.pyc
+.claude/
+
+# Images made from dataset samples (augmented copies, enlarged strips, MNIST grids)
+spike/**/aug*.png
+spike/**/view/
+spike/**/viz_mnist.png
+spike/**/edited_weights.npz

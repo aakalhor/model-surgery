@@ -1,0 +1,182 @@
+=== conv2 channels: top primitives (ratio to MNIST mean) ===
+ch 0 mnist_mean=0.50 top: blob(2.3), Lambda(1.6), V(1.6), stem_hookTL(1.2) | best mnist cls [0 4]
+ch 1 mnist_mean=0.67 top: diag/(1.4), circle(1.2), V(1.1), Lambda(1.1) | best mnist cls [0 6]
+ch 2 mnist_mean=0.73 top: circle(1.3), bottom_bar(1.2), C_open_left(1.0), top_bar(1.0) | best mnist cls [3 5]
+ch 3 mnist_mean=0.57 top: Lambda(1.4), V(1.3), stem_hookTL(1.2), circle(1.1) | best mnist cls [0 4]
+ch 4 mnist_mean=0.91 top: Lambda(1.4), V(1.4), stem_hookTL(1.4), Gamma(7-like)(1.0) | best mnist cls [4 6]
+ch 5 mnist_mean=0.77 top: circle(1.8), diag\(1.4), blob(1.4), C_open_left(1.3) | best mnist cls [3 2]
+ch 6 mnist_mean=0.55 top: diag/(1.4), Lambda(1.3), V(1.1), Gamma(7-like)(1.1) | best mnist cls [4 0]
+ch 7 mnist_mean=0.15 top: blob(4.9), diag\(3.1), circle(2.3), cup_U(1.4) | best mnist cls [0 8]
+ch 8 mnist_mean=0.48 top: blob(2.4), diag/(1.3), circle(1.1), Lambda(0.8) | best mnist cls [0 6]
+ch 9 mnist_mean=0.34 top: V(1.5), Lambda(1.4), stem_hookTL(1.4), Gamma(7-like)(1.3) | best mnist cls [1 4]
+ch10 mnist_mean=0.27 top: circle(1.2), C_left_open_right(1.0), V(1.0), Lambda(1.0) | best mnist cls [8 0]
+ch11 mnist_mean=0.51 top: V(1.8), Lambda(1.7), blob(1.4), stem_hookTL(1.3) | best mnist cls [0 4]
+ch12 mnist_mean=0.36 top: circle(1.4), V(1.4), Lambda(1.4), diag\(1.2) | best mnist cls [0 8]
+ch13 mnist_mean=0.43 top: diag/(1.5), circle(1.1), C_open_left(0.9), cap_n(0.8) | best mnist cls [8 2]
+ch14 mnist_mean=0.52 top: horiz(1.9), circle(1.6), C_open_left(1.5), C_left_open_right(1.3) | best mnist cls [2 3]
+ch15 mnist_mean=0.33 top: blob(4.0), circle(1.2), cup_U(0.9), diag/(0.9) | best mnist cls [0 2]
+ch16 mnist_mean=0.98 top: diag/(1.4), top_bar(1.2), Gamma(7-like)(1.2), bottom_bar(1.1) | best mnist cls [2 6]
+ch17 mnist_mean=0.59 top: diag/(1.5), circle(1.2), horiz(1.1), C_open_left(1.1) | best mnist cls [3 2]
+ch18 mnist_mean=0.51 top: blob(1.9), circle(1.7), diag\(1.6), C_left_open_right(1.2) | best mnist cls [3 0]
+ch19 mnist_mean=0.40 top: top_bar(2.3), bottom_bar(2.0), horiz(1.7), cup_U(1.7) | best mnist cls [2 3]
+ch20 mnist_mean=0.81 top: diag/(1.6), blob(1.2), circle(1.2), cap_n(0.8) | best mnist cls [0 8]
+ch21 mnist_mean=0.56 top: blob(1.7), circle(1.5), bottom_bar(1.3), diag\(1.2) | best mnist cls [3 5]
+ch22 mnist_mean=0.42 top: circle(1.4), C_open_left(1.3), horiz(1.3), C_left_open_right(1.2) | best mnist cls [3 5]
+ch23 mnist_mean=0.65 top: diag/(1.4), bottom_bar(0.9), Gamma(7-like)(0.9), cup_U(0.9) | best mnist cls [2 6]
+ch24 mnist_mean=0.74 top: diag/(1.3), circle(1.2), C_left_open_right(0.8), C_open_left(0.8) | best mnist cls [8 0]
+ch25 mnist_mean=0.29 top: blob(4.3), V(1.9), Lambda(1.7), mirror7(1.4) | best mnist cls [0 1]
+ch26 mnist_mean=0.71 top: Lambda(1.5), V(1.3), stem_hookTL(1.3), circle(1.1) | best mnist cls [0 4]
+ch27 mnist_mean=0.70 top: circle(1.3), C_left_open_right(1.0), C_open_left(1.0), mirror7(0.9) | best mnist cls [3 8]
+ch28 mnist_mean=0.82 top: circle(1.3), C_open_left(1.1), bottom_bar(1.1), mirror7(1.1) | best mnist cls [3 5]
+ch29 mnist_mean=0.52 top: circle(1.4), diag\(1.4), C_open_left(1.3), mirror7(1.2) | best mnist cls [3 5]
+ch30 mnist_mean=0.30 top: circle(1.1), top_bar(1.1), bottom_bar(1.1), Gamma(7-like)(1.1) | best mnist cls [3 2]
+ch31 mnist_mean=0.56 top: diag\(1.7), circle(1.6), blob(1.5), C_open_left(1.3) | best mnist cls [3 5]
+=== fc1 units ===
+u  0 act=0.55 mnist-best=[9 7] votes+=[9 4] votes-=[1] prims: small_loop_top(3.3), cup_U(2.8), stem_hookTL(2.6)
+u  1 act=0.66 mnist-best=[5 7] votes+=[1 7] votes-=[0] prims: stem_hookTR(3.8), mirror7(3.5), Gamma(7-like)(3.5)
+u  2 act=0.65 mnist-best=[2 3] votes+=[1 3] votes-=[9] prims: Gamma(7-like)(2.2), C_open_left(1.8), diag/(1.8)
+u  3 act=0.47 mnist-best=[1 6] votes+=[6 1] votes-=[9] prims: diag/(2.9), vert(2.8), V(2.8)
+u  4 act=0.72 mnist-best=[9 7] votes+=[9 5] votes-=[1] prims: mirror7(2.3), small_loop_top(2.2), Gamma(7-like)(2.0)
+u  5 act=0.82 mnist-best=[2 8] votes+=[2 8] votes-=[4] prims: bottom_bar(1.5), C_left_open_right(1.4), horiz(1.3)
+u  6 DEAD on MNIST; prim max=0.00
+u  7 act=0.85 mnist-best=[8 2] votes+=[8 4] votes-=[5] prims: Lambda(1.7), blob(1.4), V(1.1)
+u  8 act=0.89 mnist-best=[7 2] votes+=[7 5] votes-=[3] prims: bottom_bar(2.9), horiz(2.1), diag\(2.0)
+u  9 act=0.67 mnist-best=[2 9] votes+=[9 2] votes-=[1] prims: C_open_left(3.4), circle(2.2), Gamma(7-like)(1.9)
+u 10 act=0.43 mnist-best=[4 0] votes+=[7 4] votes-=[2] prims: V(6.5), Lambda(5.7), cap_n(4.0)
+u 11 act=0.64 mnist-best=[5 8] votes+=[5 8] votes-=[6] prims: mirror7(2.6), top_bar(1.8), stem_hookTR(1.6)
+u 12 act=0.81 mnist-best=[3 1] votes+=[3 1] votes-=[0] prims: diag/(1.7), diag\(1.6), Gamma(7-like)(1.3)
+u 13 act=0.95 mnist-best=[4 2] votes+=[4 1] votes-=[6] prims: diag/(2.0), diag\(1.9), bottom_bar(1.8)
+u 14 act=0.60 mnist-best=[6 8] votes+=[8 6] votes-=[0] prims: diag\(2.6), V(2.4), stem_hookTR(2.1)
+u 15 act=0.50 mnist-best=[2 6] votes+=[3 1] votes-=[7] prims: circle(3.0), C_open_left(1.8), C_left_open_right(1.4)
+u 16 act=0.78 mnist-best=[6 4] votes+=[6 9] votes-=[3] prims: C_left_open_right(2.3), Lambda(2.2), diag/(1.6)
+u 17 act=0.48 mnist-best=[3 5] votes+=[3 5] votes-=[2] prims: diag\(2.3), vert(1.1), top_bar(0.9)
+u 18 DEAD on MNIST; prim max=0.00
+u 19 act=0.54 mnist-best=[2 3] votes+=[3 2] votes-=[5] prims: C_open_left(2.5), Gamma(7-like)(2.3), bottom_bar(2.2)
+u 20 act=0.58 mnist-best=[0 6] votes+=[0 9] votes-=[2] prims: circle(4.8), cap_n(4.0), blob(2.9)
+u 21 act=0.93 mnist-best=[4 0] votes+=[4 0] votes-=[9] prims: cup_U(2.2), bottom_bar(2.2), V(2.2)
+u 22 act=0.62 mnist-best=[6 5] votes+=[5 6] votes-=[8] prims: C_left_open_right(3.4), circle(2.2), cap_n(2.1)
+u 23 act=0.69 mnist-best=[6 2] votes+=[6 1] votes-=[9] prims: bottom_bar(2.8), horiz(2.5), diag/(2.2)
+u 24 act=0.61 mnist-best=[0 2] votes+=[0 2] votes-=[9] prims: circle(4.6), C_left_open_right(3.7), C_open_left(3.5)
+u 25 act=0.80 mnist-best=[7 2] votes+=[6 2] votes-=[8] prims: Gamma(7-like)(2.6), cup_U(1.7), C_open_left(1.6)
+u 26 DEAD on MNIST; prim max=0.00
+u 27 act=0.41 mnist-best=[1 0] votes+=[0 1] votes-=[4] prims: Gamma(7-like)(5.0), circle(4.7), C_open_left(4.1)
+u 28 act=0.80 mnist-best=[6 5] votes+=[6 5] votes-=[7] prims: bottom_bar(2.4), C_left_open_right(1.8), horiz(1.7)
+u 29 act=0.80 mnist-best=[0 6] votes+=[0 4] votes-=[3] prims: cup_U(3.4), cap_n(2.1), circle(2.0)
+u 30 act=0.79 mnist-best=[8 9] votes+=[8 1] votes-=[3] prims: stem_hookTR(3.0), blob(2.5), mirror7(2.4)
+u 31 DEAD on MNIST; prim max=0.00
+u 32 act=0.84 mnist-best=[7 0] votes+=[7 1] votes-=[6] prims: Gamma(7-like)(2.4), C_open_left(2.3), stem_hookTL(2.0)
+u 33 DEAD on MNIST; prim max=0.00
+u 34 DEAD on MNIST; prim max=0.75
+u 35 act=0.74 mnist-best=[6 4] votes+=[6 5] votes-=[3] prims: V(3.0), top_bar(3.0), stem_hookTR(2.9)
+u 36 act=0.68 mnist-best=[0 5] votes+=[0 7] votes-=[3] prims: C_left_open_right(5.0), circle(5.0), mirror7(3.8)
+u 37 DEAD on MNIST; prim max=0.00
+u 38 DEAD on MNIST; prim max=0.00
+u 39 act=0.29 mnist-best=[1 4] votes+=[9 1] votes-=[3] prims: diag/(9.9), stem_hookTR(1.9), vert(0.7)
+u 40 act=0.44 mnist-best=[4 9] votes+=[2 4] votes-=[3] prims: bottom_bar(4.5), cup_U(4.0), horiz(3.2)
+u 41 DEAD on MNIST; prim max=0.00
+u 42 DEAD on MNIST; prim max=0.00
+u 43 DEAD on MNIST; prim max=0.00
+u 44 act=0.88 mnist-best=[4 9] votes+=[4 7] votes-=[2] prims: V(2.4), Gamma(7-like)(1.7), stem_hookTL(1.6)
+u 45 DEAD on MNIST; prim max=0.00
+u 46 act=0.74 mnist-best=[6 4] votes+=[4 6] votes-=[7] prims: cup_U(2.1), V(2.0), C_left_open_right(1.8)
+u 47 act=0.81 mnist-best=[0 2] votes+=[2 0] votes-=[4] prims: C_left_open_right(2.7), circle(2.3), mirror7(2.2)
+u 48 act=0.62 mnist-best=[9 7] votes+=[9 5] votes-=[6] prims: cap_n(3.3), small_loop_top(2.7), stem_hookTL(2.3)
+u 49 DEAD on MNIST; prim max=0.00
+u 50 act=0.62 mnist-best=[5 6] votes+=[5 3] votes-=[2] prims: top_bar(2.5), stem_hookTR(1.9), diag\(1.9)
+u 51 act=0.08 mnist-best=[2 7] votes+=[0 2] votes-=[6] prims: horiz(45.1), bottom_bar(43.6), cap_n(41.1)
+u 52 DEAD on MNIST; prim max=0.00
+u 53 act=0.76 mnist-best=[9 7] votes+=[9 3] votes-=[2] prims: Gamma(7-like)(2.5), stem_hookTL(2.0), small_loop_top(1.7)
+u 54 DEAD on MNIST; prim max=0.00
+u 55 act=0.52 mnist-best=[3 8] votes+=[8 3] votes-=[0] prims: diag\(1.7), top_bar(1.7), vert(0.9)
+u 56 DEAD on MNIST; prim max=0.00
+u 57 act=0.65 mnist-best=[0 9] votes+=[9 0] votes-=[4] prims: circle(6.8), C_left_open_right(3.8), C_open_left(3.3)
+u 58 act=0.73 mnist-best=[9 7] votes+=[7 9] votes-=[8] prims: cap_n(2.6), small_loop_top(2.3), stem_hookTL(2.1)
+u 59 act=0.77 mnist-best=[0 8] votes+=[8 9] votes-=[7] prims: circle(3.7), C_left_open_right(2.7), blob(2.1)
+u 60 act=0.74 mnist-best=[7 9] votes+=[2 7] votes-=[0] prims: Gamma(7-like)(2.6), cup_U(2.5), stem_hookTL(2.3)
+u 61 act=0.79 mnist-best=[0 6] votes+=[0 6] votes-=[3] prims: cup_U(2.1), circle(2.0), C_left_open_right(2.0)
+u 62 DEAD on MNIST; prim max=0.00
+u 63 act=0.85 mnist-best=[2 7] votes+=[2 3] votes-=[6] prims: Gamma(7-like)(2.2), C_open_left(2.1), small_loop_top(1.6)
+u 64 DEAD on MNIST; prim max=0.00
+u 65 act=0.86 mnist-best=[5 4] votes+=[5 4] votes-=[1] prims: bottom_bar(1.7), horiz(1.3), small_loop_top(1.2)
+u 66 DEAD on MNIST; prim max=0.00
+u 67 act=0.65 mnist-best=[7 3] votes+=[3 7] votes-=[6] prims: Gamma(7-like)(3.6), small_loop_top(2.1), stem_hookTL(2.0)
+u 68 act=0.12 mnist-best=[1 6] votes+=[1 0] votes-=[5] prims: vert(11.5), stem_hookTR(0.0), mirror7(0.0)
+u 69 DEAD on MNIST; prim max=0.00
+u 70 act=0.49 mnist-best=[1 4] votes+=[1 4] votes-=[3] prims: diag/(3.7), V(3.6), stem_hookTR(2.8)
+u 71 act=0.49 mnist-best=[1 4] votes+=[4 2] votes-=[3] prims: diag/(3.6), Lambda(3.3), vert(3.1)
+u 72 act=0.83 mnist-best=[5 6] votes+=[6 7] votes-=[1] prims: mirror7(3.3), stem_hookTR(2.5), top_bar(1.6)
+u 73 act=0.56 mnist-best=[6 5] votes+=[1 6] votes-=[7] prims: C_left_open_right(2.6), vert(2.1), Lambda(1.7)
+u 74 act=0.46 mnist-best=[1 0] votes+=[0 1] votes-=[2] prims: diag/(5.1), stem_hookTR(2.9), Lambda(2.2)
+u 75 act=0.35 mnist-best=[1 9] votes+=[1 9] votes-=[8] prims: stem_hookTR(4.6), vert(4.1), small_loop_top(2.5)
+u 76 act=0.98 mnist-best=[2 6] votes+=[2 1] votes-=[7] prims: C_left_open_right(1.8), circle(1.7), C_open_left(1.2)
+u 77 act=0.74 mnist-best=[0 7] votes+=[8 0] votes-=[4] prims: circle(4.5), C_left_open_right(2.7), blob(2.6)
+u 78 act=0.87 mnist-best=[6 0] votes+=[6 0] votes-=[5] prims: circle(1.9), blob(1.3), C_open_left(1.0)
+u 79 act=0.67 mnist-best=[5 3] votes+=[9 5] votes-=[8] prims: circle(2.6), C_open_left(2.1), C_left_open_right(1.7)
+u 80 act=0.65 mnist-best=[7 2] votes+=[7 2] votes-=[4] prims: Gamma(7-like)(4.4), mirror7(3.2), stem_hookTL(3.1)
+u 81 act=0.57 mnist-best=[3 5] votes+=[3 5] votes-=[4] prims: Gamma(7-like)(2.5), C_open_left(2.4), mirror7(2.1)
+u 82 act=0.75 mnist-best=[2 3] votes+=[3 8] votes-=[5] prims: diag/(2.6), Gamma(7-like)(1.7), diag\(1.4)
+u 83 act=0.60 mnist-best=[1 2] votes+=[1 7] votes-=[3] prims: diag/(4.1), Lambda(3.4), bottom_bar(2.8)
+u 84 act=0.96 mnist-best=[4 9] votes+=[4 8] votes-=[6] prims: horiz(1.8), V(1.7), bottom_bar(1.6)
+u 85 act=0.79 mnist-best=[7 9] votes+=[7 4] votes-=[6] prims: stem_hookTL(2.0), cap_n(2.0), small_loop_top(1.8)
+u 86 act=0.85 mnist-best=[0 5] votes+=[0 8] votes-=[1] prims: circle(2.9), mirror7(2.4), C_left_open_right(2.3)
+u 87 act=0.89 mnist-best=[6 4] votes+=[4 9] votes-=[2] prims: circle(2.0), cup_U(1.7), blob(1.7)
+u 88 act=0.65 mnist-best=[3 5] votes+=[8 3] votes-=[1] prims: top_bar(2.2), mirror7(1.7), horiz(1.7)
+u 89 DEAD on MNIST; prim max=0.00
+u 90 DEAD on MNIST; prim max=0.00
+u 91 DEAD on MNIST; prim max=0.00
+u 92 DEAD on MNIST; prim max=0.00
+u 93 act=0.64 mnist-best=[6 1] votes+=[6 1] votes-=[5] prims: V(2.6), Gamma(7-like)(2.4), diag\(2.2)
+u 94 act=0.64 mnist-best=[4 9] votes+=[4 7] votes-=[6] prims: V(2.9), stem_hookTL(2.5), stem_hookTR(2.3)
+u 95 act=0.93 mnist-best=[3 8] votes+=[8 1] votes-=[0] prims: C_open_left(1.3), mirror7(1.2), C_left_open_right(1.2)
+u 96 act=0.75 mnist-best=[2 0] votes+=[7 2] votes-=[6] prims: C_open_left(3.5), Gamma(7-like)(2.6), circle(2.3)
+u 97 act=0.45 mnist-best=[5 3] votes+=[1 9] votes-=[8] prims: circle(5.1), C_open_left(4.5), C_left_open_right(3.1)
+u 98 act=0.49 mnist-best=[1 2] votes+=[2 1] votes-=[3] prims: C_left_open_right(4.1), diag/(3.2), vert(2.3)
+u 99 act=0.89 mnist-best=[8 6] votes+=[8 3] votes-=[1] prims: blob(1.3), small_loop_top(1.1), bottom_bar(0.9)
+u100 DEAD on MNIST; prim max=0.00
+u101 act=0.66 mnist-best=[6 5] votes+=[6 5] votes-=[1] prims: top_bar(2.5), stem_hookTR(2.2), horiz(1.6)
+u102 act=0.75 mnist-best=[4 8] votes+=[4 8] votes-=[2] prims: V(3.6), mirror7(3.0), stem_hookTR(2.9)
+u103 DEAD on MNIST; prim max=0.16
+u104 act=0.74 mnist-best=[3 0] votes+=[1 3] votes-=[7] prims: circle(3.4), C_open_left(2.2), C_left_open_right(1.6)
+u105 act=0.94 mnist-best=[5 3] votes+=[9 3] votes-=[2] prims: stem_hookTL(1.4), Gamma(7-like)(1.4), small_loop_top(1.3)
+u106 DEAD on MNIST; prim max=0.00
+u107 act=0.50 mnist-best=[7 5] votes+=[7 5] votes-=[6] prims: mirror7(6.7), stem_hookTR(5.5), Gamma(7-like)(3.5)
+u108 act=0.80 mnist-best=[0 8] votes+=[4 8] votes-=[5] prims: Lambda(1.9), blob(1.8), cup_U(1.8)
+u109 act=0.87 mnist-best=[7 3] votes+=[3 0] votes-=[1] prims: circle(2.6), Gamma(7-like)(2.3), C_open_left(2.3)
+u110 act=0.79 mnist-best=[7 3] votes+=[7 3] votes-=[4] prims: Gamma(7-like)(3.1), C_open_left(2.3), mirror7(1.9)
+u111 act=0.45 mnist-best=[2 6] votes+=[2 4] votes-=[5] prims: diag/(8.6), Lambda(4.9), bottom_bar(3.8)
+u112 act=0.85 mnist-best=[5 6] votes+=[5 3] votes-=[2] prims: C_left_open_right(1.6), mirror7(1.4), stem_hookTR(1.3)
+u113 act=0.68 mnist-best=[3 5] votes+=[5 9] votes-=[6] prims: circle(3.1), C_open_left(3.0), small_loop_top(1.7)
+u114 act=0.61 mnist-best=[6 8] votes+=[2 8] votes-=[9] prims: horiz(2.9), bottom_bar(2.7), diag/(2.6)
+u115 act=0.60 mnist-best=[3 9] votes+=[9 3] votes-=[1] prims: Gamma(7-like)(2.8), small_loop_top(2.1), C_open_left(1.7)
+u116 act=0.78 mnist-best=[3 5] votes+=[5 3] votes-=[4] prims: C_open_left(1.7), Gamma(7-like)(1.5), mirror7(1.3)
+u117 act=0.62 mnist-best=[2 3] votes+=[7 3] votes-=[8] prims: Gamma(7-like)(3.3), diag/(2.5), C_open_left(2.4)
+u118 DEAD on MNIST; prim max=0.00
+u119 act=0.34 mnist-best=[1 7] votes+=[1 9] votes-=[2] prims: diag/(6.7), stem_hookTR(4.7), vert(3.2)
+u120 DEAD on MNIST; prim max=0.00
+u121 act=0.44 mnist-best=[6 0] votes+=[6 0] votes-=[1] prims: circle(3.1), C_left_open_right(3.1), blob(1.7)
+u122 DEAD on MNIST; prim max=0.00
+u123 DEAD on MNIST; prim max=0.00
+u124 act=0.54 mnist-best=[0 7] votes+=[7 5] votes-=[2] prims: cap_n(4.9), stem_hookTR(3.9), Lambda(3.8)
+u125 act=0.59 mnist-best=[7 1] votes+=[1 3] votes-=[4] prims: Gamma(7-like)(4.8), stem_hookTL(2.9), C_open_left(2.2)
+u126 act=0.91 mnist-best=[6 5] votes+=[4 9] votes-=[7] prims: C_left_open_right(1.9), Lambda(1.5), diag\(1.1)
+u127 DEAD on MNIST; prim max=0.00
+English preds on primitives:
+  vert: 1
+  horiz: 7
+  diag/: 1
+  diag\: 2
+  V: 4
+  Lambda: 4
+  circle: 0
+  small_loop_top: 9
+  cup_U: 4
+  cap_n: 7
+  C_left_open_right: 6
+  C_open_left: 2
+  top_bar: 7
+  bottom_bar: 2
+  Gamma(7-like): 7
+  mirror7: 5
+  stem_hookTR: 5
+  stem_hookTL: 7
+  blob: 0

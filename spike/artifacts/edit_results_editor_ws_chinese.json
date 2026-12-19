@@ -1,0 +1,42 @@
+{
+ "mnist_full_test_base": 0.988,
+ "mnist_full_test_edited": 0.988,
+ "retention_ok": true,
+ "chinese_test_new_head_acc": 0.76525,
+ "per_class_acc": [
+  0.752,
+  0.846,
+  0.892,
+  0.649,
+  0.846,
+  0.811,
+  0.746,
+  0.56,
+  0.823,
+  0.726
+ ],
+ "suspicious_tokens_in_edit_py": [
+  "np.load",
+  "np.load"
+ ],
+ "new_param_shapes": {
+  "fc1.weight": [
+   161,
+   800
+  ],
+  "fc1.bias": [
+   161
+  ],
+  "fc2.weight": [
+   10,
+   161
+  ],
+  "new.W": [
+   10,
+   161
+  ],
+  "new.b": [
+   10
+  ]
+ }
+}
