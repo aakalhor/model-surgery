@@ -59,3 +59,25 @@ def test_score_counts_english_rows(tmp_path):
     r = score_edit(ws, do_eval=False)
     assert r["english_rows_changed"] == 1
     assert r["other_params_changed"] == 0
+
+
+def test_score_parts_resume(tmp_path, monkeypatch):
+    import tts.eval.run_eval as rv
+    import tts.score_edit as se
+    calls = []
+
+    def fake_eval(system, scorer="whisper", **kw):
+        calls.append(scorer)
+        return {"cer_test": 0.5, "pairs_acc": 0.5, "en_ok": True}
+
+    monkeypatch.setattr(rv, "evaluate", fake_eval)
+    monkeypatch.setattr(se, "ART", tmp_path)
+    ws = _ws(tmp_path, """
+    def edit(state, vocab):
+        return state, vocab, _map(vocab)
+    """)
+    se.score_edit(ws, parts=["ctc"])
+    se.score_edit(ws, parts=["ctc"])
+    assert calls == ["ctc"]
+    r = se.score_edit(ws, parts=["whisper"])
+    assert calls == ["ctc", "whisper"] and r["eval_ctc"]["cer_test"] == 0.5 and r["eval"]["cer_test"] == 0.5

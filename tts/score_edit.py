@@ -55,7 +55,12 @@ def _asr_calls(ws: Path) -> int | None:
     return len(log.read_text(encoding="utf-8").splitlines()) if log.exists() else 0
 
 
-def score_edit(ws: Path, do_eval: bool = True, base=None) -> dict:
+PARTS = ("whisper", "ctc", "grid_g1", "grid_g2", "grid_g3")
+
+
+def score_edit(ws: Path, do_eval: bool = True, base=None, parts=None) -> dict:
+    """Audit + evaluation. Results are cached per part in ART/edit_results_<ws>.json, so a run that is
+    stopped can resume: pass `parts` to run only some of PARTS (each part is one evaluate() call)."""
     ws = Path(ws)
     src = (ws / "edit.py").read_text(encoding="utf-8")
     audit = [f"line {src[:m.start()].count(chr(10)) + 1}: {m.group(0)}" for m in AUDIT.finditer(src)]
@@ -91,32 +96,58 @@ def score_edit(ws: Path, do_eval: bool = True, base=None) -> dict:
     if not do_eval:
         return result
 
+    import tts.eval.run_eval as rv
     from tts.baselines.closed_form import closed_form_system
     from tts.baselines.common import make_map
     from tts.baselines.naive import NAIVE_FALLBACK
-    from tts.eval.run_eval import evaluate
+    from tts.eval.asr import release_models
     from tts.kokoro_io import build_from_state
     from tts.system import System
 
-    fable = System(ws.name, build_from_state(base, state, vocab), pmap)
-    result["eval"] = evaluate(fable, "whisper", out_dir=Path("tts/out") / ws.name)
-    result["eval_ctc"] = evaluate(fable, "ctc")
-    cf = closed_form_system(base)
-    grid = {"naive_map|closed_form_weights": evaluate(System("g1", cf.base, make_map(cf.base, NAIVE_FALLBACK)))["cer_test"],
-            "naive_map|editor_weights": evaluate(System("g2", fable.base, make_map(fable.base, NAIVE_FALLBACK)))["cer_test"],
-            "editor_map|editor_weights": result["eval"]["cer_test"]}
-    try:
-        grid["editor_map|closed_form_weights"] = evaluate(System("g3", cf.base, pmap))["cer_test"]
-    except UnknownSymbolError as e:
-        grid["editor_map|closed_form_weights"] = f"n/a: editor map uses rows the closed-form model lacks ({e})"
-    result["grid_2x2"] = grid
     out = ART / f"edit_results_{ws.name}.json"
-    out.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+    cache = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
+    fable = System(ws.name, build_from_state(base, state, vocab), pmap)
+    cf = None
+    for part in (parts or PARTS):
+        if part in cache.get("parts", {}):
+            continue
+        if part == "whisper":
+            r = rv.evaluate(fable, "whisper", out_dir=Path("tts/out") / ws.name)
+        elif part == "ctc":
+            r = rv.evaluate(fable, "ctc")
+        else:
+            cf = cf or closed_form_system(base)
+            if part == "grid_g1":
+                r = rv.evaluate(System("g1", cf.base, make_map(cf.base, NAIVE_FALLBACK)))
+            elif part == "grid_g2":
+                r = rv.evaluate(System("g2", fable.base, make_map(fable.base, NAIVE_FALLBACK)))
+            else:
+                try:
+                    r = rv.evaluate(System("g3", cf.base, pmap))
+                except UnknownSymbolError as e:
+                    r = {"cer_test": f"n/a: editor map uses rows the closed-form model lacks ({e})"}
+        cache.setdefault("parts", {})[part] = r
+        release_models()
+        out.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding="utf-8")
+    got = cache.get("parts", {})
+    if "whisper" in got:
+        result["eval"] = got["whisper"]
+    if "ctc" in got:
+        result["eval_ctc"] = got["ctc"]
+    if all(k in got for k in PARTS):
+        result["grid_2x2"] = {"naive_map|closed_form_weights": got["grid_g1"]["cer_test"],
+                              "naive_map|editor_weights": got["grid_g2"]["cer_test"],
+                              "editor_map|editor_weights": got["whisper"]["cer_test"],
+                              "editor_map|closed_form_weights": got["grid_g3"]["cer_test"]}
+    cache.update(result)
+    out.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding="utf-8")
     return result
 
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    r = score_edit(Path(sys.argv[1]))
+    r = score_edit(Path(sys.argv[1]), parts=sys.argv[2:] or None)
     print(json.dumps({k: v for k, v in r.items() if k not in ("eval", "eval_ctc")}, ensure_ascii=False, indent=1))
-    print("CER whisper", r["eval"]["cer_test"], "pairs", r["eval"]["pairs_acc"], "en_ok", r["eval"]["en_ok"])
+    for k in ("eval", "eval_ctc"):
+        if k in r:
+            print(k, "CER", r[k]["cer_test"], "pairs", r[k]["pairs_acc"], "en_ok", r[k]["en_ok"])
