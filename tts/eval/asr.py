@@ -120,6 +120,55 @@ class PersianASR:
         text_ids = [i for i in ids[len(prompt):] if i < sp["<|endoftext|>"]]
         return proc.tokenizer.decode(text_ids).strip()
 
+    def score(self, audio: np.ndarray, sr: int, texts: list[str]) -> list[float]:
+        """Log-likelihood of each candidate text given the audio (higher = the recognizer hears it more)."""
+        if self.kind == "ctc":
+            return _ctc_score("ctc", audio, sr, texts)
+        return _whisper_score(audio, sr, texts)
+
+
+def _ctc_score(kind: str, audio: np.ndarray, sr: int, texts: list[str]) -> list[float]:
+    import torch.nn.functional as F
+
+    proc, model = _ctc(kind)
+    x = proc(_to16k(audio, sr), sampling_rate=16000, return_tensors="pt").input_values.to(_DEV)
+    with torch.no_grad():
+        logp = model(x).logits.float().log_softmax(-1)[0]
+    unk = proc.tokenizer.unk_token_id
+    out = []
+    for t in texts:
+        tgt = [i for i in proc.tokenizer(_norm_fa(t)).input_ids if i != unk]
+        loss = F.ctc_loss(logp[:, None], torch.tensor([tgt], device=_DEV), torch.tensor([logp.shape[0]]),
+                          torch.tensor([len(tgt)]), blank=proc.tokenizer.pad_token_id, reduction="sum")
+        out.append(-float(loss))
+    return out
+
+
+def _whisper_score(audio: np.ndarray, sr: int, texts: list[str]) -> list[float]:
+    """Teacher-forced log-probability of each text (plus end-of-text) given the audio. The special-token
+    prefix is the one the model itself emits after the start token, as in transcribe()."""
+    proc, model, dtype = _whisper()
+    sp = _whisper_specials()
+    eot = sp["<|endoftext|>"]
+    feats = proc(_to16k(audio, sr), sampling_rate=16000, return_tensors="pt").input_features.to(_DEV, dtype)
+    with torch.no_grad():
+        start = torch.tensor([[sp["<|startoftranscript|>"]]], device=_DEV)
+        gen = model.generate(feats, decoder_input_ids=start, eos_token_id=eot, num_beams=1, max_new_tokens=8)[0].tolist()
+        prefix = [gen[0]]
+        for i in gen[1:]:
+            if i < eot:
+                break
+            prefix.append(i)
+        enc = model.model.encoder(feats).last_hidden_state
+        out = []
+        for t in texts:
+            ids = proc.tokenizer(_norm_fa(t), add_special_tokens=False).input_ids + [eot]
+            dec = torch.tensor([prefix + ids[:-1]], device=_DEV)
+            logits = model(encoder_outputs=(enc,), decoder_input_ids=dec).logits.float().log_softmax(-1)[0]
+            pos = torch.arange(len(prefix) - 1, len(prefix) - 1 + len(ids), device=_DEV)
+            out.append(float(logits[pos, torch.tensor(ids, device=_DEV)].sum()))
+    return out
+
 
 class EnglishASR:
     def transcribe(self, audio: np.ndarray, sr: int) -> str:

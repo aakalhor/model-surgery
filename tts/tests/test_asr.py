@@ -56,3 +56,16 @@ def test_english_asr_on_kokoro():
     a, sr = sf.read("tts/out/english_check.wav", dtype="float32")
     hyp = EnglishASR().transcribe(a, sr)
     assert wer_en("The birch canoe slid on the smooth planks.", hyp) < 0.10
+
+
+def test_forced_choice_prefers_true_text_on_real_audio():
+    """On a real dev recording, both recognizers must prefer the true transcript over a one-word swap."""
+    from tts.data_mana import load_clip, split_items
+    it = split_items("dev")[0]
+    words = it["text"].split()
+    wrong = " ".join(words[:-1] + ["کار"])
+    audio = load_clip(it["id"], 16000)
+    for kind in ("ctc", "whisper"):
+        ll_true, ll_wrong = PersianASR(kind).score(audio, 16000, [it["text"], wrong])
+        assert ll_true > ll_wrong, kind
+        release_models()

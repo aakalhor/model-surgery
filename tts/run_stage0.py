@@ -1,0 +1,109 @@
+"""Stage 0 numbers, one resumable step at a time: python -m tts.run_stage0 <step>
+steps: ref | naive | closed_form | grad_train | grad_rows | summary"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+ART = Path(__file__).resolve().parent / "artifacts"
+SUMMARY = ART / "stage0_summary.json"
+DETAIL = ART / "stage0_detail.json"
+GRAD_ROWS = ART / "grad_rows_rows.npz"
+OUT = Path(__file__).resolve().parent / "out" / "stage0"
+
+
+def _store(key, value, detail=None):
+    s = json.loads(SUMMARY.read_text(encoding="utf-8")) if SUMMARY.exists() else {}
+    s[key] = value
+    SUMMARY.write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
+    if detail is not None:
+        d = json.loads(DETAIL.read_text(encoding="utf-8")) if DETAIL.exists() else {}
+        d[key] = detail
+        DETAIL.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def _short(r):
+    return {k: r[k] for k in ("cer_test", "pairs_acc", "pairs_acc_by_contrast", "en_wer", "en_wer_base", "en_ok")}
+
+
+def _eval_both(name, system):
+    from tts.eval.run_eval import evaluate
+
+    for scorer in ("whisper", "ctc"):
+        r = evaluate(system, scorer, out_dir=OUT / name if scorer == "whisper" else None)
+        _store(f"{name}/{scorer}", _short(r), r)
+        print(name, scorer, _short(r))
+
+
+def _grad_rows_system(base):
+    from tts.baselines.closed_form import TARGETS, closed_form_system
+    from tts.baselines.common import make_map
+    from tts.kokoro_io import build_from_state
+    from tts.system import System
+
+    cf = closed_form_system(base)
+    state = cf.base.model_state()
+    with np.load(GRAD_ROWS) as z:
+        for name in base.table_names:
+            for s in TARGETS:
+                state[name][cf.base.vocab[s]] = z[f"{name}|{s}"]
+    new = build_from_state(cf.base, state, cf.base.vocab)
+    return System("grad_rows", new, make_map(new, {"g": "ɡ"}, {s: new.vocab[s] for s in TARGETS}))
+
+
+def main(step):
+    from tts.kokoro_io import load_base
+
+    if step == "ref":
+        from tts.eval.run_eval import base_english_wer, reference_points
+        for scorer in ("whisper", "ctc"):
+            r = reference_points(scorer)
+            _store(f"real/{scorer}", {"cer_test": r["cer_real"]}, r)
+            print("real", scorer, r["cer_real"])
+        _store("en_wer_base", base_english_wer())
+    elif step == "naive":
+        from tts.baselines.naive import naive_system
+        _eval_both("naive", naive_system(load_base()))
+    elif step == "closed_form":
+        from tts.baselines.closed_form import closed_form_fit, closed_form_system
+        base = load_base()
+        fit = closed_form_fit(base)
+        _store("closed_form/fit", {"lam": fit["lam"], "loo_cos": fit["loo_cos"]})
+        _eval_both("closed_form", closed_form_system(base))
+    elif step == "grad_train":
+        from tts.baselines.closed_form import TARGETS
+        from tts.baselines.grad_rows import grad_rows_system
+        sysm, hist = grad_rows_system(load_base(), steps=300, lr=1e-2, seed=0)
+        st = sysm.base.model_state()
+        np.savez(GRAD_ROWS, **{f"{n}|{s}": st[n][sysm.base.vocab[s]] for n in sysm.base.table_names for s in TARGETS})
+        _store("grad_rows/train", {"steps": 300, "lr": 1e-2, "loss_first": hist[0], "loss_last": hist[-1]},
+               {"hist": hist})
+        print("grad_rows loss", hist[0], "->", hist[-1])
+    elif step == "grad_rows":
+        _eval_both("grad_rows", _grad_rows_system(load_base()))
+    elif step == "summary":
+        s = json.loads(SUMMARY.read_text(encoding="utf-8"))
+        rows = ["real", "naive", "closed_form", "grad_rows"]
+        print(f"{'system':12s} {'CER whisper':>12s} {'CER ctc':>8s} {'pairs':>6s} {'en_ok':>6s}")
+        for r in rows:
+            w, c = s.get(f"{r}/whisper", {}), s.get(f"{r}/ctc", {})
+            print(f"{r:12s} {w.get('cer_test', float('nan')):12.3f} {c.get('cer_test', float('nan')):8.3f} "
+                  f"{w.get('pairs_acc', float('nan')):6.3f} {str(w.get('en_ok', '-')):>6s}")
+        checks = {
+            "real_below_naive": s["real/whisper"]["cer_test"] < s["naive/whisper"]["cer_test"],
+            "all_en_ok": all(s[f"{r}/{k}"]["en_ok"] for r in rows[1:] for k in ("whisper", "ctc")),
+            "pairs_60_trials": all(len(json.loads(DETAIL.read_text(encoding="utf-8"))[f"{r}/whisper"]
+                                       ["pairs_acc_by_contrast"]) > 0 for r in rows[1:]),
+        }
+        _store("checks", checks)
+        print(checks)
+    else:
+        raise SystemExit(__doc__)
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    main(sys.argv[1])

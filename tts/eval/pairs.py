@@ -5,7 +5,6 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from tts.eval.asr import cer_fa
 from tts.inventory import split_ipa
 
 PAIRS_MD = Path(__file__).resolve().parents[1] / "minimal_pairs_test.md"
@@ -38,6 +37,8 @@ def carrier_ipa(word_ipa: str) -> list[str]:
     return split_ipa(CARRIER_IPA.format(word_ipa))
 
 
-def pair_correct(true_word: str, other_word: str, hyp: str) -> bool:
-    """Correct iff the transcript is strictly closer (CER) to the carrier with the true word. Ties are wrong."""
-    return cer_fa(CARRIER_TEXT.format(true_word), hyp) < cer_fa(CARRIER_TEXT.format(other_word), hyp)
+def pair_correct(asr, audio, sr: int, true_word: str, other_word: str) -> bool:
+    """Forced choice: correct iff the recognizer gives the carrier with the true word a strictly higher
+    log-likelihood than the carrier with the other word. Ties are wrong."""
+    ll_true, ll_other = asr.score(audio, sr, [CARRIER_TEXT.format(true_word), CARRIER_TEXT.format(other_word)])
+    return ll_true > ll_other

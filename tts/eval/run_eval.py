@@ -74,7 +74,7 @@ def evaluate(system: System, scorer: str = "whisper", out_dir=None, persian_asr=
     per_item = {it["id"]: cer_fa(it["text"], asr.transcribe(a, sr)) for it, a in zip(test, test_audio)}
     by_c = defaultdict(list)
     for p, w, other, a in pair_audio:
-        by_c[p.contrast].append(pair_correct(w, other, asr.transcribe(a, sr)))
+        by_c[p.contrast].append(pair_correct(asr, a, sr, w, other))
     if persian_asr is None:
         release_models()
 

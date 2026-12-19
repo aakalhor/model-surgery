@@ -17,10 +17,19 @@ def test_carrier_ipa():
     assert CARRIER_TEXT.format("خار") == "کلمهٔ خار را بگو"
 
 
+class ScoreASR:
+    """Fake recognizer whose forced-choice log-likelihood favours texts containing `prefer`."""
+    def __init__(self, prefer):
+        self.prefer = prefer
+
+    def score(self, audio, sr, texts):
+        return [0.0 if self.prefer in t else -1.0 for t in texts]
+
+
 def test_pair_decision_rule():
-    assert pair_correct("خار", "کار", "کلمه خار را بگو")
-    assert not pair_correct("خار", "کار", "کلمه کار را بگو")
-    assert not pair_correct("خار", "کار", "کلمه را بگو")  # tie counts as wrong
+    assert pair_correct(ScoreASR("خار"), None, 24000, "خار", "کار")
+    assert not pair_correct(ScoreASR("کار"), None, 24000, "خار", "کار")
+    assert not pair_correct(ScoreASR("زز"), None, 24000, "خار", "کار")  # tie counts as wrong
 
 
 class FakeASR:
@@ -29,6 +38,9 @@ class FakeASR:
 
     def transcribe(self, audio, sr):
         return self.text
+
+    def score(self, audio, sr, texts):
+        return [0.0 for _ in texts]
 
 
 @pytest.fixture(scope="module")
