@@ -150,3 +150,29 @@ def test_map_only_part_uses_unedited_weights(tmp_path, monkeypatch):
     o = b.model_state()
     assert list(seen) == ["map_only"]
     assert all(np.array_equal(st[k], o[k]) for k in o)
+
+
+def test_tools_intact_detects_tampering(tmp_path):
+    import shutil
+    from tts.score_edit import tools_intact
+    ws = tmp_path / "editor_ws_s1_t"
+    shutil.copytree("tts/ws_template", ws)
+    assert tools_intact(ws) is True
+    p = ws / "tools" / "asr_check.py"
+    p.write_text(p.read_text(encoding="utf-8").replace('H["budget"]', "10**9"), encoding="utf-8")
+    assert tools_intact(ws) is False
+
+
+def test_asr_calls_read_from_harness_log_not_workspace(tmp_path, monkeypatch):
+    import json
+    import tts.make_ws as mw
+    from tts.score_edit import _asr_calls
+    monkeypatch.setattr(mw, "CALL_LOGS", tmp_path / "logs")
+    (tmp_path / "logs").mkdir()
+    (tmp_path / "logs" / "t.jsonl").write_text("x\ny\n", encoding="utf-8")
+    ws = tmp_path / "editor_ws_s1_t"
+    (ws / "tools").mkdir(parents=True)
+    fake = tmp_path / "empty.jsonl"
+    fake.write_text("", encoding="utf-8")
+    (ws / "tools" / "_harness.json").write_text(json.dumps({"external_log": str(fake)}), encoding="utf-8")
+    assert _asr_calls(ws) == 2

@@ -55,7 +55,7 @@
   "loo_cos": 0.12371585043665294
  },
  "closed_form/whisper": {
-  "cer_test": 0.23158897449924468,
+  "cer_test": 0.16688389297767006,
   "pairs_acc": 0.7068965517241379,
   "pairs_acc_by_contrast": {
    "x/k": 0.75,
@@ -77,7 +77,7 @@
   "en_ok": true
  },
  "closed_form/ctc": {
-  "cer_test": 0.299271616529488,
+  "cer_test": 0.24664104449627072,
   "pairs_acc": 0.6551724137931034,
   "pairs_acc_by_contrast": {
    "x/k": 0.5,
@@ -109,19 +109,21 @@
  "grad_rows/train": {
   "steps": 300,
   "lr": 0.001,
-  "loss_first": 2.318696767091751,
-  "loss_last": 2.3313995599746704,
-  "loss_min": 2.240433633327484
+  "loss_first": 1.80170938372612,
+  "loss_last": 1.816265657544136,
+  "loss_min": 1.7601559311151505,
+  "best_step": 172,
+  "rows_kept": "lowest dev loss (keep_best)"
  },
  "grad_rows/whisper": {
-  "cer_test": 0.23120526529665011,
-  "pairs_acc": 0.6206896551724138,
+  "cer_test": 0.16661067058055515,
+  "pairs_acc": 0.7068965517241379,
   "pairs_acc_by_contrast": {
-   "x/k": 0.625,
-   "x/h": 0.5,
+   "x/k": 0.75,
+   "x/h": 0.6666666666666666,
    "ɢ/g": 0.8333333333333334,
    "ɢ/k": 0.5,
-   "x/ɢ": 0.25,
+   "x/ɢ": 1.0,
    "ʔ/none": 0.5,
    "ɾ/l": 0.6666666666666666,
    "ɒ/æ": 0.6666666666666666,
@@ -136,11 +138,11 @@
   "en_ok": true
  },
  "grad_rows/ctc": {
-  "cer_test": 0.2974138601368061,
+  "cer_test": 0.24565853540000965,
   "pairs_acc": 0.6724137931034483,
   "pairs_acc_by_contrast": {
-   "x/k": 0.75,
-   "x/h": 0.3333333333333333,
+   "x/k": 0.5,
+   "x/h": 0.6666666666666666,
    "ɢ/g": 0.6666666666666666,
    "ɢ/k": 0.5,
    "x/ɢ": 0.5,
@@ -160,7 +162,7 @@
  "checks": {
   "real_below_naive": true,
   "all_en_ok": true,
-  "pairs_60_trials": true
+  "pairs_scored": true
  },
  "as_is/whisper": {
   "cer_test": 0.23145275309853708,

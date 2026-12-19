@@ -13,7 +13,10 @@ H = json.loads((HERE / "_harness.json").read_text(encoding="utf-8"))
 
 
 def _norm(t):
-    return " ".join(t.replace("\u200c", " ").split())
+    """Same normalization the harness hashes test sentences with: ZWNJ to space, punctuation removed."""
+    import re
+    t = re.sub(r"[^\w\s]|_", " ", t.replace("\u200c", " "))
+    return " ".join(t.split())
 
 
 def main():

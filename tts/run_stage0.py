@@ -39,6 +39,14 @@ def _eval_both(name, system):
         print(name, scorer, _short(r))
 
 
+def _paired(a: dict, b: dict, fn):
+    """Per-item CERs are keyed by sentence id; pair them by id (both must cover the same 100 items)."""
+    if set(a) != set(b):
+        raise ValueError("per-item results cover different sentences")
+    ks = sorted(a)
+    return fn([a[k] for k in ks], [b[k] for k in ks])
+
+
 def _grad_rows_system(base):
     from tts.baselines.closed_form import TARGETS, closed_form_system
     from tts.baselines.common import make_map
@@ -133,8 +141,9 @@ def main(step):
                 "english_audio_identical": d["english_audio_identical"],
                 "english_wer_ok": P["whisper"]["en_ok"] and P["ctc"]["en_ok"],
                 "audit": d["audit"], "deterministic": d["deterministic"], "asr_calls": d["asr_calls"],
-                "vs_baselines_whisper_ci95": {b: paired_bootstrap(P["whisper"]["cer_test_per_item"],
-                                                                  d0[f"{b}/whisper"]["cer_test_per_item"]) for b in BASES},
+                "vs_baselines_whisper_ci95": {b: _paired(P["whisper"]["cer_test_per_item"],
+                                                         d0[f"{b}/whisper"]["cer_test_per_item"], paired_bootstrap)
+                                              for b in BASES},
             }
         cw = [out["runs"][r]["cer"]["whisper"] for r in "abc"]
         out["fable_mean"] = {k: float(np.mean([out["runs"][r]["cer"][k] for r in "abc"])) for k in ("whisper", "ctc")}

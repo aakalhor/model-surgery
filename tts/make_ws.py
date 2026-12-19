@@ -16,7 +16,10 @@ CALL_LOGS = TTS / "out" / "asr_calls"
 
 
 def _norm(t: str) -> str:
-    return " ".join(t.replace("\u200c", " ").split())
+    """Must match ws_template/tools/asr_check.py: ZWNJ to space, punctuation removed, spaces collapsed."""
+    import re
+    t = re.sub(r"[^\w\s]|_", " ", t.replace("\u200c", " "))
+    return " ".join(t.split())
 
 
 def make_ws(run: str) -> Path:

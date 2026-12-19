@@ -67,3 +67,11 @@ def test_asr_check_refuses_test_sentence(ws):
     dev = json.loads((ws / "dev" / "dev.json").read_text(encoding="utf-8"))[0]
     r = _run(ws, "tools/asr_check.py", f"dev/{dev['id']}.wav", split_items("test")[0]["text"])
     assert r.returncode != 0 and "not allowed" in (r.stdout + r.stderr).lower()
+
+
+def test_asr_check_refuses_test_sentence_with_punctuation(ws):
+    log = Path(json.loads((ws / "tools" / "_harness.json").read_text())["external_log"])
+    log.write_text("", encoding="utf-8")
+    dev = json.loads((ws / "dev" / "dev.json").read_text(encoding="utf-8"))[0]
+    r = _run(ws, "tools/asr_check.py", f"dev/{dev['id']}.wav", split_items("test")[0]["text"] + ".")
+    assert r.returncode != 0 and "not allowed" in (r.stdout + r.stderr).lower()

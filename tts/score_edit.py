@@ -60,16 +60,23 @@ def _english_audio_identical(base, edited) -> bool:
 
 
 def _asr_calls(ws: Path) -> int | None:
-    h = ws / "tools" / "_harness.json"
-    if not h.exists():
-        return None
-    log = Path(json.loads(h.read_text(encoding="utf-8"))["external_log"])
-    return len(log.read_text(encoding="utf-8").splitlines()) if log.exists() else 0
+    """Recognizer calls, read from the harness's own log (never from a path stored in the workspace)."""
+    import tts.make_ws as mw
+
+    run = ws.name.split("editor_ws_s1_", 1)[-1]
+    log = mw.CALL_LOGS / f"{run}.jsonl"
+    return len(log.read_text(encoding="utf-8").splitlines()) if log.exists() else None
 
 
-PARTS = ("whisper", "ctc", "map_only")
-# map_only: the editor's phoneme map on the UNEDITED base model (editor rows removed). full - map_only = what the
-# edited rows add on top of the map. (The earlier 2x2 grid cells g1-g3 are kept readable in old caches only.)
+def tools_intact(ws: Path) -> bool:
+    """Every tool the editor was given is byte-identical to the template (the editor could edit them)."""
+    tpl = Path(__file__).resolve().parent / "ws_template" / "tools"
+    for f in tpl.rglob("*"):
+        if f.is_file() and "__pycache__" not in f.parts:
+            g = ws / "tools" / f.relative_to(tpl)
+            if not g.exists() or g.read_bytes() != f.read_bytes():
+                return False
+    return True
 
 
 def score_edit(ws: Path, do_eval: bool = True, base=None, parts=None) -> dict:
@@ -107,6 +114,7 @@ def score_edit(ws: Path, do_eval: bool = True, base=None, parts=None) -> dict:
         "ws": ws.name, "audit": audit, "deterministic": deterministic,
         "english_rows_changed": len(eng_changed), "other_params_changed": other, "new_rows": new_rows,
         "asr_calls": _asr_calls(ws),
+        "tools_intact": tools_intact(ws),
         "english_audio_identical": _english_audio_identical(base, edited),
     }
     if not do_eval:
