@@ -1,0 +1,46 @@
+import numpy as np
+import pytest
+
+from tts.baselines.grad_rows import ctc_items, english_items, fit_rows
+from tts.kokoro_io import load_base
+
+
+@pytest.fixture(scope="module")
+def base():
+    return load_base()
+
+
+def test_only_new_rows_change(base):
+    items = ctc_items(base, "ctc")[:2]
+    rows = [base.vocab["x"], base.vocab["ɢ"]]
+    state, hist = fit_rows(base, items, rows, "ctc", steps=5, lr=1e-2, seed=0)
+    before = base.model_state()
+    for k in before:
+        if k in base.table_names:
+            mask = np.ones(len(before[k]), bool)
+            mask[rows] = False
+            assert np.array_equal(before[k][mask], state[k][mask]), k
+        else:
+            assert np.array_equal(before[k], state[k]), k
+
+
+def test_loss_decreases(base):
+    items = ctc_items(base, "ctc")
+    rows = [base.vocab[s] for s in ("x", "ɢ", "r")]
+    _, hist = fit_rows(base, items, rows, "ctc", steps=50, lr=1e-2, seed=0)
+    print("persian loss step0", hist[0], "step50", hist[-1])
+    assert hist[-1] < hist[0]
+
+
+def test_english_sanity(base):
+    """Zero three English rows, then fit them back on 5 English sentences: English CTC loss must drop."""
+    rows = [base.vocab[s] for s in ("k", "s", "t")]
+    state = base.model_state()
+    for name in base.table_names:
+        state[name][rows] = 0
+    from tts.kokoro_io import build_from_state
+    broken = build_from_state(base, state, base.vocab)
+    items = english_items(broken)
+    _, hist = fit_rows(broken, items, rows, "en", steps=50, lr=1e-2, seed=0)
+    print("english loss step0", hist[0], "step50", hist[-1])
+    assert hist[-1] < hist[0]
