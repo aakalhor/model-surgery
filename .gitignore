@@ -35,3 +35,4 @@ tts/**/*.wav
 tts/**/*.npz
 tts/**/*.pth
 tts/editor_ws*/weights/
+tts/editor_ws_s1_pytest/
