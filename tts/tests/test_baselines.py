@@ -61,3 +61,14 @@ def test_closed_form_loo_positive(base):
     fit = closed_form_fit(base)
     print("lambda", fit["lam"], "LOO cosine", fit["loo_cos"])
     assert fit["loo_cos"] > 0
+
+
+def test_as_is_uses_existing_rows():
+    from tts.baselines.naive import as_is_system
+    from tts.kokoro_io import load_base
+    b = load_base()
+    s = as_is_system(b)
+    v = b.vocab
+    assert s.phoneme_map(["x", "r", "ɢ", "e", "o", "g"]) == [v["x"], v["r"], v["ɢ"], v["e"], v["o"], v["ɡ"]]
+    st, o = s.base.model_state(), b.model_state()
+    assert all((st[k] == o[k]).all() for k in o)

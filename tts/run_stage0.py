@@ -68,6 +68,9 @@ def main(step):
     elif step == "naive":
         from tts.baselines.naive import naive_system
         _eval_both("naive", naive_system(load_base()))
+    elif step == "as_is":
+        from tts.baselines.naive import as_is_system
+        _eval_both("as_is", as_is_system(load_base()))
     elif step == "closed_form":
         from tts.baselines.closed_form import closed_form_fit, closed_form_system
         base = load_base()
@@ -104,7 +107,7 @@ def main(step):
         _eval_both("grad_rows", _grad_rows_system(load_base()))
     elif step == "summary":
         s = json.loads(SUMMARY.read_text(encoding="utf-8"))
-        rows = ["real", "naive", "closed_form", "grad_rows"]
+        rows = ["real", "naive", "as_is", "closed_form", "grad_rows"]
         print(f"{'system':12s} {'CER whisper':>12s} {'CER ctc':>8s} {'pairs':>6s} {'en_ok':>6s}")
         for r in rows:
             w, c = s.get(f"{r}/whisper", {}), s.get(f"{r}/ctc", {})
