@@ -77,3 +77,9 @@ def test_en_ok_threshold(base):
     r = evaluate(sysm, persian_asr=FakeASR("سلام"), english_asr=FakeASR("the birch canoe"), en_wer_base=0.5, limit=1)
     assert r["en_ok"] == (r["en_wer"] - r["en_wer_base"] <= 0.01)
     assert set(r) >= {"cer_test", "cer_test_per_item", "pairs_acc", "pairs_acc_by_contrast", "en_wer", "en_wer_base", "en_ok"}
+
+
+def test_scorable_pairs_drop_identical_spelling():
+    from tts.eval.pairs import scorable_pairs
+    ps = scorable_pairs()
+    assert len(ps) == 29 and 20 not in [p.idx for p in ps]

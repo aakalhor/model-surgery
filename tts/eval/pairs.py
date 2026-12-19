@@ -42,3 +42,12 @@ def pair_correct(asr, audio, sr: int, true_word: str, other_word: str) -> bool:
     log-likelihood than the carrier with the other word. Ties are wrong."""
     ll_true, ll_other = asr.score(audio, sr, [CARRIER_TEXT.format(true_word), CARRIER_TEXT.format(other_word)])
     return ll_true > ll_other
+
+
+def scorable_pairs() -> list[Pair]:
+    """Pairs a text recognizer can score: drops pairs whose carrier texts are identical once diacritics are
+    removed (pair 20, کُرّه/کَره: Persian spelling does not mark the trill). Those are judged by ear."""
+    from tts.eval.asr import _norm_fa
+
+    return [p for p in load_pairs()
+            if _norm_fa(CARRIER_TEXT.format(p.a_word)) != _norm_fa(CARRIER_TEXT.format(p.b_word))]

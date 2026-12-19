@@ -9,7 +9,7 @@ import numpy as np
 
 from tts.data_mana import load_clip, split_items
 from tts.eval.asr import EnglishASR, PersianASR, cer_fa, release_models, wer_en
-from tts.eval.pairs import load_pairs, carrier_ipa, pair_correct
+from tts.eval.pairs import carrier_ipa, pair_correct, scorable_pairs
 from tts.inventory import retention_sentences
 from tts.kokoro_io import UnknownSymbolError, english_ipa, n_rows, synth, tokens_from_ipa
 from tts.system import System
@@ -62,7 +62,7 @@ def evaluate(system: System, scorer: str = "whisper", out_dir=None, persian_asr=
         a = synth(system.base, _tokens(system, it["ipa"])).audio
         test_audio.append(a)
         _save(out_dir, f"test_{it['id']}", a, sr)
-    pairs = load_pairs()[:limit]
+    pairs = scorable_pairs()[:limit]
     pair_audio = []
     for p in pairs:
         for w, ipa, other in ((p.a_word, p.a_ipa, p.b_word), (p.b_word, p.b_ipa, p.a_word)):
