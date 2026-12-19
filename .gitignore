@@ -29,3 +29,4 @@ spike/**/aug*.png
 spike/**/view/
 spike/**/viz_mnist.png
 spike/**/edited_weights.npz
+.superpowers/
