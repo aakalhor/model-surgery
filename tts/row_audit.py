@@ -1,4 +1,6 @@
-"""Which token rows did English training actually use? untrained := english_count == 0."""
+"""Which token rows did English training actually use? untrained := english_count == 0, counted over
+the 720 Harvard sentences phonemized with BOTH v0.19 English front-ends (en-us and en-gb), since v0.19
+was trained with American and British voices."""
 import json
 from collections import Counter
 from pathlib import Path
@@ -14,7 +16,8 @@ OUT = Path(__file__).resolve().parent / "artifacts" / "row_audit.json"
 def row_audit(base: Base) -> list[dict]:
     counts = Counter()
     for sent in harvard():
-        counts.update(english_ipa(sent))
+        counts.update(english_ipa(sent, "a"))
+        counts.update(english_ipa(sent, "b"))
     sd = base.model_state()
     pl, te = (sd[n] for n in base.table_names)
     used = [s for s in base.vocab if counts[s] > 0]

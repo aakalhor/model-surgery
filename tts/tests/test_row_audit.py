@@ -24,3 +24,8 @@ def test_row_fields(rows):
     need = {"symbol", "index", "english_count", "norm_plbert", "norm_textenc",
             "nearest_used_symbol", "cos_nearest", "untrained"}
     assert all(need <= set(r) for r in rows)
+
+
+def test_british_symbols_counted(rows):
+    by = {r["symbol"]: r for r in rows}
+    assert by["ɒ"]["english_count"] > 0  # en-gb "lot"

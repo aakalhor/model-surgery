@@ -134,9 +134,10 @@ def build_from_state(base: Base, state: dict, vocab: dict[str, int]) -> Base:
                 device=base.device)
 
 
-def english_ipa(text: str) -> list[str]:
-    """v0.19's own English front-end (espeak en-us + its normalisation), one symbol per vocab char."""
-    return list(_kokoro().phonemize(text, "a"))
+def english_ipa(text: str, lang: str = "a") -> list[str]:
+    """v0.19's own English front-end (espeak + its normalisation), one symbol per vocab char.
+    lang "a" = American (en-us, used for synthesis), "b" = British (en-gb; v0.19 has British voices)."""
+    return list(_kokoro().phonemize(text, lang))
 
 
 def tokens_from_ipa(base: Base, ipa: list[str]) -> list[int]:
