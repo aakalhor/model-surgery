@@ -83,3 +83,24 @@ def test_scorable_pairs_drop_identical_spelling():
     from tts.eval.pairs import scorable_pairs
     ps = scorable_pairs()
     assert len(ps) == 29 and 20 not in [p.idx for p in ps]
+
+
+def test_pair_stats_binomial():
+    from tts.eval.pairs import pair_stats
+    r = pair_stats(correct=6, n=8)
+    assert r["n"] == 8 and abs(r["acc"] - 0.75) < 1e-9
+    assert abs(r["p_one_sided"] - 0.14453125) < 1e-6   # P(X>=6 | n=8, 0.5)
+    assert r["ci95"][0] < 0.75 < r["ci95"][1]
+
+
+def test_paired_bootstrap_ci():
+    import numpy as np
+    from tts.eval.run_eval import paired_bootstrap
+    a = np.full(100, 0.10)
+    b = np.full(100, 0.20)
+    lo, hi = paired_bootstrap(a, b)
+    assert abs(lo + 0.10) < 1e-9 and abs(hi + 0.10) < 1e-9
+    rng = np.random.default_rng(0)
+    x = rng.random(100)
+    lo, hi = paired_bootstrap(x, x + rng.normal(0, 0.01, 100))
+    assert lo < 0 < hi

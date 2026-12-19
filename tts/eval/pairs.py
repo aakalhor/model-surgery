@@ -51,3 +51,15 @@ def scorable_pairs() -> list[Pair]:
 
     return [p for p in load_pairs()
             if _norm_fa(CARRIER_TEXT.format(p.a_word)) != _norm_fa(CARRIER_TEXT.format(p.b_word))]
+
+
+def pair_stats(correct: int, n: int) -> dict:
+    """Accuracy over n forced-choice trials, one-sided exact binomial p against chance (0.5), Wilson 95% CI."""
+    from math import comb, sqrt
+
+    p = sum(comb(n, k) for k in range(correct, n + 1)) / 2 ** n
+    acc = correct / n
+    z = 1.959964
+    c = (acc + z * z / (2 * n)) / (1 + z * z / n)
+    h = z * sqrt(acc * (1 - acc) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return {"correct": correct, "n": n, "acc": acc, "p_one_sided": p, "ci95": [c - h, c + h]}

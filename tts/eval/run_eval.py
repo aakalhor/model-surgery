@@ -97,3 +97,11 @@ def reference_points(scorer: str = "whisper") -> dict:
     per = {it["id"]: cer_fa(it["text"], asr.transcribe(load_clip(it["id"], 16000), 16000)) for it in split_items("test")}
     release_models()
     return {"scorer": scorer, "cer_real": float(np.mean(list(per.values()))), "cer_real_per_item": per}
+
+
+def paired_bootstrap(a, b, n_boot: int = 10000, seed: int = 0) -> tuple[float, float]:
+    """95% CI of mean(a - b) over items, resampling items with replacement (a, b: per-item CER, same order)."""
+    d = np.asarray(a, float) - np.asarray(b, float)
+    rng = np.random.default_rng(seed)
+    means = d[rng.integers(0, len(d), (n_boot, len(d)))].mean(1)
+    return float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))

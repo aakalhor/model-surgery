@@ -20,7 +20,10 @@ def test_naive_cannot_tell_x_from_k(base):
 def test_naive_maps_every_persian_symbol(base):
     m = naive_system(base).phoneme_map
     for s in PERSIAN_PHONEMES + (" ", ".", ",", "?", "!"):
-        assert m([s]), s
+        if s == "ʔ":
+            assert m([s]) == [], "spec 7.3: naive drops ʔ"
+        else:
+            assert m([s]), s
 
 
 def test_naive_uses_ipa_g(base):
@@ -72,3 +75,38 @@ def test_as_is_uses_existing_rows():
     assert s.phoneme_map(["x", "r", "ɢ", "e", "o", "g"]) == [v["x"], v["r"], v["ɢ"], v["e"], v["o"], v["ɡ"]]
     st, o = s.base.model_state(), b.model_state()
     assert all((st[k] == o[k]).all() for k in o)
+
+
+def test_closed_form_rows_at_trained_scale():
+    """Ridge shrinks predictions toward the mean row (norm ~0.28 vs trained ~1.0); rows must be rescaled."""
+    import numpy as np
+    from tts.baselines.closed_form import TARGETS, closed_form_system
+    from tts.baselines.common import used_symbols
+    from tts.kokoro_io import load_base
+    b = load_base()
+    s = closed_form_system(b)
+    st, o = s.base.model_state(), b.model_state()
+    for name in b.table_names:
+        med = np.median([np.linalg.norm(o[name][b.vocab[u]]) for u in used_symbols()])
+        for t in TARGETS:
+            assert abs(np.linalg.norm(st[name][b.vocab[t]]) / med - 1) < 0.01, (name, t)
+
+
+def test_naive_drops_glottal_stop():
+    """Spec §7.3: the naive map drops ʔ (ʔ is English-used, so the fallback alone never fired)."""
+    from tts.baselines.naive import naive_system
+    from tts.kokoro_io import load_base
+    b = load_base()
+    s = naive_system(b)
+    assert s.phoneme_map(["ʔ", "æ", "b"]) == s.phoneme_map(["æ", "b"])
+
+
+def test_rule_map_vowels_and_final_stress():
+    from tts.baselines.naive import rule_map_system
+    from tts.kokoro_io import load_base
+    b = load_base()
+    v = b.vocab
+    s = rule_map_system(b)
+    got = s.phoneme_map(["ʔ", "k", "e", "t", "ɒ", "b", " ", "x", "o", "b", "."])
+    want = [v[c] for c in ["k", "ɛ", "t", "ˈ", "ɑ", "b", " ", "k", "ˈ", "ɔ", "b", "."]]
+    assert got == want

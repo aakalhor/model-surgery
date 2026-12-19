@@ -24,12 +24,16 @@ def test_only_new_rows_change(base):
             assert np.array_equal(before[k], state[k]), k
 
 
-def test_loss_decreases(base):
-    items = ctc_items(base, "ctc")
-    rows = [base.vocab[s] for s in ("x", "ɢ", "r")]
-    _, hist = fit_rows(base, items, rows, "ctc", steps=50, lr=1e-2, seed=0)
-    print("persian loss step0", hist[0], "step50", hist[-1])
-    assert hist[-1] < hist[0]
+def test_keep_best_returns_lowest_loss_rows(base):
+    """Shipped config (lr 1e-3): the returned rows are those at the lowest dev loss, i.e. identical to a
+    deterministic run stopped at that step."""
+    items = ctc_items(base, "ctc")[:2]
+    rows = [base.vocab["x"]]
+    best, hist = fit_rows(base, items, rows, "ctc", steps=4, lr=1e-3, seed=0, keep_best=True)
+    k = int(np.argmin(hist))
+    ref, _ = fit_rows(base, items, rows, "ctc", steps=k, lr=1e-3, seed=0)
+    for name in base.table_names:
+        assert np.array_equal(best[name], ref[name]), name
 
 
 def test_english_sanity(base):

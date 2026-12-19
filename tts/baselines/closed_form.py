@@ -91,7 +91,13 @@ def closed_form_fit(base: Base) -> dict:
             best = (lam, score)
     lam = best[0]
     Ws = [_ridge(X, Y, lam) for Y in Ys]
-    pred = {s: tuple(_predict(W, FEATURES[s][None])[0] for W in Ws) for s in TARGETS}
+    # ridge shrinks predictions toward the mean row; put each predicted row at the median norm of the
+    # trained (English-used) rows of its table, so the new rows are as loud as real ones
+    med = [float(np.median(np.linalg.norm(t[[base.vocab[u] for u in used_symbols()]], axis=1))) for t in tabs]
+    pred = {}
+    for s in TARGETS:
+        vs = [_predict(W, FEATURES[s][None])[0] for W in Ws]
+        pred[s] = tuple(v * (m / np.linalg.norm(v)) for v, m in zip(vs, med))
     return {"lam": lam, "loo_cos": best[1], "fit_symbols": syms, "pred": pred}
 
 

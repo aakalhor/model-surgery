@@ -77,10 +77,11 @@ def _loss(base, proc, model, tokens, text, kind):
 
 
 def fit_rows(base: Base, items, rows: list[int], kind: str = "ctc", steps: int = 300, lr: float = 1e-2,
-             seed: int = 0, ckpt=None, chunk: int | None = None):
+             seed: int = 0, ckpt=None, chunk: int | None = None, keep_best: bool = False):
     """Fit only `rows` of both token tables. Returns (numpy state, per-step loss history).
     With `ckpt` (a path) and `chunk`, runs at most `chunk` optimizer steps per call and resumes from the
-    checkpoint; the run is finished when len(history) == steps + 1."""
+    checkpoint; the run is finished when len(history) == steps + 1. With keep_best, the returned state holds
+    the rows at the lowest loss seen (history[i] is the loss after i steps)."""
     torch.manual_seed(seed)
     prev_det = torch.are_deterministic_algorithms_enabled()
     torch.use_deterministic_algorithms(True, warn_only=True)  # the vocoder's reflection-pad backward has no deterministic CUDA kernel
@@ -106,6 +107,10 @@ def fit_rows(base: Base, items, rows: list[int], kind: str = "ctc", steps: int =
                 t.copy_(saved)
         opt.load_state_dict(ck["opt"])
         hist = list(ck["hist"])
+        best_tabs = ck.get("best")
+    if not (ckpt is not None and _P(ckpt).exists()):
+        best_tabs = None
+    best_loss = min(hist) if hist else float("inf")
     budget = chunk if chunk is not None else steps + 1
     done_steps = 0
     try:
@@ -117,6 +122,9 @@ def fit_rows(base: Base, items, rows: list[int], kind: str = "ctc", steps: int =
                 loss.backward()
                 total += float(loss.detach())
             hist.append(total)
+            if total < best_loss:
+                best_loss = total
+                best_tabs = [t.detach().clone() for t in tables]
             if len(hist) == steps + 1:
                 break
             if done_steps >= budget:
@@ -136,9 +144,14 @@ def fit_rows(base: Base, items, rows: list[int], kind: str = "ctc", steps: int =
     finally:
         torch.use_deterministic_algorithms(prev_det)
         if ckpt is not None:
-            torch.save({"tables": [t.detach().clone() for t in tables], "opt": opt.state_dict(), "hist": hist}, ckpt)
+            torch.save({"tables": [t.detach().clone() for t in tables], "opt": opt.state_dict(), "hist": hist,
+                        "best": best_tabs}, ckpt)
         for t in tables:
             t.requires_grad_(False)
+    if keep_best and best_tabs is not None:
+        with torch.no_grad():
+            for t, b in zip(tables, best_tabs):
+                t.copy_(b)
     state = base.model_state()
     for name, t, k in zip(base.table_names, tables, keep):
         with torch.no_grad():

@@ -122,3 +122,31 @@ def test_score_cache_invalidated_when_edit_changes(tmp_path, monkeypatch):
     (ws / "edit.py").write_text((ws / "edit.py").read_text(encoding="utf-8") + "\n# changed\n", encoding="utf-8")
     se.score_edit(ws, parts=["ctc"])
     assert calls == ["ctc", "ctc"]
+
+
+def test_map_only_part_uses_unedited_weights(tmp_path, monkeypatch):
+    """'map_only' = the editor's phoneme map on the base model with no rows edited (review I4)."""
+    import numpy as np
+    import tts.eval.run_eval as rv
+    import tts.score_edit as se
+    seen = {}
+
+    def fake_eval(system, scorer="whisper", **kw):
+        seen[system.name] = system
+        return {"cer_test": 0.5, "pairs_acc": 0.5, "en_ok": True}
+
+    monkeypatch.setattr(rv, "evaluate", fake_eval)
+    monkeypatch.setattr(se, "ART", tmp_path)
+    ws = _ws(tmp_path, """
+    def edit(state, vocab):
+        state["text_encoder.embedding.weight"][vocab["ɢ"]] = 7
+        return state, vocab, _map(vocab)
+    """)
+    se.score_edit(ws, parts=["map_only"])
+    sysm = next(iter(seen.values()))
+    st = sysm.base.model_state()
+    from tts.kokoro_io import load_base
+    b = load_base()
+    o = b.model_state()
+    assert list(seen) == ["map_only"]
+    assert all(np.array_equal(st[k], o[k]) for k in o)

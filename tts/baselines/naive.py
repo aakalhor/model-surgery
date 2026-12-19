@@ -9,7 +9,47 @@ NAIVE_FALLBACK = {"x": "k", "ɢ": "ɡ", "g": "ɡ", "ʔ": "", "r": "ɹ", "ɾ": "�
 
 
 def naive_system(base: Base) -> System:
-    return System("naive", base, make_map(base, NAIVE_FALLBACK))
+    m = make_map(base, NAIVE_FALLBACK)
+    # spec §7.3: the naive map drops ʔ; ʔ is English-used, so the fallback above never reaches it
+    return System("naive", base, lambda ipa: m([p for p in ipa if p != "ʔ"]))
+
+
+VOWELS = ("æ", "e", "o", "ɒ", "i", "u")
+BOUNDARY = (" ", ".", ",", "?", "!")
+
+
+def rule_map_system(base: Base) -> System:
+    """No-LLM rule baseline from the sound guide alone: every Persian phoneme with a NAIVE_FALLBACK entry
+    takes it even if English uses the symbol (ʔ dropped, e→ɛ, o→ɔ, ɒ→ɑ, ɾ/r→ɹ, x→k, ɢ→ɡ), and a primary
+    stress mark goes before the last vowel of every word (the guide: Persian stresses the final syllable).
+    Written after the Stage 1 results were seen (review I3)."""
+    def one(p):
+        if p in NAIVE_FALLBACK:
+            f = NAIVE_FALLBACK[p]
+            return [base.vocab[f]] if f else []
+        return [base.vocab[c] for c in p]
+
+    def pmap(ipa):
+        out, word = [], []
+
+        def flush():
+            last = max((i for i, p in enumerate(word) if p in VOWELS), default=None)
+            for i, p in enumerate(word):
+                if i == last:
+                    out.append(base.vocab["ˈ"])
+                out.extend(one(p))
+            word.clear()
+
+        for p in ipa:
+            if p in BOUNDARY:
+                flush()
+                out.append(base.vocab[p])
+            else:
+                word.append(p)
+        flush()
+        return out
+
+    return System("rule_map", base, pmap)
 
 
 def as_is_system(base: Base) -> System:

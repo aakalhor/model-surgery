@@ -67,7 +67,9 @@ def _asr_calls(ws: Path) -> int | None:
     return len(log.read_text(encoding="utf-8").splitlines()) if log.exists() else 0
 
 
-PARTS = ("whisper", "ctc", "grid_g1", "grid_g2", "grid_g3")
+PARTS = ("whisper", "ctc", "map_only")
+# map_only: the editor's phoneme map on the UNEDITED base model (editor rows removed). full - map_only = what the
+# edited rows add on top of the map. (The earlier 2x2 grid cells g1-g3 are kept readable in old caches only.)
 
 
 def score_edit(ws: Path, do_eval: bool = True, base=None, parts=None) -> dict:
@@ -131,6 +133,11 @@ def score_edit(ws: Path, do_eval: bool = True, base=None, parts=None) -> dict:
             r = rv.evaluate(fable, "whisper", out_dir=Path("tts/out") / ws.name)
         elif part == "ctc":
             r = rv.evaluate(fable, "ctc")
+        elif part == "map_only":
+            try:
+                r = rv.evaluate(System("map_only", base, pmap))
+            except UnknownSymbolError as e:
+                r = {"cer_test": f"n/a: editor map needs rows the base model lacks ({e})"}
         else:
             cf = cf or closed_form_system(base)
             if part == "grid_g1":
@@ -150,11 +157,9 @@ def score_edit(ws: Path, do_eval: bool = True, base=None, parts=None) -> dict:
         result["eval"] = got["whisper"]
     if "ctc" in got:
         result["eval_ctc"] = got["ctc"]
-    if all(k in got for k in PARTS):
-        result["grid_2x2"] = {"naive_map|closed_form_weights": got["grid_g1"]["cer_test"],
-                              "naive_map|editor_weights": got["grid_g2"]["cer_test"],
-                              "editor_map|editor_weights": got["whisper"]["cer_test"],
-                              "editor_map|closed_form_weights": got["grid_g3"]["cer_test"]}
+    if "map_only" in got and "whisper" in got:
+        result["map_vs_rows"] = {"full_edit": got["whisper"]["cer_test"],
+                                 "map_only_editor_rows_removed": got["map_only"]["cer_test"]}
     cache.update(result)
     out.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding="utf-8")
     return result
