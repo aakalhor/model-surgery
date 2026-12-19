@@ -81,3 +81,44 @@ def test_score_parts_resume(tmp_path, monkeypatch):
     assert calls == ["ctc"]
     r = se.score_edit(ws, parts=["whisper"])
     assert calls == ["ctc", "whisper"] and r["eval_ctc"]["cer_test"] == 0.5 and r["eval"]["cer_test"] == 0.5
+
+
+def test_score_counts_punctuation_rows(tmp_path):
+    """English questions use the ? row (v0.19 keeps punctuation), so overwriting it is an English change."""
+    ws = _ws(tmp_path, """
+    def edit(state, vocab):
+        for k in ("bert.embeddings.word_embeddings.weight", "text_encoder.embedding.weight"):
+            state[k][vocab["?"]] = state[k][vocab["."]]
+        return state, vocab, _map(vocab)
+    """)
+    r = score_edit(ws, do_eval=False)
+    assert r["english_rows_changed"] == 1
+    assert r["english_audio_identical"] is False
+
+
+def test_score_english_audio_identical_for_clean_edit(tmp_path):
+    ws = _ws(tmp_path, """
+    def edit(state, vocab):
+        k = "text_encoder.embedding.weight"
+        state[k][vocab["ɢ"]] = 0
+        return state, vocab, _map(vocab)
+    """)
+    r = score_edit(ws, do_eval=False)
+    assert r["english_rows_changed"] == 0 and r["english_audio_identical"] is True
+
+
+def test_score_cache_invalidated_when_edit_changes(tmp_path, monkeypatch):
+    import tts.eval.run_eval as rv
+    import tts.score_edit as se
+    calls = []
+    monkeypatch.setattr(rv, "evaluate", lambda system, scorer="whisper", **kw: calls.append(scorer) or
+                        {"cer_test": 0.5, "pairs_acc": 0.5, "en_ok": True})
+    monkeypatch.setattr(se, "ART", tmp_path)
+    ws = _ws(tmp_path, """
+    def edit(state, vocab):
+        return state, vocab, _map(vocab)
+    """)
+    se.score_edit(ws, parts=["ctc"])
+    (ws / "edit.py").write_text((ws / "edit.py").read_text(encoding="utf-8") + "\n# changed\n", encoding="utf-8")
+    se.score_edit(ws, parts=["ctc"])
+    assert calls == ["ctc", "ctc"]

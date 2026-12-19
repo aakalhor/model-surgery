@@ -16,6 +16,17 @@ def used_symbols() -> frozenset[str]:
     return frozenset(r["symbol"] for r in json.loads(AUDIT.read_text(encoding="utf-8")) if r["english_count"] > 0)
 
 
+# v0.19's English front-end keeps punctuation (preserve_punctuation=True) and writes stress/length marks,
+# so these rows are English rows even though the Harvard sentences never use some of them (? ! ; : ...)
+ENGLISH_PUNCT = tuple(';:,.!?¡¿—…"«»“” ') + ("ˈ", "ˌ", "ː")
+
+
+@lru_cache(maxsize=1)
+def protected_symbols() -> frozenset[str]:
+    """Every row English synthesis can use: Harvard-used symbols plus all punctuation and prosody marks."""
+    return used_symbols() | frozenset(ENGLISH_PUNCT)
+
+
 def make_map(base: Base, fallback: dict[str, str], own_rows: dict[str, int] | None = None):
     """Phoneme map: pass-through tokens and English-used symbols map to themselves; multi-char symbols
     (tʃ, dʒ) to their chars; `own_rows` symbols to their own row; others via `fallback` ("" drops)."""

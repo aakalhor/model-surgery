@@ -15,8 +15,8 @@ from pathlib import Path
 
 import numpy as np
 
-from tts.baselines.common import used_symbols
-from tts.kokoro_io import UnknownSymbolError, load_base, n_rows
+from tts.baselines.common import protected_symbols
+from tts.kokoro_io import UnknownSymbolError, build_from_state, load_base, n_rows
 
 ART = Path(__file__).resolve().parent / "artifacts"
 AUDIT = re.compile(r"optim|backward|\.grad\b|lstsq|pinv|soundfile|librosa|wave\.open|torchaudio|"
@@ -45,6 +45,18 @@ def _probe_inputs() -> list[list[str]]:
     from tts.inventory import PERSIAN_PHONEMES
 
     return [list(PERSIAN_PHONEMES) + [" ", ".", ",", "?", "!"]] + [it["ipa"] for it in split_items("dev")]
+
+
+def _english_audio_identical(base, edited) -> bool:
+    """English synthesis with punctuation the retention set lacks must be bit-identical after the edit."""
+    from tts.inventory import PUNCT_SENTENCES, retention_sentences
+    from tts.kokoro_io import english_ipa, synth, tokens_from_ipa
+
+    for sent in (*PUNCT_SENTENCES, *retention_sentences()[:2]):
+        toks = tokens_from_ipa(base, english_ipa(sent))
+        if not np.array_equal(synth(base, toks).audio, synth(edited, toks).audio):
+            return False
+    return True
 
 
 def _asr_calls(ws: Path) -> int | None:
@@ -76,7 +88,7 @@ def score_edit(ws: Path, do_eval: bool = True, base=None, parts=None) -> dict:
     deterministic = runs[0][3] == runs[1][3]
 
     orig = base.model_state()
-    used_idx = sorted(base.vocab[s] for s in used_symbols())
+    used_idx = sorted(base.vocab[s] for s in protected_symbols() if s in base.vocab)
     eng_changed = set()
     other = 0
     for k, v in orig.items():
@@ -88,10 +100,12 @@ def score_edit(ws: Path, do_eval: bool = True, base=None, parts=None) -> dict:
         elif new.shape != v.shape or not np.array_equal(v, new):
             other += 1
     new_rows = n_rows(vocab) - n_rows(base.vocab)
+    edited = build_from_state(base, state, vocab)
     result = {
         "ws": ws.name, "audit": audit, "deterministic": deterministic,
         "english_rows_changed": len(eng_changed), "other_params_changed": other, "new_rows": new_rows,
         "asr_calls": _asr_calls(ws),
+        "english_audio_identical": _english_audio_identical(base, edited),
     }
     if not do_eval:
         return result
@@ -101,11 +115,13 @@ def score_edit(ws: Path, do_eval: bool = True, base=None, parts=None) -> dict:
     from tts.baselines.common import make_map
     from tts.baselines.naive import NAIVE_FALLBACK
     from tts.eval.asr import release_models
-    from tts.kokoro_io import build_from_state
     from tts.system import System
 
     out = ART / f"edit_results_{ws.name}.json"
     cache = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
+    edit_sha = hashlib.sha256((ws / "edit.py").read_bytes()).hexdigest()
+    if cache.get("edit_sha256") != edit_sha:
+        cache = {"edit_sha256": edit_sha}
     fable = System(ws.name, build_from_state(base, state, vocab), pmap)
     cf = None
     for part in (parts or PARTS):

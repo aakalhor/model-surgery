@@ -18,7 +18,8 @@ prosody/duration predictor → iSTFTNet decoder → audio. Each token id has a r
 `weights/` holds the weights as a flat dict of numpy arrays (`state.npz`, keys `"<part>.<param>"`), the
 vocabulary (`vocab.json`, symbol → id; one symbol per character, so English "tʃ" is the two tokens t, ʃ)
 and the fixed English voice. `row_audit.json` shows, for every token row, how often English text uses
-it (`english_count`). Rows with count 0 were never used by English training.
+it (`english_count`, counted on a small set of English sentences). Punctuation rows (`? ! ; :` ...) and stress/length marks are
+English rows even when their count is 0: the English front-end keeps punctuation. Do not change them.
 
 ## What you get
 
@@ -61,7 +62,7 @@ def edit(state: dict, vocab: dict) -> tuple[dict, dict, callable]:
     phoneme_map), where phoneme_map(list_of_persian_phonemes) -> list[int] token ids."""
 ```
 
-- You may set any rows of the two token tables that English does not use, and add new rows (new
+- You may set any phoneme rows of the two token tables that English does not use (never punctuation or stress/length rows), and add new rows (new
   symbols get id = max id + 1, and both tables grow by one row each). Everything else stays as it is.
 - `phoneme_map` decides how Persian phonemes become tokens. It may map one phoneme to several tokens,
   insert stress or length marks the model knows, and apply context rules (ezafe, stress, question

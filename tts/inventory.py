@@ -32,3 +32,12 @@ def retention_sentences() -> list[str]:
 def editor_english_sentences() -> list[str]:
     """Harvard lists 6-10: English examples the editor may see."""
     return harvard()[50:100]
+
+
+# English sentences with the punctuation the Harvard lists lack; synthesized audio must stay identical
+PUNCT_SENTENCES = (
+    "Is it raining outside today?",
+    "Stop right there!",
+    "Wait; the train is late: take the bus.",
+    "\"Really?\" she asked \u2014 and then she laughed!",
+)
