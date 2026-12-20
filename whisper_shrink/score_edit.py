@@ -176,6 +176,8 @@ def score(ws: Path, fractions=None, items=None, full=None) -> dict:
             continue
         s1, c1 = run_shrink(ws, f, full=(state, cfg))
         a = audit_outputs(state, cfg, s1, c1, stats)
+        gc.collect()
+        torch.cuda.empty_cache()  # the audit's reference copy must not stay reserved while decoding
         n = load.count_params(s1)
         sw = load.load_shrunk(s1, c1)
         torch.cuda.reset_peak_memory_stats()

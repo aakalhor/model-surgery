@@ -99,3 +99,21 @@ def test_run_shrink_keeps_one_output_at_a_time(tmp_path, stats, full):
     ws = _ws(tmp_path, stats, code=code)
     s1, _ = score_edit.run_shrink(ws, 0.5, full=full)
     assert len(s1) == len(full[0])
+
+
+def test_score_frees_gpu_cache_between_audit_and_decoding(tmp_path, stats, full, monkeypatch):
+    # The audit's reference copy stayed in PyTorch's cache, pushing the 8 GB card into shared
+    # memory: decoding ran ~10x slower. The cache must be released before any clip is decoded.
+    from whisper_shrink import eval as ev
+    calls = []
+    real_audit = score_edit.audit_outputs
+    monkeypatch.setattr(score_edit, "audit_outputs", lambda *a: calls.append("audit") or real_audit(*a))
+    real_empty = torch.cuda.empty_cache
+    monkeypatch.setattr(torch.cuda, "empty_cache", lambda: calls.append("empty") or real_empty())
+    monkeypatch.setattr(ev, "score_set", lambda sw, items, name, **k: calls.append("decode") or
+                        {"cer": 0.0, "wer": 0.0, "n": 0, "per_item": {}, "hyp": {}})
+    monkeypatch.setattr(score_edit, "ART", tmp_path / "art")
+    ws = _ws(tmp_path, stats)
+    score_edit.score(ws, fractions=[0.75], items=data.practice_items()[:2], full=full)
+    i = calls.index("audit")
+    assert "empty" in calls[i:calls.index("decode")], calls
