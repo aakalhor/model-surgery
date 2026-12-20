@@ -70,3 +70,13 @@ def test_model_files_present_and_stats(ws):
     assert (ws / "model" / "model.safetensors").exists() and (ws / "model" / "config.json").exists()
     names = {p.name for p in (ws / "stats").glob("*.npz")}
     assert "fa_practice.npz" in names and len(names) == 6
+
+
+def test_full_cer_from_stage0_without_loading(monkeypatch, tmp_path):
+    from whisper_shrink import load, run
+
+    f = tmp_path / "stage0.json"
+    f.write_text(json.dumps({"full": {"practice": {"cer": 0.0655}}}), encoding="utf-8")
+    monkeypatch.setattr(run, "OUT", f)
+    monkeypatch.setattr(load, "load_full", lambda *a, **k: (_ for _ in ()).throw(AssertionError("loaded model")))
+    assert make_ws._full_practice_cer() == pytest.approx(0.0655)

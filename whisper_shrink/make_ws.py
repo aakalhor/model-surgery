@@ -21,7 +21,12 @@ SMALL = ("config.json", "generation_config.json", "tokenizer.json", "tokenizer_c
 
 
 def _full_practice_cer() -> float:
-    from whisper_shrink import eval as ev
+    from whisper_shrink import eval as ev, run
+
+    if run.OUT.exists():                      # Stage 0 already measured it: don't load 3 GB onto a busy GPU
+        d = json.loads(run.OUT.read_text(encoding="utf-8"))
+        if "full" in d:
+            return d["full"]["practice"]["cer"]
 
     return ev.score_set(load.load_shrunk(*load.load_full()), data.practice_items(), "full_practice")["cer"]
 
