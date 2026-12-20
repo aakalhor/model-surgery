@@ -44,3 +44,4 @@ tts/editor_ws*/tools/
 tts/editor_ws*/**/*.png
 tts/editor_ws*/persian_sound_guide.md
 tts/editor_ws*/row_audit.json
+whisper_shrink/out/
