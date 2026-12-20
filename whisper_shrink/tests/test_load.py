@@ -74,3 +74,11 @@ def test_dropped_decoder_layers_cache_consistent(full, feats):
     cached = decode.greedy_ids(sw, feats[:1], max_new=10)[0]
     uncached = decode.greedy_ids(sw, feats[:1], max_new=10, use_cache=False)[0]
     assert cached == uncached
+
+
+def test_dropped_encoder_layers_build(full, feats):
+    state, cfg = _clone(*full)
+    s2, c2 = load.apply_cuts(state, cfg, {"drop_layers": {"encoder": [0, 31]}})
+    sw = load.load_shrunk(s2, c2)
+    assert len(sw.model.model.encoder.layers) == 30
+    assert len(decode.greedy_ids(sw, feats[:1], max_new=5)) == 1

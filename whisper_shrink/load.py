@@ -193,7 +193,8 @@ class ShrunkWhisper:
 def _hf_config(cfg: dict, n_enc: int, n_dec: int, vocab: list[int] | None):
     from transformers import WhisperConfig
 
-    c = {k: v for k, v in cfg.items() if k != "layout"}
+    # num_hidden_layers is an alias of encoder_layers in WhisperConfig and would override the real count
+    c = {k: v for k, v in cfg.items() if k not in ("layout", "num_hidden_layers")}
     c["encoder_layers"], c["decoder_layers"] = n_enc, n_dec
     if vocab is not None:
         c["vocab_size"] = len(vocab)
