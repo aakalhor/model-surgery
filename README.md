@@ -240,7 +240,7 @@ Three speech runs with identical inputs scored 10.6%, 13.6% and 16.0%. The headl
 - **Shrinking, the padding issue:** the encoder averages behind the bias formula (`mean_act`) were taken over the whole 30-second window, so about half of each average is silence padding, while the other statistics used speech frames only. The editors' instructions didn't say so; all three runs found it themselves and could work around it when ranking, but the audit fixed the bias values to this padded average. How much better the cut models would be with speech-only averages is untested. The instructions for future runs now state it.
 - **Shrinking, isolation:** editors were isolated by instruction, a measurement budget enforced by our tool, and an audit afterwards (static scan, determinism check, and a tensor-by-tensor comparison against the original). A later review found holes in the first version of that audit (it trusted the workspace's copy of the statistics and didn't scan helper scripts for harness access). We closed them and re-audited all three runs: all pass.
 
-Every decision taken while building the speech experiment, with what it costs if wrong, is in `docs/superpowers/plans/2026-12-18-persian-tts-stage0-1.ledger.md`; for shrinking, `docs/superpowers/plans/2026-12-20-whisper-farsi-shrink.md` and its design in `docs/superpowers/specs/`.
+Every decision taken while building the speech experiment, with what it costs if wrong, is in `docs/superpowers/plans/2026-12-18-persian-tts-stage0-1.ledger.md`; for shrinking, `docs/superpowers/plans/2026-12-20-whisper-farsi-shrink.ledger.md` (with the plan and design beside it).
 
 ## Reproduce
 
