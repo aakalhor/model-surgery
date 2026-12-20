@@ -58,3 +58,27 @@ def test_curve_renders(tmp_path):
     p = tmp_path / "c.png"
     summary.curve(s, p)
     assert p.exists() and p.stat().st_size > 10_000
+
+
+def _stage0_with_external():
+    return {"n_full": 1000, "full": {"test": {"cer": 0.1, "per_item": _pi([0.1] * 50), "params": 1000}},
+            "baselines": {}, "external": {"openai/whisper-medium": {"cer": 0.13, "params": 495, "revision": "x",
+                                                                   "per_item": _pi([0.13] * 50)}}}
+
+
+def test_failed_audit_never_passes_and_is_carried():
+    ed = {"fractions": {"0.5": {"cer": 0.105, "params": 500, "fraction": 0.5, "within_target": True,
+                                "per_item": _pi([0.105] * 50)}},
+          "audit": {"ok": False, "modified_tensors": ["model.decoder.layers.3.fc1.weight"]}}
+    s = summary.build(_stage0_with_external(), {"a": ed}, LENS)
+    assert s["runs"]["a"]["fractions"]["0.5"]["passes"] is False
+    assert s["runs"]["a"]["headline"] is None
+    assert s["runs"]["a"]["modified_tensors"] == ["model.decoder.layers.3.fc1.weight"]
+
+
+def test_ci_against_external_models():
+    ed = {"fractions": {"0.5": {"cer": 0.11, "params": 500, "fraction": 0.5, "within_target": True,
+                                "per_item": _pi([0.11] * 50)}}, "audit": {"ok": True, "modified_tensors": []}}
+    s = summary.build(_stage0_with_external(), {"a": ed}, LENS)
+    lo, hi = s["runs"]["a"]["fractions"]["0.5"]["ci_vs_external"]["openai/whisper-medium"]
+    assert lo == pytest.approx(-0.02) and hi == pytest.approx(-0.02)

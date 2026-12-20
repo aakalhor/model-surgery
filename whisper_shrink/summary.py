@@ -36,15 +36,19 @@ def build(stage0: dict, edits: dict, lens: dict) -> dict:
         if e.get("target") is not None:
             base.setdefault(str(e["target"]), {})[e["method"]] = e
     runs, per_f = {}, {}
+    ext = {m: e for m, e in stage0.get("external", {}).items() if "per_item" in e}
     for run, ed in edits.items():
         fr = {}
+        ok = bool(ed["audit"]["ok"])
         for f, e in ed["fractions"].items():
             ci = {m: boot_diff(e["per_item"], b["per_item"], lens) for m, b in base.get(f, {}).items()}
             fr[f] = {k: e[k] for k in ("cer", "params", "fraction", "within_target")}
-            fr[f].update(passes=e["within_target"] and e["cer"] <= fc + BAR,
-                         ci_vs_full=boot_diff(e["per_item"], full["per_item"], lens), ci_vs=ci)
+            fr[f].update(passes=ok and e["within_target"] and e["cer"] <= fc + BAR,
+                         ci_vs_full=boot_diff(e["per_item"], full["per_item"], lens), ci_vs=ci,
+                         ci_vs_external={m: boot_diff(e["per_item"], x["per_item"], lens) for m, x in ext.items()})
             per_f.setdefault(f, []).append(fr[f])
-        runs[run] = {"fractions": fr, "headline": headline(fr, fc), "audit_ok": ed["audit"]["ok"]}
+        runs[run] = {"fractions": fr, "headline": headline(fr, fc) if ok else None, "audit_ok": ok,
+                     "modified_tensors": ed["audit"].get("modified_tensors", [])}
     return {
         "full": {"cer": fc, "params": stage0["n_full"]},
         "runs": runs,
@@ -64,6 +68,7 @@ SERIES = {  # validated categorical order (dataviz default palette, light mode);
     "layer_importance": ("#f47230", "s", "Layer dropping"),
     "activity": ("#00b894", "^", "Activity pruning"),
     "magnitude": ("#f2a600", "D", "Magnitude pruning"),
+    "activity_comp": ("#ee7fac", "v", "Activity pruning + vocabulary cut + bias formula"),
 }
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
 
@@ -91,7 +96,7 @@ def curve(s: dict, path, y_cap: float = 60.0) -> None:
         return min(y, top - 0.6)
 
     fr = sorted(s["per_fraction"], key=float)
-    for m in ("layer_importance", "activity", "magnitude"):
+    for m in ("layer_importance", "activity", "magnitude", "activity_comp"):
         col, mk, name = SERIES[m]
         pts = sorted((s["per_fraction"][f]["baselines"][m]["params"] / 1e9, 100 * s["per_fraction"][f]["baselines"][m]["cer"])
                      for f in fr if m in s["per_fraction"][f]["baselines"])

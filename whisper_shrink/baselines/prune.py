@@ -111,6 +111,18 @@ def cuts_for(method: str, fraction: float, stats, state=None, cfg=None) -> dict:
     if method == "vocab_trim":
         keep = set(int(i) for i in np.nonzero(stats["tokens.count"])[0]) | set(decode.special_ids())
         return {"vocab": sorted(keep)}
+    if method == "activity_comp":
+        # the editors' free tools: the vocabulary cut and the ffn_mean bias formula, then activity ranking
+        from whisper_shrink import activity
+
+        cuts = cuts_for("vocab_trim", 1.0, stats, state=state, cfg=cfg)
+        s1, c1 = load.apply_cuts(state, copy.deepcopy(cfg), cuts)
+        heads, units = _activity_scores(stats, c1)
+        cuts = _remove_smallest(heads, units, int(math.ceil(load.count_params(s1) - target)), c1, cuts)
+        W = cfg["encoder_ffn_dim"]
+        cuts["bias_add"] = {f"{k}.fc2": activity.compensation(state, stats, k, sorted(set(range(W)) - set(kept)))
+                            for k, kept in cuts.get("ffn", {}).items()}
+        return cuts
     if method in ("magnitude", "activity"):
         heads, units = _magnitude_scores(state, cfg) if method == "magnitude" else _activity_scores(stats, cfg)
         return _remove_smallest(heads, units, int(math.ceil(n0 - target)), cfg)

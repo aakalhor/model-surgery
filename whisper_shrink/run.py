@@ -72,7 +72,7 @@ def cmd_baselines(fractions):
     state, cfg = load.load_full()
     n0 = load.count_params(state)
     stats = activity.collect(data.practice_items(), "fa_practice")
-    jobs = [(m, f) for m in ("magnitude", "activity", "layer_importance") for f in fractions] + [("vocab_trim", 1.0)]
+    jobs = [(m, f) for m in ("magnitude", "activity", "layer_importance", "activity_comp") for f in fractions] + [("vocab_trim", 1.0)]
     for m, f in jobs:
         key = f"{m}@{f}"
         if key in d["baselines"]:

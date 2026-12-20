@@ -59,3 +59,19 @@ def test_external_base_scores_with_own_tokenizer(tmp_path, monkeypatch):
     assert r["n"] == 3 and 70e6 < r["params"] < 80e6 and r["cer"] < 1.5
     assert any(any("\u0600" <= c <= "\u06ff" for c in h) for h in r["hyp"].values())
     assert not (external.ROOT / "external" / "whisper-base").exists()
+
+
+@pytest.mark.parametrize("fraction", [0.66, 0.5])
+def test_activity_comp_gets_the_editors_free_tools(full, stats, fraction):
+    # The fair baseline: activity ranking plus the same vocabulary cut and ffn_mean bias formula the editors had.
+    state, cfg = full
+    n0 = load.count_params(state)
+    cuts = prune.cuts_for("activity_comp", fraction, stats, state=state, cfg=cfg)
+    assert cuts["vocab"] == prune.cuts_for("vocab_trim", 1.0, stats, state=state, cfg=cfg)["vocab"]
+    assert cuts["ffn"] and set(cuts["bias_add"]) == {f"{k}.fc2" for k in cuts["ffn"]}
+    for k, kept in cuts["ffn"].items():
+        removed = sorted(set(range(cfg["encoder_ffn_dim"])) - set(kept))
+        assert (cuts["bias_add"][f"{k}.fc2"] == activity.compensation(state, stats, k, removed)).all()
+    s2, _ = load.apply_cuts(state, copy.deepcopy(cfg), cuts)
+    r = load.count_params(s2) / n0
+    assert fraction - 0.01 <= r <= fraction + 0.01, r
