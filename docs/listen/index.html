@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kokoro learns Persian</title>
+<meta name="claude:search" content="A listening page showing an English text-to-speech model before and after a hand edit of its weights so it can speak Persian. Each example sentence has audio players for the unedited model, a naive mapping, the edited model and a real recording, with what a Persian speech recognizer heard. It also explains the six new sound rows and the word-pair tests. Like a before-and-after audio demo or research results page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1d24);--ink:light-dark(#10232b,#e8f1f2);--soft:light-dark(#4a5d64,#9fb4b9);--deep:#0d4f5c;--tq:light-dark(#0f9b93,#38c9bf);--red:light-dark(#c8371e,#ff7a63);--panel:light-dark(#eef6f6,#12303a);--line:light-dark(#cfe0e1,#24464f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Vazirmatn,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 12px;font-weight:800}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 14px;font-weight:800}
+h3{margin:0 0 6px;font-size:18px}
+p{max-width:70ch;margin:0 0 12px}
+.hero{background:var(--deep);color:#eafafa}
+.hero p{color:#cfe9e9}
+.hero .big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:22px 0}
+.stat{background:#0a3f4a;border-radius:10px;padding:14px 16px}
+.stat b{display:block;font-size:40px;line-height:1;font-weight:800}
+.stat.good b{color:#5ee6dc}
+.stat span{font-size:14px;color:#bfe0e0}
+.fa{font-family:Vazirmatn,sans-serif;direction:rtl;text-align:right;unicode-bidi:plaintext}
+.lead{background:#0a3f4a;border-radius:12px;padding:16px;margin-top:6px}
+.lead .fa.ref{font-size:22px;font-weight:600;margin-bottom:10px;color:#fff}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.clip{border-radius:10px;padding:12px;background:var(--panel);border:1px solid var(--line)}
+.hero .clip{background:#0d4f5c;border-color:#1f6a77;color:#fff}
+.clip .tag{font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.clip .cer{font-weight:800}
+.clip audio{width:100%;height:40px;margin:8px 0 6px}
+.clip .heard{font-size:17px}
+.clip .lbl{font-size:13px;color:var(--soft)}
+.hero .clip .lbl{color:#bfe0e0}
+mark{background:none;color:var(--red);text-decoration:underline 2px;text-underline-offset:4px}
+.hero mark{color:#ffb4a5}
+.sys-fable{border-color:var(--tq);box-shadow:inset 4px 0 0 var(--tq)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:18px 0}
+.step{background:var(--panel);border-radius:10px;padding:14px}
+.step b{display:block;color:var(--tq);font-size:14px}
+.code{font-family:ui-monospace,Consolas,monospace;font-size:15px;overflow-wrap:anywhere;background:var(--panel);border-radius:8px;padding:10px 12px;margin:4px 0 12px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft)}
+.bars{display:grid;gap:7px;margin-top:10px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:22px;border-radius:4px;background:var(--line)}
+.bar.f i{background:var(--tq)}.bar.r i{background:var(--soft)}
+.bar.f{font-weight:700}
+.ex{border-top:1px solid var(--line);padding-top:22px;margin-top:22px}
+.ex .ref{font-size:21px;font-weight:600;margin:4px 0 4px}
+.why{font-size:15px;color:var(--soft);margin-bottom:10px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.pair{background:var(--panel);border-radius:10px;padding:14px}
+.pair .row{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px;align-items:center;margin-top:6px}
+.pair audio{width:100%;height:36px}
+.note{font-size:14px;color:var(--soft)}
+ul{padding-inline-start:20px;max-width:75ch}li{margin-bottom:6px}
+.nav{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;margin-top:18px}
+.nav a{color:#9ff0e8}
+a{color:var(--tq)}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+<div class="in">
+<h1>An English voice learns Persian, without training</h1>
+<p>Kokoro-82M is a small text-to-speech model that only ever learned English. Claude Fable 5.2 read its weights and wrote 6 new sound rows and a set of pronunciation rules by hand. Nothing was trained. Below is the best of three runs (run b), on Persian sentences it never saw.</p>
+<div class="big">
+<div class="stat"><b>23.1%</b><span>recognizer error, unedited model</span></div>
+<div class="stat"><b>16.4%</b><span>best simple baseline (nearest English sound)</span></div>
+<div class="stat good"><b>10.6%</b><span>after Fable's edit (best run)</span></div>
+<div class="stat"><b>4.6%</b><span>real human recordings</span></div>
+</div>
+<div class="lead" id="lead"></div>
+<nav class="nav"><a href="#how">How it works</a><a href="#examples">Examples</a><a href="#sounds">Hard sounds</a><a href="#scores">All scores</a><a href="#limits">What still fails</a></nav>
+</div>
+</header>
+
+<section class="band" id="how">
+<div class="in">
+<h2>How the edited model speaks Persian</h2>
+<p>A text-to-speech model never sees letters. It reads a string of sound symbols, looks each one up in two tables of numbers, and turns those numbers into audio. Kokoro's tables only have good rows for English sounds. Fable's job was to give Persian sounds usable rows and decide which symbols to send.</p>
+<div class="steps">
+<div class="step"><b>1. Persian text</b>Ordinary script, short vowels unwritten.</div>
+<div class="step"><b>2. Sounds (IPA)</b>A frozen open-source converter fills in short vowels and the ezafe "-e".</div>
+<div class="step"><b>3. Fable's rules</b>Turn each Persian sound into Kokoro symbols: stress, doubled t/d, which row to use.</div>
+<div class="step"><b>4. Fable's 6 new rows</b>Hand-written mixes of existing English rows, one recipe per table.</div>
+<div class="step"><b>5. Kokoro, unchanged</b>Every other weight is untouched. Out comes audio.</div>
+</div>
+<h3>One sentence through each version</h3>
+<p class="fa ref" style="font-size:20px">اجرای قانون حمایت از حقوق افراد دارای معلولیت بود</p>
+<p class="lbl note">Persian sounds from the converter</p>
+<div class="code" id="s-ipa"></div>
+<p class="lbl note">Naive baseline: each sound swapped for the nearest English sound (ق becomes g, ع is dropped, ر becomes English r)</p>
+<div class="code" id="s-naive"></div>
+<p class="lbl note">Fable's version: stress marks on every vowel, long Persian vowels, ق → its new row G, ع → its new row Q, d doubled after vowels</p>
+<div class="code" id="s-fable"></div>
+
+<h3 style="margin-top:22px">The 6 rows Fable wrote</h3>
+<p>Kokoro has two tables. By testing, Fable found that one sets a sound's colour (which sound it is) and the other its timing and energy (how long, whether the air stops). So each new sound got two separate recipes, built only from rows that already existed. All 6 went into empty slots that English never uses.</p>
+<div class="scroll"><table>
+<thead><tr><th>Persian sound</th><th>Colour recipe</th><th>Timing recipe</th><th>Idea</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+<p class="note">Plus pronunciation rules: final-syllable stress, light stress on every other vowel so nothing gets swallowed, t and d doubled after vowels so they aren't flapped into ر, and h after a vowel given real noise.</p>
+</div>
+</section>
+
+<section class="band" id="examples" style="background:var(--panel)">
+<div class="in">
+<h2>Listen: before and after</h2>
+<p><b>Before</b> is the unedited English model reading the Persian sounds with its own rows. <b>Naive</b> is the nearest-English-sound baseline. <b>Fable</b> is the edited model. <b>Real</b> is a human recording from the test set. Under each player is what a Persian speech recognizer wrote down; <mark>underlined</mark> words don't appear in the real sentence.</p>
+<p class="note">The first three sentences were picked from the test set because they show the biggest gains. The fourth is a corrected sentence (see its note). The fifth is a typical test sentence: Fable's gain on it over the naive baseline is the median across all 100. The last two are test sentences where Fable is weaker or worse. Error rates are per sentence.</p>
+<div id="exs"></div>
+</div>
+</section>
+
+<section class="band" id="sounds">
+<div class="in">
+<h2>The hard sounds: خ, ق and ع</h2>
+<p>English has no خ or ق, so Kokoro never learned them. These word pairs differ in exactly one sound, spoken in the frame «کلمهٔ ... را بگو». Listen to whether the two words sound different.</p>
+<div class="pairs" id="pairs"></div>
+<p class="note" style="margin-top:12px">The scored test doesn't use the transcripts. The recognizer is shown both sentences and asked which one is more likely. Across all three Fable runs, ق was told apart from گ only at chance level, and ع from no ع also at chance. خ beat chance on one recognizer (35 of 42) but not on the stricter one (24 of 42).</p>
+</div>
+</section>
+
+<section class="band" id="scores" style="background:var(--panel)">
+<div class="in">
+<h2>Every system on all 100 test sentences</h2>
+<p>Character error rate from the strong Persian recognizer. Lower is better. No system here was trained by us except "trained rows", a baseline that learned the new rows from the same 31 seconds of audio Fable could listen to.</p>
+<div class="bars" id="bars"></div>
+<p class="note" style="margin-top:12px">Runs a and b are significantly better than every baseline (paired bootstrap, 95%). Run c is not. English was untouched in run b; runs a and c changed the "?" and "!" rows, so English questions got slightly longer.</p>
+</div>
+</section>
+
+<section class="band" id="limits">
+<div class="in">
+<h2>What still fails</h2>
+<ul>
+<li><b>خ is usually heard as ک or ح, and ق as گ.</b> Fable tried a dozen mixes. Its own conclusion: the model's sound generator has no deep throat noise to offer, so mixing existing rows can't reach it. This is the target for the next stage, where Fable may choose a small amount of training.</li>
+<li><b>A final "-e" inside a phrase</b> is sometimes dropped (همواره → هموار), because without a dictionary it can't be told apart from the ezafe "-e".</li>
+<li><b>It still has an English accent.</b> The recognizer understands it, but naturalness ratings by a native speaker are still to come.</li>
+<li><b>Three runs, one voice, one recognizer family.</b> Run b is the best of three; the average was 13.4%.</li>
+</ul>
+<p class="note">Code and full results: <a href="https://github.com/aakalhor/model-surgery">github.com/aakalhor/model-surgery</a>. Real recordings: ManaTTS (CC0). Base model: Kokoro-82M v0.19 (Apache-2.0). Recognizer: a Whisper model fine-tuned for Persian.</p>
+</div>
+</section>
+
+<script>
+{
+const ROWS=[
+ ["خ  /x/","0.6 × h + 0.4 × k","ʃ (sh)","The place of k with the hiss of h; sh-timing so the air never stops"],
+ ["ق / غ  /ɢ/","0.5 × g + 0.5 × ʁ","g","Halfway between English g and a throaty r: a g pushed further back"],
+ ["ع / ء  /ʔ/","silence","t","A short, clean break in the sound with t's sharp edges"],
+ ["o","0.5 × o + 0.5 × ʊ","0.5 × o + 0.5 × ʊ","A pure o, without English's glide to \"oh-oo\""],
+ ["h after a vowel","h","f","English never puts h at a syllable's end; f-timing gives it real noise"],
+ ["trilled ر","r (tap)","ɾ (flap)","One tap of a trill; written R ə R for two quick taps"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('rows').innerHTML=ROWS.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+const BARS=[["Real recordings",4.6,"r"],["Fable run b",10.6,"f"],["Fable run a",13.6,"f"],["Fable run c",16.0,"f"],["Naive map",16.4],["Formula rows",16.7],["Trained rows",16.7],["Guide-rule map",17.8],["Unedited model",23.1]];
+document.getElementById('bars').innerHTML=BARS.map(b=>`<div class="bar ${b[2]||''}"><span>${esc(b[0])}</span><i style="width:${b[1]/23.1*100}%"></i><span>${b[1].toFixed(1)}%</span></div>`).join('');
+const NAMES={before:"Before (unedited)",naive:"Naive baseline",fable:"Fable's edit",real:"Real recording"};
+const norm=w=>w.replace(/[\u200c\u064b-\u0652.,،؟?!:؛«»]/g,'').replace(/ي/g,'ی').replace(/ك/g,'ک');
+const marked=(heard,ref)=>{const R=new Set(ref.split(/\s+/).map(norm));return heard.split(/\s+/).map(w=>R.has(norm(w))?esc(w):`<mark>${esc(w)}</mark>`).join(' ')};
+const clip=(k,s,ref)=>`<div class="clip sys-${k}"><div class="tag"><span>${NAMES[k]}</span><span class="cer">${Math.round(s.cer*100)}% error</span></div><audio controls preload="none" src="${esc(s.src)}"></audio><div class="lbl">Recognizer heard</div><div class="heard fa">${marked(s.heard,ref)}</div></div>`;
+const WHY={"650-68":"Big gain: خ in خانه and خیلی comes through, and the naive version's کنه کایلی is gone.","646-19":"Big gain: perfect transcript. ق and ع land, and d stays d.","653-76":"Big gain on casual speech. بغض still comes out as بگز: ق and غ sound like گ.","new1":"Corrected by a native speaker: the test-set version of this sentence was a clipped fragment. Not from the test set, so there is no human recording, and it was added after the results were known. Fable's edit gets it almost word for word.","650-118":"Typical sentence: about the median gain over the naive baseline.","657-44":"Weaker: قادرم becomes گاه دارم, the ق problem again.","649-45":"Worse than before: کارگروه and تخصصی (with خ) break."};
+fetch('data.json').then(r=>r.json()).then(d=>{
+ const s0=d.sentences.find(s=>s.id==="646-19");
+ document.getElementById('s-ipa').textContent=s0.ipa;
+ document.getElementById('s-naive').textContent=s0.naive_syms;
+ document.getElementById('s-fable').textContent=s0.fable_syms;
+ const h=d.sentences.find(s=>s.id==="new1");
+ document.getElementById('lead').innerHTML=`<div class="lbl" style="color:#bfe0e0">Same sentence, same voice. Press play. (Written by a native speaker; the model never saw it.)</div><div class="fa ref">${esc(h.text)}</div><div class="duo">${clip('before',h.systems.before,h.text)}${clip('fable',h.systems.fable,h.text)}</div>`;
+ document.getElementById('exs').innerHTML=d.sentences.map(s=>`<div class="ex"><div class="fa ref">${esc(s.text)}</div><div class="why">${esc(WHY[s.id]||'')}</div><div class="grid4">${["before","naive","fable","real"].filter(k=>s.systems[k]).map(k=>clip(k,s.systems[k],s.text)).join('')}</div></div>`).join('');
+ const P=[["خار","کار","خ vs ک"],["قند","گند","ق vs گ"],["بعد","بد","ع vs nothing"]];
+ const find=(sys,w)=>d.pairs.find(p=>p.system===sys&&p.word===w);
+ document.getElementById('pairs').innerHTML=P.map(([a,b,t])=>`<div class="pair"><h3>${esc(t)}</h3>${["before","fable"].map(sys=>`<div class="note" style="margin-top:8px"><b>${sys==="before"?"Before":"Fable's edit"}</b></div>${[a,b].map(w=>`<div class="row"><span class="fa" style="font-size:20px;font-weight:600">${esc(w)}</span><audio controls preload="none" src="${esc(find(sys,w).src)}"></audio></div>`).join('')}`).join('')}</div>`).join('');
+ addEventListener("claude:export",e=>e.detail.setRows("#exs",d.sentences.flatMap(s=>["before","naive","fable","real"].filter(k=>s.systems[k]).map(k=>({Sentence:s.text,System:NAMES[k],"Recognizer heard":s.systems[k].heard,"Error":Math.round(s.systems[k].cer*100)+"%"})))));
+}).catch(()=>{document.getElementById('exs').textContent="Could not load the examples."});
+}
+</script>
+</body>
+</html>

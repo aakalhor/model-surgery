@@ -27,6 +27,26 @@ One sentence from the speech experiment, as heard by a Persian speech recognizer
 > **Before the edit (30% error):** تنها برای بازیهای تونتی طرحوهی کرده و دی تیم کنفرانس تزانتونویی کرده است
 > **After Fable's edit (1.3% error):** آن را برای بازیهای رایانه‌ای طراحی کرده و در این کنفرانس از آن رونمایی کرده است
 
+## Listen
+
+**[Open the listening page](https://aakalhor.github.io/model-surgery/listen/)**: every example with players side by side and what the recognizer heard.
+
+Or play single clips. Each link plays in the browser, and the number is the recognizer's error on that clip.
+
+| Sentence | Before (unedited) | Naive baseline | **Fable's edit** | Real recording |
+|---|---|---|---|---|
+| آن را برای بازی‌های رایانه‌ای طراحی کرده و در این کنفرانس از آن رونمایی کرده است. (written by a native speaker, not in the test set) | [▶ 30%](https://aakalhor.github.io/model-surgery/listen/a/before_new1.wav) | [▶ 30%](https://aakalhor.github.io/model-surgery/listen/a/naive_new1.wav) | **[▶ 1%](https://aakalhor.github.io/model-surgery/listen/a/fable_new1.wav)** | — |
+| اجرای قانون حمایت از حقوق افراد دارای معلولیت بود (test set) | [▶ 26%](https://aakalhor.github.io/model-surgery/listen/a/before_646-19.wav) | [▶ 12%](https://aakalhor.github.io/model-surgery/listen/a/naive_646-19.wav) | **[▶ 0%](https://aakalhor.github.io/model-surgery/listen/a/fable_646-19.wav)** | [▶ 0%](https://aakalhor.github.io/model-surgery/listen/a/real_646-19.wav) |
+| آن وقت‌ها تعداد بچه‌ها به نسبت مساحت خانه خیلی بیشتر بود. (test set) | [▶ 21%](https://aakalhor.github.io/model-surgery/listen/a/before_650-68.wav) | [▶ 20%](https://aakalhor.github.io/model-surgery/listen/a/naive_650-68.wav) | **[▶ 2%](https://aakalhor.github.io/model-surgery/listen/a/fable_650-68.wav)** | [▶ 2%](https://aakalhor.github.io/model-surgery/listen/a/real_650-68.wav) |
+| یا حرکت متفاوتی نداشت که بگم بغض کرده یا ناراحته. (test set, casual speech) | [▶ 38%](https://aakalhor.github.io/model-surgery/listen/a/before_653-76.wav) | [▶ 29%](https://aakalhor.github.io/model-surgery/listen/a/naive_653-76.wav) | **[▶ 4%](https://aakalhor.github.io/model-surgery/listen/a/fable_653-76.wav)** | [▶ 0%](https://aakalhor.github.io/model-surgery/listen/a/real_653-76.wav) |
+| مدرسه استثنایی هست. انقلاب و به خصوص جنگ بر روی مدرسه و دانشگاه بسیار تأثیر داشت. (test set, typical sentence) | [▶ 18%](https://aakalhor.github.io/model-surgery/listen/a/before_650-118.wav) | [▶ 8%](https://aakalhor.github.io/model-surgery/listen/a/naive_650-118.wav) | **[▶ 2%](https://aakalhor.github.io/model-surgery/listen/a/fable_650-118.wav)** | [▶ 4%](https://aakalhor.github.io/model-surgery/listen/a/real_650-118.wav) |
+| آیا قادرم یک تصویربردار حرفه‌ای باشم؟ (test set, ق still weak) | [▶ 44%](https://aakalhor.github.io/model-surgery/listen/a/before_657-44.wav) | [▶ 28%](https://aakalhor.github.io/model-surgery/listen/a/naive_657-44.wav) | **[▶ 17%](https://aakalhor.github.io/model-surgery/listen/a/fable_657-44.wav)** | [▶ 3%](https://aakalhor.github.io/model-surgery/listen/a/real_657-44.wav) |
+| گاهی نیازمند تشکیل کارگروه تخصصی (test set, Fable worse) | [▶ 16%](https://aakalhor.github.io/model-surgery/listen/a/before_649-45.wav) | [▶ 22%](https://aakalhor.github.io/model-surgery/listen/a/naive_649-45.wav) | **[▶ 28%](https://aakalhor.github.io/model-surgery/listen/a/fable_649-45.wav)** | [▶ 0%](https://aakalhor.github.io/model-surgery/listen/a/real_649-45.wav) |
+
+The hard sounds: [خار before](https://aakalhor.github.io/model-surgery/listen/a/before_pair01_khar.wav) · [خار after](https://aakalhor.github.io/model-surgery/listen/a/fable_pair01_khar.wav) · [کار after](https://aakalhor.github.io/model-surgery/listen/a/fable_pair01_kar.wav) · [قند after](https://aakalhor.github.io/model-surgery/listen/a/fable_pair10_ghand.wav) · [گند after](https://aakalhor.github.io/model-surgery/listen/a/fable_pair10_gand.wav)
+
+The first three test sentences were picked to show large gains, the next is a typical one, and the last two are where the edit is weak. Scores on all 100 test sentences are in the findings below.
+
 ## Why this matters
 
 Teaching a network a new skill normally takes thousands of labeled examples, GPUs, and a risk of forgetting what it already knew. That rules out most of the world's small problems: low-resource languages, rare conditions, niche instruments, one lab's measurements. But many new skills are new combinations of building blocks a network already has (strokes, sounds, textures). A frontier model is good at reading numbers, running experiments and doing linear algebra, so it may be able to do that wiring directly from a description and a handful of examples.
