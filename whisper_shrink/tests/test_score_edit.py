@@ -117,3 +117,16 @@ def test_score_frees_gpu_cache_between_audit_and_decoding(tmp_path, stats, full,
     score_edit.score(ws, fractions=[0.75], items=data.practice_items()[:2], full=full)
     i = calls.index("audit")
     assert "empty" in calls[i:calls.index("decode")], calls
+
+
+def test_score_resumes_from_cache_with_persian_text(tmp_path, stats, full, monkeypatch):
+    # The per-run cache holds Persian transcripts; resuming must read it as UTF-8, not the console code page.
+    from whisper_shrink import eval as ev
+    monkeypatch.setattr(ev, "score_set", lambda sw, items, name, **k:
+                        {"cer": 0.0, "wer": 0.0, "n": 1, "per_item": {"x": 0.0}, "hyp": {"x": "سلام دنیا"}})
+    monkeypatch.setattr(score_edit, "ART", tmp_path / "art")
+    ws = _ws(tmp_path, stats)
+    items = data.practice_items()[:2]
+    score_edit.score(ws, fractions=[0.75], items=items, full=full)
+    r = score_edit.score(ws, fractions=[0.75, 0.5], items=items, full=full)
+    assert r["fractions"]["0.75"]["hyp"]["x"] == "سلام دنیا"

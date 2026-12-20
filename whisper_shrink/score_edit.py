@@ -161,7 +161,7 @@ def score(ws: Path, fractions=None, items=None, full=None) -> dict:
     test = items is None
     items = data.test_items() if test else items
     cache = ART / f"edit_{run}.json"
-    out = json.loads(cache.read_text()) if cache.exists() else {}
+    out = json.loads(cache.read_text(encoding="utf-8")) if cache.exists() else {}
     if out.get("edit_hash") != eh or out.get("items") != data.split_hash(items):
         out = {"run": run, "edit_hash": eh, "items": data.split_hash(items), "fractions": {}}
     if fractions is None:
