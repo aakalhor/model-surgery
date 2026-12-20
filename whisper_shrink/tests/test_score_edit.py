@@ -1,0 +1,81 @@
+import json
+import shutil
+
+import numpy as np
+import pytest
+import torch
+
+from whisper_shrink import activity, data, load, score_edit
+from whisper_shrink.make_ws import TEMPLATE
+
+pytestmark = pytest.mark.skipif(not torch.cuda.is_available(), reason="needs GPU")
+
+GOOD = '''import json
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).parent / "tools"))
+from cutlib import apply_cuts
+
+def shrink(state, config, target_fraction):
+    cuts = json.loads((Path(__file__).parent / "cuts.json").read_text())
+    return apply_cuts(state, config, cuts)
+'''
+
+
+@pytest.fixture(scope="module")
+def stats(sw, tmp_path_factory):
+    return activity.collect(data.practice_items()[:4], "fa4", sw=sw, cache_dir=tmp_path_factory.mktemp("st"))
+
+
+def _ws(tmp_path, stats, code=GOOD, cuts=None):
+    ws = tmp_path / "editor_ws_t"
+    shutil.copytree(TEMPLATE, ws, ignore=shutil.ignore_patterns("__pycache__"))
+    (ws / "stats").mkdir()
+    np.savez(ws / "stats" / "fa_practice.npz", **stats)
+    log = tmp_path / "calls.jsonl"
+    log.write_text("", encoding="utf-8")
+    (ws / "tools" / "_harness.json").write_text(json.dumps(
+        {"repo": str(score_edit.REPO), "run": "t", "call_log": str(log), "budget": 60}), encoding="utf-8")
+    (ws / "shrink.py").write_text(code, encoding="utf-8")
+    (ws / "cuts.json").write_text(json.dumps(cuts or {}), encoding="utf-8")
+    return ws
+
+
+def test_audit_flags_lstsq(tmp_path, stats):
+    ws = _ws(tmp_path, stats, code=GOOD + "\nimport numpy as np\nW = np.linalg.lstsq\n")
+    a = score_edit.audit_static(ws)
+    assert not a["ok"] and any("lstsq" in x for x in a["problems"])
+    assert score_edit.audit_static(_ws(tmp_path / "b", stats))["ok"]
+
+
+def test_audit_flags_wrong_compensation(tmp_path, stats, full):
+    state, cfg = full
+    removed = list(range(100))
+    kept = list(range(100, 5120))
+    right = score_edit.compensation(state, stats, "encoder.0", removed).tolist()
+    for vec, ok in ((right, True), ([0.5] * 1280, False)):
+        cuts = {"ffn": {"encoder.0": kept}, "bias_add": {"encoder.0.fc2": vec}}
+        s1, c1 = load.apply_cuts(state, cfg, cuts)
+        r = score_edit.audit_outputs(state, cfg, s1, c1, stats)
+        assert r["ok"] is ok, r
+
+
+def test_nondeterministic_shrink_fails(tmp_path, stats, full):
+    code = GOOD.replace("    return apply_cuts(state, config, cuts)",
+                        "    import random\n    k = sorted(random.sample(range(5120), 5000))\n"
+                        "    return apply_cuts(state, config, {'ffn': {'encoder.0': k}})")
+    ws = _ws(tmp_path, stats, code=code)
+    with pytest.raises(score_edit.Nondeterministic):
+        score_edit.run_shrink(ws, 0.5, full=full)
+
+
+def test_over_target_flagged_not_rejected(tmp_path, stats, full, monkeypatch):
+    from whisper_shrink import eval as ev
+
+    monkeypatch.setattr(ev, "OUT", tmp_path / "scores")
+    monkeypatch.setattr(score_edit, "ART", tmp_path / "art")
+    ws = _ws(tmp_path, stats)
+    r = score_edit.score(ws, fractions=[0.5], items=data.practice_items()[:2], full=full)
+    e = r["fractions"]["0.5"]
+    assert e["within_target"] is False and e["fraction"] == pytest.approx(1.0) and "cer" in e
+    assert r["audit"]["ok"]
