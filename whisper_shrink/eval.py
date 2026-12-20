@@ -15,10 +15,11 @@ OUT = Path(__file__).resolve().parent / "out"
 
 
 def transcribe(sw, audios: list[np.ndarray], batch: int = 8) -> list[str]:
+    md = str(getattr(sw, "model_dir", decode.MODEL_DIR))
     texts: list[str] = []
     for i in range(0, len(audios), batch):
-        feats = decode.features(audios[i:i + batch])
-        texts += [decode.ids_to_text(ids) for ids in decode.greedy_ids(sw, feats)]
+        feats = decode.features(audios[i:i + batch], model_dir=md)
+        texts += [decode.ids_to_text(ids, md) for ids in decode.greedy_ids(sw, feats)]
     return texts
 
 

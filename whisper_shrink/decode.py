@@ -14,10 +14,10 @@ EOT = 50257
 
 
 @lru_cache(maxsize=None)
-def tokenizer():
+def tokenizer(model_dir: str = str(MODEL_DIR)):
     from transformers import WhisperTokenizerFast
 
-    return WhisperTokenizerFast.from_pretrained(str(MODEL_DIR))
+    return WhisperTokenizerFast.from_pretrained(model_dir)
 
 
 @lru_cache(maxsize=None)
@@ -27,8 +27,8 @@ def extractor(model_dir: str = str(MODEL_DIR)):
     return WhisperFeatureExtractor.from_pretrained(model_dir)
 
 
-def prompt_ids() -> list[int]:
-    t = tokenizer()
+def prompt_ids(model_dir: str = str(MODEL_DIR)) -> list[int]:
+    t = tokenizer(model_dir)
     return [t.convert_tokens_to_ids(x) for x in
             ("<|startoftranscript|>", "<|fa|>", "<|transcribe|>", "<|notimestamps|>")]
 
@@ -42,8 +42,8 @@ def features(audios: list[np.ndarray], device: str = "cuda", model_dir: str = st
     return f.to(device, torch.float16)
 
 
-def ids_to_text(ids: list[int]) -> str:
-    return tokenizer().decode(ids, skip_special_tokens=True).strip()
+def ids_to_text(ids: list[int], model_dir: str = str(MODEL_DIR)) -> str:
+    return tokenizer(model_dir).decode(ids, skip_special_tokens=True).strip()
 
 
 @torch.no_grad()
@@ -52,7 +52,7 @@ def greedy_ids(sw, feats: torch.Tensor, max_new: int = MAX_NEW, use_cache: bool 
     m = sw.model
     b = feats.shape[0]
     enc = m.model.encoder(feats).last_hidden_state
-    prompt = prompt_ids()
+    prompt = prompt_ids(str(getattr(sw, "model_dir", MODEL_DIR)))
     seq = sw.to_pos(torch.tensor([prompt] * b, device=feats.device))
     # a cut vocabulary may have lost <|endoftext|>: then nothing stops early and MAX_NEW ends the clip
     eot_pos = sw.to_pos(torch.tensor([[EOT]], device=feats.device))[0, 0] if (sw.inv is None or EOT in sw.inv) else -1

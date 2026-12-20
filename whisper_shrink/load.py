@@ -169,8 +169,8 @@ def _resize_ffn(layer, n: int):
 
 
 class ShrunkWhisper:
-    def __init__(self, model, vocab: list[int] | None, device):
-        self.model, self.device = model, device
+    def __init__(self, model, vocab: list[int] | None, device, model_dir=MODEL_DIR):
+        self.model, self.device, self.model_dir = model, device, model_dir
         self.vocab = None if vocab is None else torch.tensor(vocab, dtype=torch.long, device=device)
         self.inv = None if vocab is None else {t: i for i, t in enumerate(vocab)}
 
