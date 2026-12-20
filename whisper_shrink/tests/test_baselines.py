@@ -10,13 +10,8 @@ pytestmark = pytest.mark.skipif(not torch.cuda.is_available(), reason="needs GPU
 
 
 @pytest.fixture(scope="module")
-def full():
-    return load.load_full()
-
-
-@pytest.fixture(scope="module")
-def stats(tmp_path_factory):
-    return activity.collect(data.practice_items()[:4], "fa4", cache_dir=tmp_path_factory.mktemp("s"))
+def stats(tmp_path_factory, sw):
+    return activity.collect(data.practice_items()[:4], "fa4", sw=sw, cache_dir=tmp_path_factory.mktemp("s"))
 
 
 @pytest.mark.parametrize("method", ["magnitude", "activity"])

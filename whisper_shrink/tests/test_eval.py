@@ -8,16 +8,6 @@ from whisper_shrink import data, decode, eval as ev, load
 pytestmark = pytest.mark.skipif(not torch.cuda.is_available(), reason="needs GPU")
 
 
-@pytest.fixture(scope="module")
-def full():
-    return load.load_full()
-
-
-@pytest.fixture(scope="module")
-def sw(full):
-    return load.load_shrunk(*full)
-
-
 def test_full_model_sane_on_practice(sw):
     items = data.practice_items()[:10]
     hyp = ev.transcribe(sw, [data.load_audio(x) for x in items])

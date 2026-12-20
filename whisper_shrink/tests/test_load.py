@@ -9,11 +9,6 @@ pytestmark = pytest.mark.skipif(not torch.cuda.is_available(), reason="needs GPU
 
 
 @pytest.fixture(scope="module")
-def full():
-    return load.load_full()
-
-
-@pytest.fixture(scope="module")
 def feats():
     a = [data.load_audio(x) for x in data.practice_items()[:2]]
     return decode.features(a)

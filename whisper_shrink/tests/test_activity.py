@@ -8,8 +8,8 @@ pytestmark = pytest.mark.skipif(not torch.cuda.is_available(), reason="needs GPU
 
 
 @pytest.fixture(scope="module")
-def fa_stats(tmp_path_factory):
-    return activity.collect(data.practice_items()[:4], "test_fa4", cache_dir=tmp_path_factory.mktemp("a"))
+def fa_stats(tmp_path_factory, sw):
+    return activity.collect(data.practice_items()[:4], "test_fa4", sw=sw, cache_dir=tmp_path_factory.mktemp("a"))
 
 
 def test_shapes(fa_stats):
@@ -33,8 +33,8 @@ def test_compensation_matches_formula():
     assert got.shape == (1280,) and np.allclose(got, want, atol=1e-3)
 
 
-def test_farsi_and_english_differ(tmp_path):
-    fa = activity.collect(data.practice_items()[:10], "fa10", cache_dir=tmp_path)
-    en = activity.collect(data.contrast_items()["en_us"][:10], "en10", cache_dir=tmp_path)
+def test_farsi_and_english_differ(tmp_path, sw):
+    fa = activity.collect(data.practice_items()[:10], "fa10", sw=sw, cache_dir=tmp_path)
+    en = activity.collect(data.contrast_items()["en_us"][:10], "en10", sw=sw, cache_dir=tmp_path)
     diff = max(np.abs(fa[f"encoder.{i}.ffn.fire_rate"] - en[f"encoder.{i}.ffn.fire_rate"]).max() for i in range(32))
     assert diff > 0.2
