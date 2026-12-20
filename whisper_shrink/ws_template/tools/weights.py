@@ -1,7 +1,7 @@
-"""python tools/inspect.py list                      all tensor names and shapes
-python tools/inspect.py tensor <name>            shape, dtype, norm, min/max/mean of one tensor
-python tools/inspect.py heads <encoder|decoder> <layer> <self|cross>   per-head norms of q/k/v/out
-python tools/inspect.py units <encoder|decoder> <layer> [top N]        per-unit fc1-row x fc2-col norms"""
+"""python tools/weights.py list                      all tensor names and shapes
+python tools/weights.py tensor <name>            shape, dtype, norm, min/max/mean of one tensor
+python tools/weights.py heads <encoder|decoder> <layer> <self|cross>   per-head norms of q/k/v/out
+python tools/weights.py units <encoder|decoder> <layer> [top N]        per-unit fc1-row x fc2-col norms"""
 import sys
 from pathlib import Path
 

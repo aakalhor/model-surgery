@@ -80,3 +80,26 @@ def test_full_cer_from_stage0_without_loading(monkeypatch, tmp_path):
     monkeypatch.setattr(run, "OUT", f)
     monkeypatch.setattr(load, "load_full", lambda *a, **k: (_ for _ in ()).throw(AssertionError("loaded model")))
     assert make_ws._full_practice_cer() == pytest.approx(0.0655)
+
+
+def test_no_tool_shadows_stdlib():
+    import sys
+
+    for p in (make_ws.TEMPLATE / "tools").glob("*.py"):
+        assert p.stem not in sys.stdlib_module_names, p.name
+
+
+def test_measure_prints_persian_on_cp1252_console(ws, monkeypatch, tmp_path):
+    import io
+    import sys
+
+    log = Path(json.loads((ws / "tools" / "_harness.json").read_text())["call_log"])
+    log.write_text("", encoding="utf-8")
+    monkeypatch.setattr(measure_cli, "_measure", lambda ws_, target, frac: {
+        "cer": 0.1, "wer": 0.2, "params": 1, "fraction": 0.5,
+        "samples": [{"ref": "سلام دنیا", "hyp": "سلام", "cer": 0.5}]})
+    out = io.TextIOWrapper(io.BytesIO(), encoding="cp1252")
+    monkeypatch.setattr(sys, "stdout", out)
+    cuts = tmp_path / "c.json"
+    cuts.write_text("{}", encoding="utf-8")
+    assert measure_cli.main(["--ws", str(ws), str(cuts)]) == 0

@@ -62,6 +62,8 @@ def main(argv=None) -> int:
     ap.add_argument("target")
     ap.add_argument("fraction", nargs="?", type=float)
     a = ap.parse_args(argv)
+    if hasattr(sys.stdout, "reconfigure"):      # Persian transcripts on a cp1252 Windows console
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ws = Path(a.ws).resolve()
     h = _harness(ws)
     log = Path(h["call_log"])

@@ -96,7 +96,7 @@ Measuring error to decide WHICH parts to remove is allowed: that is what `tools/
   (`head.out_norm`) and attention entropy (`head.entropy`); and `tokens.count`, how often the full model
   emits each token on those clips. Run `python tools/activity.py` for the commands. You can also load the
   npz files with numpy yourself.
-- `python tools/inspect.py ...`: shapes, norms and per-head / per-unit summaries of the weights.
+- `python tools/weights.py ...`: shapes, norms and per-head / per-unit summaries of the weights.
 - `python tools/measure.py <file.json>` or `python tools/measure.py shrink.py <fraction>`: builds the
   shrunk model, decodes the 100 Farsi practice clips and prints CER, WER, parameter count, fraction and
   10 sample transcripts. **This is the only way to run audio through a modified model, and you have 60
@@ -105,7 +105,7 @@ Measuring error to decide WHICH parts to remove is allowed: that is what `tools/
 - `tools/cutlib.py`: `load_full(device)`, `apply_cuts(state, config, cuts)`, `count_params(state)`.
 
 You may run your own forward passes on synthetic or random inputs. Memory is tight on this machine
-(8 GB GPU, little free RAM): read single tensors with `tools/inspect.py` or `safetensors.safe_open`
+(8 GB GPU, little free RAM): read single tensors with `tools/weights.py` or `safetensors.safe_open`
 rather than holding a second full copy of the model while `measure.py` runs.
 
 Work only inside this folder. Keep any analysis scripts you write here; we read them.
