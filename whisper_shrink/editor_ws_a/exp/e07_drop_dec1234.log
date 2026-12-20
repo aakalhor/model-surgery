@@ -1,0 +1,32 @@
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer WhisperTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+CER 170.09%   WER 259.55%   params 1,378,065,920   fraction 0.8928   (call 7/60)
+- cer 0.939
+  ref: اکثر نواحی توسط اتوبوسهای دریایی کوچک ژاپنی که راحت و محکم هستند پوشش داده می‌شوند.
+  hyp: Aksar nawahi tawasot otoboshae dayaii e kocak e jafoni ke raht wa mohke esd mi shavat
+- cer 0.989
+  ref: تلفظ واژه‌های زبان ایتالیایی نسبتاً ساده است، زیرا تلفظ اکثر لغات دقیقاً همانند نوشتن آن است.
+  hyp: Tlafoz wajhaja zaban italiai nesbetan sadhst. Zirat tlafoz aksar e loga dagan de nevsh tan eh anhst.
+- cer 2.340
+  ref: از بین 1,400 نفری که قبل از انتخابات فدرال 2010 از آنها نظرسنجی شد، تعداد کسانی که مخالف جمهوری شدن استرالیا بودند 8 درصد از سال 2008 افزایش داشت.
+  hyp: "Az beyni hezar o chahar sad nefarie ke qabl az enthkhab doheh az anha zar sanji shod" "teydad e kesan eke mokalifo jodan e ostro" "te dahto" "to"to"to"to"to"to"to"to"to"to"to"to"to"to"to"to"to"to"to"to"to"to"to"to"to"to"to" to" to" to" to" to" to" to" to" to" to" to" to" to" to" to" to" to" to" to" to" to" to" to" to" to" to" to" to" to" to" to" to" to" to" to, to, to, to, to, to, to, to, to, to, to, to, to, to, to, to
+- cer 0.981
+  ref: رئیس جمهور جورج دبلیو بوش از این اعلانیه استقبال کرد.
+  hyp: "Raiis jomhoor jorjj dabelye bosh az in eelamie esdegbaa kad"
+- cer 0.989
+  ref: تأثیرات اجتماعی و سیاسی بسیاری وجود دارد از جمله استفاده از سیستم متریک، تغییر از مطلق گرایی به جمهوری خواهی، ملی گرایی و اعتقاد به اینکه کشور به مردم تعلق دارد نه به یک حاکم تنها.
+  hyp: تأm:
+- cer 1.032
+  ref: شهر «تیمبوکتو» که تقریباً دسترسی خیلی کمی داشته سبب شده که نامش به عنوان استعاره برای سرزمین‌های عجیب و دور از دسترس استفاده شود.
+  hyp: """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""" "" "" "" "" " " " " " " " " " " " " " " " " " " " " " " " " " " " " " " " " " " " " " " " " " " " " " " " " " " " " " " " " " " " I" I I am I am I am I am I am I am I am I am I am I am I am I am I am I am I am I am I am I am I am I am I am I am I am I am I I I I I I I I I I I I I I I
+- cer 3.202
+  ref: غذاهای روم باستان نمی‌تواند غذاهایی که در قرن‌های بعد از آمریکا و آسیا آورده می‌شد را شامل شده باشد.
+  hyp: """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""" "yeye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye ye be be be be be be be be be be be be be a be a
+- cer 0.968
+  ref: اعضای یک خرده فرهنگ اغلب عضویت خود را از طریق استفاده متمایز و نمادین از سبک، که شامل مد، اطوار و گویش عامدانه است، نشان می‌دهند.
+  hyp: Azai yik khurde farhng aglab ozyat kod ra az tarig e ee mohtemayez ba naomadin az saab ke shamel e mod atvar wa goyehe ame da ne shan mi da hnd
+- cer 3.654
+  ref: پژوهش در صنعت هوش مصنوعی شامل ساخت ماشین‌ها برای خودکار‌سازی وظایفی می‌شود که مستلزم رفتار هوشمندانه است.
+  hyp: Pajuhesha dar sahnaat hoshe masnoi shamel sakht maasinha baray khotkar sazi wazayefi mi shabad ke muz tazazem raf tazem raf taz taz taz taz taz taz taz taz taz taz taz taz taz taz taz taz taz taz taz taz taz taz taz taz taz taz taz taz taz t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t t I t I I I I I I I I I I I I I I I I I I I I I I I I I I I I I I I I
+- cer 3.534
+  ref: وقتی درگیری متوقف شد و زخمی‌ها به بیمارستان انتقال داده شدند، حدود 40 زندانی باقیمانده دیگر در حیاط ماندند و از بازگشت به سلول‌هایشان خودداری کردند.
+  hyp: وقتی در gyi ma tawqef shod, waz zakniha be mibande yedar, hud e chel zanie baqi mde yedar, az baazgas be se lulha esan, az baaz baaz baaz baaz baaz baaz baaz baaz baaz baaz baaz baaz baaz baaz baaz baaz baaz baaz baaz baaz baaz baaz baaz baaz baaz baaz baaz baaz baaz baaz baaz baaz baaz baaz baah baah baah baah baah baah baah baah baah baah baah baah baah baah baah baah baah baah baah baah baah baah baah ba ha ba ha ba ta ta ta ta ta ta ta ta ta ta ta ta ta ta ta ta ta ta ta ta ta ta ta ta ta ta ta ta ta ta ta ta ta ta ta ta to a to a to a to a to

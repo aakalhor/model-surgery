@@ -78,8 +78,14 @@ def curve(s: dict, path, y_cap: float = 60.0) -> None:
     fig, ax = plt.subplots(figsize=(9, 5.6), dpi=150)
     ax.axhspan(fc, fc + 100 * BAR, color="#eeeeee", zorder=0)
     ax.axhline(fc, color=INK2, lw=1.5, ls=(0, (6, 4)), zorder=1)
-    ax.text(1.0, fc + 100 * BAR + 0.3, f"full model {fc:.1f}%  (+1 point bar shaded)", transform=ax.get_yaxis_transform(),
-            ha="right", va="bottom", color=INK2, fontsize=8)
+    ax.text(0.01, fc - 0.35, f"full model {fc:.1f}%; shaded = within the 1-point bar", transform=ax.get_yaxis_transform(),
+            ha="left", va="top", color=INK2, fontsize=8)
+    ax.axhline(top - 0.6, color="#cccccc", lw=1, zorder=1)
+    ax.text(0.56, top - 1.0, "points on the top line are broken (80-150% error, off the scale)",
+            ha="left", va="top", color=INK2, fontsize=8)
+    ax.scatter([s["full"]["params"] / 1e9], [fc], marker="o", s=60, color=INK, edgecolors="white", linewidths=1.5, zorder=6)
+    ax.annotate("full model", (s["full"]["params"] / 1e9, fc), xytext=(0, -14), textcoords="offset points",
+                ha="center", fontsize=7.5, color=INK2)
 
     def clip(y):
         return min(y, top - 0.6)
@@ -93,10 +99,6 @@ def curve(s: dict, path, y_cap: float = 60.0) -> None:
             continue
         xs, ys = zip(*pts)
         ax.plot(xs, [clip(y) for y in ys], color=col, lw=2, marker=mk, ms=7, mec="white", mew=1.5, label=name, zorder=3)
-        for x, y in pts:
-            if y > top - 0.6:
-                ax.annotate(f"{y:.0f}%", (x, top - 0.6), xytext=(0, -12), textcoords="offset points",
-                            ha="center", fontsize=7, color=INK2)
     col, mk, name = SERIES["fable"]
     first = True
     for run, r in s["runs"].items():
@@ -106,18 +108,23 @@ def curve(s: dict, path, y_cap: float = 60.0) -> None:
         ax.scatter(xs, [clip(y) for y in ys], color=col, marker=mk, s=55, edgecolors="white", linewidths=1.5,
                    zorder=5, label=f"{name} (3 runs)" if first else None)
         first = False
-        for x, y in pts:
-            if y > top - 0.6:
-                ax.annotate(f"{y:.0f}%", (x, top - 0.6), xytext=(6, -3), textcoords="offset points", fontsize=7, color=INK2)
+    passing = [(e["params"], 100 * e["cer"]) for r in s["runs"].values() for e in r["fractions"].values() if e.get("passes")]
+    if passing:
+        x, y = min(passing)
+        ax.annotate(f"smallest passing: {x / s['full']['params']:.0%} of the weights, {y:.1f}%", (x / 1e9, y),
+                    xytext=(-20, -48), textcoords="offset points", ha="right", fontsize=8, color=INK,
+                    arrowprops=dict(arrowstyle="-", color=INK2, lw=0.8))
     for m, e in s["external"].items():
         x, y = e["params"] / 1e9, 100 * e["cer"]
         ax.scatter([x], [clip(y)], marker="X", s=60, color=INK2, edgecolors="white", linewidths=1, zorder=5)
-        ax.annotate(f"{m.split('/')[-1]} {y:.0f}%", (x, clip(y)), xytext=(6, 4), textcoords="offset points",
+        low = y < fc + 100 * BAR + 1
+        ax.annotate(f"{m.split('/')[-1]} {y:.0f}%" + (" (off scale)" if y > top - 0.6 else ""), (x, clip(y)),
+                    xytext=(6, -13) if low else (6, 4), ha="left", textcoords="offset points",
                     fontsize=7.5, color=INK2)
     for k, e in s.get("vocab_trim", {}).items():
         ax.scatter([e["params"] / 1e9], [100 * e["cer"]], marker="P", s=60, color=INK2, edgecolors="white", zorder=5)
-        ax.annotate("vocab trim only", (e["params"] / 1e9, 100 * e["cer"]), xytext=(-6, -12), textcoords="offset points",
-                    ha="right", fontsize=7.5, color=INK2)
+        ax.annotate("vocabulary cut only", (e["params"] / 1e9, 100 * e["cer"]), xytext=(0, 8), textcoords="offset points",
+                    ha="center", fontsize=7.5, color=INK2)
     ax.scatter([], [], marker="X", color=INK2, label="OpenAI's smaller Whisper models")
     ax.set_xlim(0, 1.65)
     ax.set_ylim(0, top)
@@ -131,7 +138,7 @@ def curve(s: dict, path, y_cap: float = 60.0) -> None:
     for sp in ("left", "bottom"):
         ax.spines[sp].set_color("#cccccc")
     ax.tick_params(colors=INK2)
-    ax.legend(frameon=False, fontsize=8, loc="upper right")
+    ax.legend(frameon=False, fontsize=8, loc="center right", bbox_to_anchor=(1.0, 0.6))
     fig.tight_layout()
     fig.savefig(path)
     plt.close(fig)

@@ -19,6 +19,8 @@ We took two small open networks that only knew English and asked Claude Fable 5.
 | Digit recognizer learns **Chinese** numerals | 13.0% | **76.5%** | 5 photos per digit | English 98.8% → 98.8% |
 | English text-to-speech model learns to **speak Persian** | 23.1% error | **10.6% error** (best of 3 runs; mean 13.4%) | 31 seconds of audio | English audio bit-identical (best run) |
 
+And in the other direction, **shrinking**: Fable cut OpenAI's multilingual Whisper large-v3 (1.54 billion weights) down to a Farsi-only recognizer by removing parts, with no retraining. **At 66% of the weights it is as accurate on Farsi as the full model** (6.6% vs 6.1% character error, inside our 1-point bar), and at 50% it still works (10.5–12.7%) where standard training-free pruning breaks completely. [Details below](#shrinking-whisper-to-farsi-december-20-2026).
+
 There were no gradient steps, no optimizer and no fitting. Every edit is a short, readable Python program (`edit.py`) that a person can audit line by line.
 
 One sentence from the speech experiment, as heard by a Persian speech recognizer. The sentence was written by a native speaker after the results were in, and isn't part of the test set:
@@ -46,6 +48,45 @@ Or play single clips. Each link plays in the browser, and the number is the reco
 The hard sounds: [خار before](https://aakalhor.github.io/model-surgery/listen/a/before_pair01_khar.wav) · [خار after](https://aakalhor.github.io/model-surgery/listen/a/fable_pair01_khar.wav) · [کار after](https://aakalhor.github.io/model-surgery/listen/a/fable_pair01_kar.wav) · [قند after](https://aakalhor.github.io/model-surgery/listen/a/fable_pair10_ghand.wav) · [گند after](https://aakalhor.github.io/model-surgery/listen/a/fable_pair10_gand.wav)
 
 The first three test sentences were picked to show large gains, the next is a typical one, and the last two are where the edit is weak. Scores on all 100 test sentences are in the findings below.
+
+## Shrinking Whisper to Farsi (December 20, 2026)
+
+The reverse question: can a frontier model take a big multilingual model and **cut out only the part you need**, a Farsi-only speech recognizer, by removing weights by hand, with no retraining?
+
+- **Model:** OpenAI's [Whisper large-v3](https://huggingface.co/openai/whisper-large-v3), 1,543,490,560 weights, about 100 languages.
+- **Test:** the 871 Persian clips of [FLEURS](https://huggingface.co/datasets/google/fleurs) test, which no editor ever heard. Score is character error rate (CER). The full model gets **6.07%**, so a cut model "passes" at **≤ 7.07%**.
+- **Editor:** Claude Fable 5.2, three independent runs (a, b, c) with identical instructions. Each got the weights, activity statistics from 100 Persian practice clips plus 5 other languages, and **60 tries** to run practice audio through a cut model. Test audio was kept outside its folder.
+- **Allowed:** removing layers, attention heads, feed-forward units and vocabulary rows, plus one fixed formula that folds a removed unit's average output into a bias. **Not allowed:** any training, fitting or least-squares repair. Every cut model was re-built twice to prove it's deterministic and audited tensor by tensor against the original.
+
+![Farsi error against model size](whisper_shrink/artifacts/curve.png)
+
+| Size kept | Run a | Run b | Run c | Best standard pruning (no training) | OpenAI's own smaller model |
+|---|---|---|---|---|---|
+| ~75% | **6.62%** ✅ | **6.44%** ✅ | **6.30%** ✅ | 6.70% ✅ (activity pruning) | |
+| 66% | | | **6.62%** ✅ | 100% (broken) | |
+| 61% | | | 8.44% | 100% (broken) | |
+| ~50% | 12.70% | 11.04% | 10.54% | 99.8–100% (broken) | whisper-medium, 49%: 13.30% |
+| ~33% | broken | broken | broken | broken | |
+| ~25% | broken | broken | broken | broken | |
+
+Full model 6.07%. OpenAI's **large-v3-turbo** (52%) gets 6.26%, but OpenAI **retrained** it after cutting its decoder from 32 layers to 4; nothing here was retrained. Runs a and b only prepared the four sizes asked for; run c added 66% and 61% on its own.
+
+**What this shows:**
+1. **Removal alone takes a third of the model away at no loss.** Run c's 66% model is inside the bar (95% CI for the gap to the full model: +0.2 to +0.9 points). All three runs pass at 75%.
+2. **Reading the network beats the standard recipes as soon as cuts get deep.** At 75% Fable ties the best pruning baseline. At 66%, 61% and 50%, every baseline outputs nothing usable, while Fable's models still transcribe; at 50% they beat OpenAI's whisper-medium, a separately trained model of the same size.
+3. **There is a wall near 50–60% without repair.** Below about a half, every run's model falls into repetition loops or empty output. The three runs independently put the floor at 0.46–0.6 of the model.
+
+**What Fable found inside Whisper (across the three runs; single-run findings are marked):**
+- **The vocabulary is free.** 51,866 rows → 1,214–4,616 (Arabic script, digits, punctuation) with no measurable cost.
+- **About a quarter to a third of the model does nothing for Farsi.** Encoder feed-forward units that are dead in every language, cross-attention heads with near-zero output, and the early encoder's feed-forward layers.
+- **Where Farsi lives (all runs; exact layers differ):** the language-specific work sits late (encoder layers ~20–28, the decoder's last layers), and is shared with Arabic and Hindi. The decoder's middle layers (about 9–20) are redundant: several can be deleted for about +0.25 points each. Its first and last layers are fatal to remove, even the ones that look idle.
+- **Damage compounds (run a).** Cuts that cost 0.4–1.3 points alone cost about three times their sum together, with sudden cliffs.
+- **The best ranking trick (run b):** judge a head or unit by its output relative to the size of the signal at that depth, not by raw size. That alone cut the damage of removing decoder heads from +16 to +0.9 points.
+- **The bias formula is essential.** The same encoder cut scored 8.0% with it and 99.7% without (run c).
+
+**For the next study** (shrinking a speech *generator* to one language), the runs' own advice: give the editor variance statistics, not just averages, and average over speech frames only (all three noticed that our encoder averages included silence padding). Measure each half of the network separately, since the fragile and redundant halves may swap in a generator. And plan for some repair to get below half size.
+
+Each run's notes, measurements and code: `whisper_shrink/editor_ws_a`, `_b`, `_c` (`NOTES.md`, `shrink.py`, `cuts.json`).
 
 ## Why this matters
 
@@ -193,8 +234,9 @@ Three speech runs with identical inputs scored 10.6%, 13.6% and 16.0%. The headl
   Each is marked where it appears.
 - The gradient baseline in speech had no ق or trilled-ر examples in its 31 seconds of audio to learn from.
 - One speech run checked a test-pair word (قند) with its own recognizer budget.
+- **Shrinking:** one test set (FLEURS read speech); a second domain (Common Voice) wasn't available here. The size is measured in weights, not speed. The editor's activity averages for the encoder included silence padding, a choice in our harness that all three runs worked around. The 66% and 61% sizes come from one run only.
 
-Every decision taken while building the speech experiment, with what it costs if wrong, is in `docs/superpowers/plans/2026-12-18-persian-tts-stage0-1.ledger.md`.
+Every decision taken while building the speech experiment, with what it costs if wrong, is in `docs/superpowers/plans/2026-12-18-persian-tts-stage0-1.ledger.md`; for shrinking, `docs/superpowers/plans/2026-12-20-whisper-farsi-shrink.md` and its design in `docs/superpowers/specs/`.
 
 ## Reproduce
 
@@ -217,6 +259,18 @@ python -m tts.run_stage0 stage1           # summary with confidence intervals
 python -m pytest tts/tests                # 87 tests
 ```
 
+Shrinking (from the repository root; CUDA GPU with 8 GB):
+
+```bash
+python -m whisper_shrink.run fetch        # Whisper large-v3 and FLEURS at pinned revisions
+python -m whisper_shrink.run full         # the full model's score
+python -m whisper_shrink.run baselines    # magnitude, activity, layer-importance pruning, vocabulary cut
+python -m whisper_shrink.run external     # OpenAI's smaller Whisper models
+python -m whisper_shrink.score_edit c     # score a Fable run
+python -m whisper_shrink.run summary      # summary.json and curve.png
+python -m pytest whisper_shrink/tests
+```
+
 ## Repository layout
 
 - `spike/`: the digit experiments.
@@ -233,6 +287,7 @@ python -m pytest tts/tests                # 87 tests
   - scorer and audit;
   - each Fable run's workspace (`editor_ws_s1_a`, `_b`, `_c`, each with `edit.py` and `NOTES.md`);
   - tests.
+- `whisper_shrink/`: the shrinking experiment: loading and cutting Whisper, decoding, scoring, baselines, the editor's tools, each Fable run's workspace (`editor_ws_a`, `_b`, `_c`), results in `artifacts/`, tests.
 - `docs/superpowers/specs/`, `docs/superpowers/plans/`: the designs, build plans and decision ledgers.
 
 ## Data
@@ -244,8 +299,9 @@ python -m pytest tts/tests                # 87 tests
 | [Devanagari Handwritten Character Dataset](https://archive.ics.uci.edu/dataset/389) (Acharya & Gyawali, 2015) | Devanagari digits | CC BY 4.0 |
 | [Handwritten Chinese Numbers](https://data.ncl.ac.uk/articles/dataset/Handwritten_Chinese_Numbers/10280831/1) (Newcastle University) | Chinese numerals, writer-disjoint split | CC BY 4.0 |
 | [ManaTTS](https://huggingface.co/datasets/MahtaFetrat/Mana-TTS) | Persian speech: 31 s for the editor, 100 test sentences | CC0 |
+| [FLEURS](https://huggingface.co/datasets/google/fleurs) | Persian test (871 clips) and practice (100 dev clips); 5 other languages for contrast | CC BY 4.0 |
 
-Datasets are not stored in this repository. Models used: Kokoro-82M v0.19 (Apache-2.0), Homo-GE2PE Persian text-to-sound (MIT), and Persian speech recognizers jonatasgrosman/wav2vec2-large-xlsr-53-persian and BuzzASR/persian.
+Datasets are not stored in this repository. Models used: Kokoro-82M v0.19 (Apache-2.0), Homo-GE2PE Persian text-to-sound (MIT), and Persian speech recognizers jonatasgrosman/wav2vec2-large-xlsr-53-persian and BuzzASR/persian; for shrinking, OpenAI Whisper large-v3, medium, small, base and large-v3-turbo (MIT).
 
 ## Related work
 

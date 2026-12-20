@@ -48,3 +48,9 @@ whisper_shrink/out/
 whisper_shrink/editor_ws_*/model/
 whisper_shrink/editor_ws_*/stats/
 whisper_shrink/editor_ws_pytest/
+# shrinking editors: keep deliverables, scripts, notes and logs; drop intermediate cut files and weight-derived arrays
+whisper_shrink/editor_ws_*/exp/*.json
+whisper_shrink/editor_ws_*/runs/*.json
+whisper_shrink/editor_ws_*/*.npz
+whisper_shrink/editor_ws_*/**/__pycache__/
+whisper_shrink/editor_ws_*/tools/_harness.json
