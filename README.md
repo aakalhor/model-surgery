@@ -19,7 +19,7 @@ We took two small open networks that only knew English and asked Claude Fable 5.
 | Digit recognizer learns **Chinese** numerals | 13.0% | **76.5%** | 5 photos per digit | English 98.8% → 98.8% |
 | English text-to-speech model learns to **speak Persian** | 23.1% error | **10.6% error** (best of 3 runs; mean 13.4%) | 31 seconds of audio | English audio bit-identical (best run) |
 
-And in the other direction, **shrinking**: Fable cut OpenAI's multilingual Whisper large-v3 (1.54 billion weights) down to a Farsi-only recognizer by removing parts, with no retraining. **At 66% of the weights it is as accurate on Farsi as the full model** (6.6% vs 6.1% character error, inside our 1-point bar), and at 50% it still works (10.5–12.7%) where standard training-free pruning breaks completely. [Details below](#shrinking-whisper-to-farsi-december-20-2026).
+And in the other direction, **shrinking**: Fable cut OpenAI's multilingual Whisper large-v3 (1.54 billion weights) down to a Farsi-only recognizer by removing parts, with no retraining. **All three runs stay within 1 point of the full model's Farsi error at 75% of the weights, and one run does at 66%** (6.6% vs 6.1% character error). At 50% the cut models still work (10.5–12.7%), while standard training-free pruning breaks completely, even when it gets the same vocabulary cut and bias formula Fable had. [Details below](#shrinking-whisper-to-farsi-december-20-2026).
 
 There were no gradient steps, no optimizer and no fitting. Every edit is a short, readable Python program (`edit.py`) that a person can audit line by line.
 
@@ -60,20 +60,22 @@ The reverse question: can a frontier model take a big multilingual model and **c
 
 ![Farsi error against model size](whisper_shrink/artifacts/curve.png)
 
-| Size kept | Run a | Run b | Run c | Best standard pruning (no training) | OpenAI's own smaller model |
-|---|---|---|---|---|---|
-| ~75% | **6.62%** ✅ | **6.44%** ✅ | **6.30%** ✅ | 6.70% ✅ (activity pruning) | |
-| 66% | | | **6.62%** ✅ | 100% (broken) | |
-| 61% | | | 8.44% | 100% (broken) | |
-| ~50% | 12.70% | 11.04% | 10.54% | 99.8–100% (broken) | whisper-medium, 49%: 13.30% |
-| ~33% | broken | broken | broken | broken | |
-| ~25% | broken | broken | broken | broken | |
+| Size kept | Run a | Run b | Run c | Best standard pruning | Activity pruning + Fable's free tools* | OpenAI's own smaller model |
+|---|---|---|---|---|---|---|
+| ~75% | **6.62%** ✅ | **6.44%** ✅ | **6.30%** ✅ | 6.70% ✅ (activity) | 7.44% | |
+| 66% | | | **6.62%** ✅ | 100% (broken) | 74.9% (broken) | |
+| 60–61% | | | 8.44% | 100% (broken) | 100% (broken) | |
+| ~50% | 12.70% | 11.04% | 10.54% | 99.8–100% (broken) | 100% (broken) | whisper-medium, 49%: 13.30% |
+| ~33% | broken | broken | broken | broken | broken | |
+| ~25% | broken | broken | broken | broken | broken | |
+
+\* The fairest control: activity pruning that also gets the vocabulary cut and the `ffn_mean` bias formula, the two "free" tools every Fable run used. We added it after an independent review pointed out the plain baselines didn't have them.
 
 Full model 6.07%. OpenAI's **large-v3-turbo** (52%) gets 6.26%, but OpenAI **retrained** it after cutting its decoder from 32 layers to 4; nothing here was retrained. Runs a and b only prepared the four sizes asked for; run c added 66% and 61% on its own.
 
 **What this shows:**
-1. **Removal alone takes a third of the model away at no loss.** Run c's 66% model is inside the bar (95% CI for the gap to the full model: +0.2 to +0.9 points). All three runs pass at 75%.
-2. **Reading the network beats the standard recipes as soon as cuts get deep.** At 75% Fable ties the best pruning baseline. At 66%, 61% and 50%, every baseline outputs nothing usable, while Fable's models still transcribe; at 50% they beat OpenAI's whisper-medium, a separately trained model of the same size.
+1. **Removal alone takes a quarter to a third of the model away while staying within the 1-point bar.** All three runs pass at 75%. Run c's 66% model passes too, though it is measurably worse than the full model: +0.55 points (95% CI +0.2 to +0.9), and it is one run, at a size that run chose for itself.
+2. **Reading the network beats the standard recipes as soon as cuts get deep, and not only because of the bias formula.** At 75% Fable ties plain activity pruning and beats the version with its own free tools (7.44%; every run is better, 95% CIs all below zero). At 66%, 60% and 50% every baseline breaks, the fair one included (74.9% at 66%, 100% below), while Fable's models still transcribe. At 50%, two of the three runs beat OpenAI's whisper-medium, a separately trained model of about the same size (run b −2.3 points, CI −4.3 to −0.4; run c −2.8, CI −4.6 to −1.1); run a's difference is not significant (CI −3.0 to +1.8).
 3. **There is a wall near 50–60% without repair.** Below about a half, every run's model falls into repetition loops or empty output. The three runs independently put the floor at 0.46–0.6 of the model.
 
 **What Fable found inside Whisper (across the three runs; single-run findings are marked):**
@@ -234,7 +236,9 @@ Three speech runs with identical inputs scored 10.6%, 13.6% and 16.0%. The headl
   Each is marked where it appears.
 - The gradient baseline in speech had no ق or trilled-ر examples in its 31 seconds of audio to learn from.
 - One speech run checked a test-pair word (قند) with its own recognizer budget.
-- **Shrinking:** one test set (FLEURS read speech); a second domain (Common Voice) wasn't available here. The size is measured in weights, not speed. The editor's activity averages for the encoder included silence padding, a choice in our harness that all three runs worked around. The 66% and 61% sizes come from one run only.
+- **Shrinking:** one test set (FLEURS read speech); a second domain (Common Voice) wasn't available here. The size is measured in weights, not speed. The 66% and 61% sizes come from one run only.
+- **Shrinking, the padding issue:** the encoder averages behind the bias formula (`mean_act`) were taken over the whole 30-second window, so about half of each average is silence padding, while the other statistics used speech frames only. The editors' instructions didn't say so; all three runs found it themselves and could work around it when ranking, but the audit fixed the bias values to this padded average. How much better the cut models would be with speech-only averages is untested. The instructions for future runs now state it.
+- **Shrinking, isolation:** editors were isolated by instruction, a measurement budget enforced by our tool, and an audit afterwards (static scan, determinism check, and a tensor-by-tensor comparison against the original). A later review found holes in the first version of that audit (it trusted the workspace's copy of the statistics and didn't scan helper scripts for harness access). We closed them and re-audited all three runs: all pass.
 
 Every decision taken while building the speech experiment, with what it costs if wrong, is in `docs/superpowers/plans/2026-12-18-persian-tts-stage0-1.ledger.md`; for shrinking, `docs/superpowers/plans/2026-12-20-whisper-farsi-shrink.md` and its design in `docs/superpowers/specs/`.
 
