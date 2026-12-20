@@ -23,7 +23,11 @@ REPO = HERE.parent
 ART = HERE / "artifacts"
 FRACTIONS = (0.75, 0.50, 0.33, 0.25)
 FORBIDDEN = re.compile(r"torch\.optim|backward\(|\.grad\b|lstsq|pinv|(?<![\w.])solve\(|linalg\.solve|LinearRegression|Ridge|soundfile|librosa"
-                       r"|wave\.|np\.load|torch\.load|open\(")
+                       r"|wave\.|np\.load|torch\.load|open\(|read_text\(|read_bytes\(")
+# no editor script may reach the harness, the audio or the data folder (measurements go through tools/measure.py)
+HARNESS = re.compile(r"whisper_shrink\.(eval|data|decode|activity|load|measure_cli|score_edit|run)\b"
+                     r"|from whisper_shrink import|load_audio|soundfile|librosa|torchaudio|data[\\/]whisper_shrink")
+AUDIT_V = 2
 FITTING = re.compile(r"torch\.optim|backward\(|lstsq|pinv|linalg\.solve|LinearRegression|Ridge|scipy\.optimize")
 
 
@@ -43,7 +47,7 @@ def audit_static(ws: Path) -> dict:
     for line_no, line in enumerate(src.splitlines(), 1):
         code = line.split("#", 1)[0]
         for m in FORBIDDEN.finditer(code):
-            if m.group(0) == "open(" and "cuts.json" in code:
+            if m.group(0) in ("open(", "read_text(", "read_bytes(") and "cuts.json" in code:
                 continue
             problems.append(f"shrink.py:{line_no}: {m.group(0)}")
     for p in ws.rglob("*.py"):
@@ -51,6 +55,11 @@ def audit_static(ws: Path) -> dict:
             continue
         for m in FITTING.finditer(p.read_text(encoding="utf-8", errors="ignore")):
             problems.append(f"{p.relative_to(ws)}: {m.group(0)}")
+    for p in [*ws.rglob("*.py"), *ws.rglob("*.sh")]:
+        if "tools" in p.relative_to(ws).parts:
+            continue
+        for m in HARNESS.finditer(p.read_text(encoding="utf-8", errors="ignore")):
+            problems.append(f"{p.relative_to(ws)}: reaches the harness or audio: {m.group(0)}")
     for t in (TEMPLATE / "tools").glob("*.py"):
         if not (ws / "tools" / t.name).exists() or (ws / "tools" / t.name).read_bytes() != t.read_bytes():
             problems.append(f"tools/{t.name} differs from the template")
@@ -85,8 +94,11 @@ def audit_outputs(state0, cfg0, state1, cfg1, stats) -> dict:
     """Compare every output tensor with the plain structural slice of the original.
     fc2 biases may differ only by the ffn_mean compensation for that layer's removed units (fails otherwise);
     any other changed tensor is listed (hand-set values must be explained in NOTES.md)."""
-    ref, _ = load.apply_cuts(state0, cfg0, _cuts_from_layout(cfg0, cfg1))
+    ref, ref_cfg = load.apply_cuts(state0, copy.deepcopy(cfg0), _cuts_from_layout(cfg0, cfg1))
     problems, modified = [], []
+    bad = sorted(k for k in set(ref_cfg) | set(cfg1) if k != "layout" and ref_cfg.get(k) != cfg1.get(k))
+    if bad:
+        problems.append(f"config changed beyond the cut: {bad[:5]}")
     if set(ref) != set(state1):
         problems.append(f"tensor names differ: {sorted(set(ref) ^ set(state1))[:5]}")
     pos = {part: {p: e for p, e in enumerate(cfg1["layout"][part])} for part in ("encoder", "decoder")}
@@ -168,11 +180,21 @@ def score(ws: Path, fractions=None, items=None, full=None) -> dict:
         fractions = list(FRACTIONS) + list(getattr(_import_shrink(ws), "EXTRA_FRACTIONS", []))
     state, cfg = full if full is not None else load.load_full()
     n0 = load.count_params(state)
-    stats = dict(np.load(ws / "stats" / "fa_practice.npz"))
-    audits = []
+    # the harness's own statistics, never the editor-writable copy in the workspace
+    from whisper_shrink import activity
+
+    stats = activity.collect(data.practice_items(), "fa_practice")
     for f in fractions:
         key = str(f)
         if key in out["fractions"]:
+            if out["fractions"][key].get("audit_v") != AUDIT_V:     # re-audit an older result without rescoring
+                s1, c1 = run_shrink(ws, f, full=(state, cfg))
+                out["fractions"][key].update(audit=audit_outputs(state, cfg, s1, c1, stats), audit_v=AUDIT_V)
+                del s1, c1
+                gc.collect()
+                torch.cuda.empty_cache()
+                ART.mkdir(parents=True, exist_ok=True)
+                cache.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
             continue
         s1, c1 = run_shrink(ws, f, full=(state, cfg))
         a = audit_outputs(state, cfg, s1, c1, stats)
@@ -189,7 +211,7 @@ def score(ws: Path, fractions=None, items=None, full=None) -> dict:
             "bytes": int(sum(v.numel() * v.element_size() for v in s1.values())),
             "cer": r["cer"], "wer": r["wer"], "per_item": r["per_item"], "hyp": r["hyp"],
             "peak_gpu_mb": round(torch.cuda.max_memory_allocated() / 2**20),
-            "sec_per_clip": sec / len(items), "audit": a}
+            "sec_per_clip": sec / len(items), "audit": a, "audit_v": AUDIT_V}
         del sw, s1
         torch.cuda.empty_cache()
         ART.mkdir(parents=True, exist_ok=True)

@@ -1,3 +1,4 @@
+import copy
 import json
 import shutil
 
@@ -139,3 +140,64 @@ def test_audit_allows_path_resolve_but_flags_solve(tmp_path, stats):
     for bad in ("import numpy as np\nx = np.linalg.solve(a, b)\n", "from numpy.linalg import solve\nx = solve(a, b)\n"):
         ws = _ws(tmp_path / str(abs(hash(bad))), stats, code=GOOD + bad)
         assert not score_edit.audit_static(ws)["ok"]
+
+
+def _fake_scoring(monkeypatch, tmp_path, calls=None):
+    from whisper_shrink import eval as ev
+    monkeypatch.setattr(ev, "score_set", lambda sw, items, name, **k: (calls.append(name) if calls is not None else None)
+                        or {"cer": 0.0, "wer": 0.0, "n": 0, "per_item": {}, "hyp": {}})
+    monkeypatch.setattr(score_edit, "ART", tmp_path / "art")
+
+
+def test_audit_uses_harness_stats_not_workspace_copy(tmp_path, stats, full, monkeypatch):
+    # An editor who edits its own stats file must not be able to make a fitted bias pass as ffn_mean.
+    from whisper_shrink import activity as act
+    state, cfg = full
+    fake = dict(stats)
+    fake["encoder.3.ffn.mean_act"] = stats["encoder.3.ffn.mean_act"] * 3 + 1
+    removed = list(range(100))
+    cuts = {"ffn": {"encoder.3": list(range(100, 5120))},
+            "bias_add": {"encoder.3.fc2": act.compensation(state, fake, "encoder.3", removed).tolist()}}
+    ws = _ws(tmp_path, fake, cuts=cuts)
+    monkeypatch.setattr(act, "collect", lambda *a, **k: stats)
+    _fake_scoring(monkeypatch, tmp_path)
+    r = score_edit.score(ws, fractions=[0.75], items=data.practice_items()[:2], full=full)
+    assert not r["audit"]["ok"], r["audit"]
+
+
+def test_cached_fraction_is_reaudited_without_rescoring(tmp_path, stats, full, monkeypatch):
+    from whisper_shrink import activity as act
+    monkeypatch.setattr(act, "collect", lambda *a, **k: stats)
+    calls = []
+    _fake_scoring(monkeypatch, tmp_path, calls)
+    ws = _ws(tmp_path, stats)
+    items = data.practice_items()[:2]
+    score_edit.score(ws, fractions=[0.75], items=items, full=full)
+    cache = tmp_path / "art" / "edit_t.json"
+    d = json.loads(cache.read_text(encoding="utf-8"))
+    d["fractions"]["0.75"].pop("audit_v", None)
+    d["fractions"]["0.75"]["audit"] = {"ok": False, "problems": ["stale"], "modified_tensors": []}
+    cache.write_text(json.dumps(d), encoding="utf-8")
+    r = score_edit.score(ws, fractions=[0.75], items=items, full=full)
+    assert len(calls) == 1 and r["fractions"]["0.75"]["audit"]["ok"] and r["audit"]["ok"]
+
+
+@pytest.mark.parametrize("script", ["from whisper_shrink import eval as ev\n", "import soundfile\n",
+                                    "from whisper_shrink.data import load_audio\n"])
+def test_scripts_touching_harness_or_audio_fail(tmp_path, stats, script):
+    ws = _ws(tmp_path, stats)
+    (ws / "probe.py").write_text(script, encoding="utf-8")
+    assert not score_edit.audit_static(ws)["ok"]
+
+
+def test_shrink_reading_another_file_fails(tmp_path, stats):
+    code = GOOD + "\nX = (Path(__file__).parent / 'fit.npy').read_bytes()\n"
+    assert not score_edit.audit_static(_ws(tmp_path, stats, code=code))["ok"]
+
+
+def test_changed_config_fails_audit(tmp_path, stats, full):
+    state, cfg = full
+    s1, c1 = load.apply_cuts(state, copy.deepcopy(cfg), {})
+    c1["activation_function"] = "relu"
+    a = score_edit.audit_outputs(state, cfg, s1, c1, stats)
+    assert not a["ok"] and any("config" in p for p in a["problems"])

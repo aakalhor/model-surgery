@@ -35,6 +35,16 @@ def _cuts_from(ws: Path, target: str, frac: float | None):
     return lambda s, c: mod.shrink(s, copy.deepcopy(c), frac)
 
 
+def measure_tag(ws: Path, target: str, frac: float | None) -> str:
+    """Cache key: the target, plus (for a shrink.py) cuts.json and every workspace module it may import."""
+    h = hashlib.sha256(Path(target).read_bytes() + str(frac).encode())
+    if Path(target).suffix == ".py":
+        ws = Path(ws)
+        for p in sorted([*ws.glob("*.py"), *ws.glob("*.json")]):
+            h.update(p.name.encode() + p.read_bytes())
+    return h.hexdigest()[:12]
+
+
 def _measure(ws: Path, target: str, frac: float | None) -> dict:
     import torch
 
@@ -47,7 +57,7 @@ def _measure(ws: Path, target: str, frac: float | None) -> dict:
     n = load.count_params(s2)
     sw = load.load_shrunk(s2, c2)
     items = data.practice_items()
-    tag = hashlib.sha256(Path(target).read_bytes() + str(frac).encode()).hexdigest()[:12]
+    tag = measure_tag(ws, target, frac)
     r = ev.score_set(sw, items, f"measure/{tag}")
     samples = [{"ref": x["text"], "hyp": r["hyp"][x["id"]], "cer": round(r["per_item"][x["id"]], 3)}
                for x in items[:10]]

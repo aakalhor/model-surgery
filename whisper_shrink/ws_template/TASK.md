@@ -73,7 +73,11 @@ indices.
   `fc2.weight[:, removed] @ mean_act[removed]`
   where `mean_act` is `stats/fa_practice.npz["{part}.{i}.ffn.mean_act"]` (the unit's mean output on the
   Farsi practice clips) and `fc2.weight` is the ORIGINAL weight. `tools/activity.py comp` computes it.
-  Our scorer recomputes every compensation vector this way; anything else in `cuts.json` fails the audit.
+  Note: for the **encoder**, `mean_act` is averaged over every frame of the 30-second input window,
+  including the silent padding after the speech; `mean_abs` and `fire_rate` use speech frames only.
+  Our scorer recomputes every `fc2` compensation vector this way from its own copy of the statistics,
+  and any other `fc2` bias change fails the audit. Any other changed tensor (for example an attention
+  `out_proj` bias set by your own judgement) is allowed but listed, and `NOTES.md` must explain it.
 
 ## Not allowed
 

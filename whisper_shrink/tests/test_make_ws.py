@@ -103,3 +103,19 @@ def test_measure_prints_persian_on_cp1252_console(ws, monkeypatch, tmp_path):
     cuts = tmp_path / "c.json"
     cuts.write_text("{}", encoding="utf-8")
     assert measure_cli.main(["--ws", str(ws), str(cuts)]) == 0
+
+
+def test_measure_tag_covers_cuts_json_and_workspace_modules(tmp_path):
+    # Re-measuring shrink.py after editing cuts.json or a helper module must not return a stale cached score.
+    ws = tmp_path / "w"
+    ws.mkdir()
+    (ws / "shrink.py").write_text("x = 1\n", encoding="utf-8")
+    (ws / "cuts.json").write_text("{}", encoding="utf-8")
+    (ws / "lib.py").write_text("y = 1\n", encoding="utf-8")
+    t0 = measure_cli.measure_tag(ws, str(ws / "shrink.py"), 0.5)
+    (ws / "cuts.json").write_text('{"vocab": [1]}', encoding="utf-8")
+    t1 = measure_cli.measure_tag(ws, str(ws / "shrink.py"), 0.5)
+    (ws / "lib.py").write_text("y = 2\n", encoding="utf-8")
+    t2 = measure_cli.measure_tag(ws, str(ws / "shrink.py"), 0.5)
+    assert len({t0, t1, t2}) == 3
+    assert measure_cli.measure_tag(ws, str(ws / "shrink.py"), 0.5) == t2
