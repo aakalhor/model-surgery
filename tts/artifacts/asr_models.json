@@ -1,0 +1,14 @@
+{
+ "models": {
+  "ctc": "jonatasgrosman/wav2vec2-large-xlsr-53-persian@234714078a",
+  "whisper": "BuzzASR/persian@3903cb82fd",
+  "en": "facebook/wav2vec2-base-960h@22aad52d43"
+ },
+ "final_scorer": "whisper",
+ "editor_asr_check": "ctc",
+ "english_retention": "en",
+ "whisper_prompt": "start token only (model picks language/task); special-token ids read from added_tokens.json",
+ "whisper_dev_cer": 0.085,
+ "ctc_note": "pytorch_model.bin converted once to model.safetensors with torch.load(weights_only=True)",
+ "cer_normalization": "normalize_fa, ZWNJ->space, punctuation removed; digits are NOT converted to words"
+}

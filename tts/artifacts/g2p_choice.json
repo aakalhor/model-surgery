@@ -1,0 +1,21 @@
+{
+ "name": "Homo-GE2PE",
+ "source": "https://huggingface.co/MahtaFetrat/Homo-GE2PE-Persian",
+ "revision": "9587f1e7966e41eaa0c514453cff7fb89db3473e",
+ "license": "MIT (base google/byt5-small, Apache-2.0)",
+ "paper": "Fast, Not Fancy: Rethinking G2P with Rich Data and Rule-Based Models (arXiv 2505.12973)",
+ "reported_PER_SentenceBench": 3.98,
+ "weights_format": "safetensors",
+ "not_used": "Parsivar normalizer (ships pickle resources); replaced by tts.g2p_fa.normalize_fa",
+ "decoding": "beam 5, max_length 512, as in the authors' GE2PE.py",
+ "ezafe_supported": true,
+ "ezafe_example": "ketɒbe xub",
+ "stress_marks": false,
+ "gemination": "sometimes written as a doubled phoneme (e.g. کرهٔ -> koɾɾeje)",
+ "trill_vs_tap": "only via doubled ɾɾ",
+ "frozen": "2026-12-18, before any editing",
+ "errors_seen_by_claude": [
+  "بعد از ظهر: spurious ezafe (zohɾe)",
+  "برگ‌ها: g read as ɢ (bæɾɢhɒ)"
+ ]
+}

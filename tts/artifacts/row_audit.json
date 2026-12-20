@@ -1,0 +1,1772 @@
+[
+ {
+  "symbol": "$",
+  "index": 0,
+  "english_count": 0,
+  "norm_plbert": 0.0,
+  "norm_textenc": 25.46882438659668,
+  "nearest_used_symbol": " ",
+  "cos_nearest": 0.04557917267084122,
+  "untrained": true
+ },
+ {
+  "symbol": ";",
+  "index": 1,
+  "english_count": 0,
+  "norm_plbert": 1.199688196182251,
+  "norm_textenc": 26.034284591674805,
+  "nearest_used_symbol": ",",
+  "cos_nearest": 0.2594490945339203,
+  "untrained": true
+ },
+ {
+  "symbol": ":",
+  "index": 2,
+  "english_count": 0,
+  "norm_plbert": 1.0959469079971313,
+  "norm_textenc": 24.76339340209961,
+  "nearest_used_symbol": ".",
+  "cos_nearest": 0.20538386702537537,
+  "untrained": true
+ },
+ {
+  "symbol": ",",
+  "index": 3,
+  "english_count": 56,
+  "norm_plbert": 1.051518201828003,
+  "norm_textenc": 24.073009490966797,
+  "nearest_used_symbol": ".",
+  "cos_nearest": 0.1949702799320221,
+  "untrained": false
+ },
+ {
+  "symbol": ".",
+  "index": 4,
+  "english_count": 1440,
+  "norm_plbert": 1.0572795867919922,
+  "norm_textenc": 24.639753341674805,
+  "nearest_used_symbol": ",",
+  "cos_nearest": 0.1949702799320221,
+  "untrained": false
+ },
+ {
+  "symbol": "!",
+  "index": 5,
+  "english_count": 0,
+  "norm_plbert": 1.1595032215118408,
+  "norm_textenc": 24.865835189819336,
+  "nearest_used_symbol": "ʃ",
+  "cos_nearest": 0.29155808687210083,
+  "untrained": true
+ },
+ {
+  "symbol": "?",
+  "index": 6,
+  "english_count": 0,
+  "norm_plbert": 1.2863401174545288,
+  "norm_textenc": 25.96755599975586,
+  "nearest_used_symbol": "ɒ",
+  "cos_nearest": 0.2737542986869812,
+  "untrained": true
+ },
+ {
+  "symbol": "¡",
+  "index": 7,
+  "english_count": 0,
+  "norm_plbert": 0.8253917694091797,
+  "norm_textenc": 23.576032638549805,
+  "nearest_used_symbol": "ʔ",
+  "cos_nearest": 0.2553228735923767,
+  "untrained": true
+ },
+ {
+  "symbol": "¿",
+  "index": 8,
+  "english_count": 0,
+  "norm_plbert": 0.8833290338516235,
+  "norm_textenc": 22.30282211303711,
+  "nearest_used_symbol": "ʔ",
+  "cos_nearest": 0.3327329754829407,
+  "untrained": true
+ },
+ {
+  "symbol": "—",
+  "index": 9,
+  "english_count": 0,
+  "norm_plbert": 0.24433521926403046,
+  "norm_textenc": 25.98967170715332,
+  "nearest_used_symbol": " ",
+  "cos_nearest": 0.13615021109580994,
+  "untrained": true
+ },
+ {
+  "symbol": "…",
+  "index": 10,
+  "english_count": 0,
+  "norm_plbert": 0.21430227160453796,
+  "norm_textenc": 22.695615768432617,
+  "nearest_used_symbol": "ˌ",
+  "cos_nearest": 0.10724348574876785,
+  "untrained": true
+ },
+ {
+  "symbol": "\"",
+  "index": 11,
+  "english_count": 0,
+  "norm_plbert": 1.2198282480239868,
+  "norm_textenc": 23.998046875,
+  "nearest_used_symbol": ",",
+  "cos_nearest": 0.1587313711643219,
+  "untrained": true
+ },
+ {
+  "symbol": "«",
+  "index": 12,
+  "english_count": 0,
+  "norm_plbert": 0.23090651631355286,
+  "norm_textenc": 22.34438705444336,
+  "nearest_used_symbol": "p",
+  "cos_nearest": 0.09610521793365479,
+  "untrained": true
+ },
+ {
+  "symbol": "»",
+  "index": 13,
+  "english_count": 0,
+  "norm_plbert": 0.19984370470046997,
+  "norm_textenc": 21.88849449157715,
+  "nearest_used_symbol": "ɡ",
+  "cos_nearest": 0.08142699301242828,
+  "untrained": true
+ },
+ {
+  "symbol": "“",
+  "index": 14,
+  "english_count": 0,
+  "norm_plbert": 0.22543227672576904,
+  "norm_textenc": 23.144268035888672,
+  "nearest_used_symbol": "e",
+  "cos_nearest": 0.1327075958251953,
+  "untrained": true
+ },
+ {
+  "symbol": "”",
+  "index": 15,
+  "english_count": 0,
+  "norm_plbert": 0.23098821938037872,
+  "norm_textenc": 24.595779418945312,
+  "nearest_used_symbol": "ð",
+  "cos_nearest": 0.11012846231460571,
+  "untrained": true
+ },
+ {
+  "symbol": " ",
+  "index": 16,
+  "english_count": 9674,
+  "norm_plbert": 0.5159254670143127,
+  "norm_textenc": 17.204578399658203,
+  "nearest_used_symbol": "̩",
+  "cos_nearest": 0.030829764902591705,
+  "untrained": false
+ },
+ {
+  "symbol": "A",
+  "index": 17,
+  "english_count": 0,
+  "norm_plbert": 0.2145247608423233,
+  "norm_textenc": 23.088478088378906,
+  "nearest_used_symbol": "ʒ",
+  "cos_nearest": 0.0914294421672821,
+  "untrained": true
+ },
+ {
+  "symbol": "B",
+  "index": 18,
+  "english_count": 0,
+  "norm_plbert": 0.22562134265899658,
+  "norm_textenc": 22.511051177978516,
+  "nearest_used_symbol": "l",
+  "cos_nearest": 0.0891910120844841,
+  "untrained": true
+ },
+ {
+  "symbol": "C",
+  "index": 19,
+  "english_count": 0,
+  "norm_plbert": 0.2056954801082611,
+  "norm_textenc": 21.775775909423828,
+  "nearest_used_symbol": "p",
+  "cos_nearest": 0.10102570056915283,
+  "untrained": true
+ },
+ {
+  "symbol": "D",
+  "index": 20,
+  "english_count": 0,
+  "norm_plbert": 0.21281562745571136,
+  "norm_textenc": 23.1168270111084,
+  "nearest_used_symbol": "p",
+  "cos_nearest": 0.10767950117588043,
+  "untrained": true
+ },
+ {
+  "symbol": "E",
+  "index": 21,
+  "english_count": 0,
+  "norm_plbert": 0.21745066344738007,
+  "norm_textenc": 22.4122371673584,
+  "nearest_used_symbol": "θ",
+  "cos_nearest": 0.12284216284751892,
+  "untrained": true
+ },
+ {
+  "symbol": "F",
+  "index": 22,
+  "english_count": 0,
+  "norm_plbert": 0.22551268339157104,
+  "norm_textenc": 23.55311393737793,
+  "nearest_used_symbol": "ɔ",
+  "cos_nearest": 0.11883935332298279,
+  "untrained": true
+ },
+ {
+  "symbol": "G",
+  "index": 23,
+  "english_count": 0,
+  "norm_plbert": 0.21781590580940247,
+  "norm_textenc": 21.401906967163086,
+  "nearest_used_symbol": "m",
+  "cos_nearest": 0.10554105788469315,
+  "untrained": true
+ },
+ {
+  "symbol": "H",
+  "index": 24,
+  "english_count": 0,
+  "norm_plbert": 0.19047637283802032,
+  "norm_textenc": 22.293087005615234,
+  "nearest_used_symbol": "p",
+  "cos_nearest": 0.13428612053394318,
+  "untrained": true
+ },
+ {
+  "symbol": "I",
+  "index": 25,
+  "english_count": 0,
+  "norm_plbert": 0.20759068429470062,
+  "norm_textenc": 22.737529754638672,
+  "nearest_used_symbol": "ɚ",
+  "cos_nearest": 0.0818546712398529,
+  "untrained": true
+ },
+ {
+  "symbol": "J",
+  "index": 26,
+  "english_count": 0,
+  "norm_plbert": 0.19804708659648895,
+  "norm_textenc": 22.988737106323242,
+  "nearest_used_symbol": "ʊ",
+  "cos_nearest": 0.12191744148731232,
+  "untrained": true
+ },
+ {
+  "symbol": "K",
+  "index": 27,
+  "english_count": 0,
+  "norm_plbert": 0.23497526347637177,
+  "norm_textenc": 22.303598403930664,
+  "nearest_used_symbol": "ə",
+  "cos_nearest": 0.10831491649150848,
+  "untrained": true
+ },
+ {
+  "symbol": "L",
+  "index": 28,
+  "english_count": 0,
+  "norm_plbert": 0.20044057071208954,
+  "norm_textenc": 23.172626495361328,
+  "nearest_used_symbol": "a",
+  "cos_nearest": 0.14274123311042786,
+  "untrained": true
+ },
+ {
+  "symbol": "M",
+  "index": 29,
+  "english_count": 0,
+  "norm_plbert": 0.6338457465171814,
+  "norm_textenc": 22.273555755615234,
+  "nearest_used_symbol": "n",
+  "cos_nearest": 0.08166031539440155,
+  "untrained": true
+ },
+ {
+  "symbol": "N",
+  "index": 30,
+  "english_count": 0,
+  "norm_plbert": 0.22935770452022552,
+  "norm_textenc": 23.585542678833008,
+  "nearest_used_symbol": "ʊ",
+  "cos_nearest": 0.1097763180732727,
+  "untrained": true
+ },
+ {
+  "symbol": "O",
+  "index": 31,
+  "english_count": 0,
+  "norm_plbert": 0.22152936458587646,
+  "norm_textenc": 21.975845336914062,
+  "nearest_used_symbol": "ː",
+  "cos_nearest": 0.11019054055213928,
+  "untrained": true
+ },
+ {
+  "symbol": "P",
+  "index": 32,
+  "english_count": 0,
+  "norm_plbert": 0.19986331462860107,
+  "norm_textenc": 24.249835968017578,
+  "nearest_used_symbol": "θ",
+  "cos_nearest": 0.14348646998405457,
+  "untrained": true
+ },
+ {
+  "symbol": "Q",
+  "index": 33,
+  "english_count": 0,
+  "norm_plbert": 0.235660120844841,
+  "norm_textenc": 23.035133361816406,
+  "nearest_used_symbol": "ɐ",
+  "cos_nearest": 0.11975155025720596,
+  "untrained": true
+ },
+ {
+  "symbol": "R",
+  "index": 34,
+  "english_count": 0,
+  "norm_plbert": 0.20439136028289795,
+  "norm_textenc": 21.855958938598633,
+  "nearest_used_symbol": "d",
+  "cos_nearest": 0.09564787894487381,
+  "untrained": true
+ },
+ {
+  "symbol": "S",
+  "index": 35,
+  "english_count": 0,
+  "norm_plbert": 0.2135440707206726,
+  "norm_textenc": 21.404489517211914,
+  "nearest_used_symbol": "s",
+  "cos_nearest": 0.08992765843868256,
+  "untrained": true
+ },
+ {
+  "symbol": "T",
+  "index": 36,
+  "english_count": 0,
+  "norm_plbert": 0.20171990990638733,
+  "norm_textenc": 21.546772003173828,
+  "nearest_used_symbol": "k",
+  "cos_nearest": 0.13203737139701843,
+  "untrained": true
+ },
+ {
+  "symbol": "U",
+  "index": 37,
+  "english_count": 0,
+  "norm_plbert": 1.0315686464309692,
+  "norm_textenc": 23.029224395751953,
+  "nearest_used_symbol": "̩",
+  "cos_nearest": 0.19831719994544983,
+  "untrained": true
+ },
+ {
+  "symbol": "V",
+  "index": 38,
+  "english_count": 0,
+  "norm_plbert": 0.21375055611133575,
+  "norm_textenc": 22.94053840637207,
+  "nearest_used_symbol": "ʔ",
+  "cos_nearest": 0.11460788547992706,
+  "untrained": true
+ },
+ {
+  "symbol": "W",
+  "index": 39,
+  "english_count": 0,
+  "norm_plbert": 0.2200443148612976,
+  "norm_textenc": 21.5510196685791,
+  "nearest_used_symbol": "v",
+  "cos_nearest": 0.08904080837965012,
+  "untrained": true
+ },
+ {
+  "symbol": "X",
+  "index": 40,
+  "english_count": 0,
+  "norm_plbert": 0.22313368320465088,
+  "norm_textenc": 21.95453643798828,
+  "nearest_used_symbol": "ː",
+  "cos_nearest": 0.11229894310235977,
+  "untrained": true
+ },
+ {
+  "symbol": "Y",
+  "index": 41,
+  "english_count": 0,
+  "norm_plbert": 0.245642751455307,
+  "norm_textenc": 21.97053337097168,
+  "nearest_used_symbol": "ˌ",
+  "cos_nearest": 0.09213662147521973,
+  "untrained": true
+ },
+ {
+  "symbol": "Z",
+  "index": 42,
+  "english_count": 0,
+  "norm_plbert": 0.23503313958644867,
+  "norm_textenc": 22.25429344177246,
+  "nearest_used_symbol": "z",
+  "cos_nearest": 0.15283989906311035,
+  "untrained": true
+ },
+ {
+  "symbol": "a",
+  "index": 43,
+  "english_count": 1388,
+  "norm_plbert": 1.021177887916565,
+  "norm_textenc": 22.07997703552246,
+  "nearest_used_symbol": "e",
+  "cos_nearest": 0.18169240653514862,
+  "untrained": false
+ },
+ {
+  "symbol": "b",
+  "index": 44,
+  "english_count": 716,
+  "norm_plbert": 1.0354716777801514,
+  "norm_textenc": 24.620521545410156,
+  "nearest_used_symbol": "ʔ",
+  "cos_nearest": 0.14662286639213562,
+  "untrained": false
+ },
+ {
+  "symbol": "c",
+  "index": 45,
+  "english_count": 0,
+  "norm_plbert": 0.6861493587493896,
+  "norm_textenc": 22.5504093170166,
+  "nearest_used_symbol": "̩",
+  "cos_nearest": 0.18194235861301422,
+  "untrained": true
+ },
+ {
+  "symbol": "d",
+  "index": 46,
+  "english_count": 1930,
+  "norm_plbert": 0.9280825257301331,
+  "norm_textenc": 20.648082733154297,
+  "nearest_used_symbol": "k",
+  "cos_nearest": 0.08293887227773666,
+  "untrained": false
+ },
+ {
+  "symbol": "e",
+  "index": 47,
+  "english_count": 755,
+  "norm_plbert": 0.9683233499526978,
+  "norm_textenc": 23.208953857421875,
+  "nearest_used_symbol": "a",
+  "cos_nearest": 0.18169240653514862,
+  "untrained": false
+ },
+ {
+  "symbol": "f",
+  "index": 48,
+  "english_count": 838,
+  "norm_plbert": 1.1012622117996216,
+  "norm_textenc": 24.523162841796875,
+  "nearest_used_symbol": "θ",
+  "cos_nearest": 0.1194654107093811,
+  "untrained": false
+ },
+ {
+  "symbol": "g",
+  "index": 49,
+  "english_count": 0,
+  "norm_plbert": 0.5145698189735413,
+  "norm_textenc": 23.971590042114258,
+  "nearest_used_symbol": "ʔ",
+  "cos_nearest": 0.21127605438232422,
+  "untrained": true
+ },
+ {
+  "symbol": "h",
+  "index": 50,
+  "english_count": 498,
+  "norm_plbert": 1.1104589700698853,
+  "norm_textenc": 23.28835678100586,
+  "nearest_used_symbol": "ɜ",
+  "cos_nearest": 0.1227390244603157,
+  "untrained": false
+ },
+ {
+  "symbol": "i",
+  "index": 51,
+  "english_count": 954,
+  "norm_plbert": 0.9419934153556824,
+  "norm_textenc": 23.06413459777832,
+  "nearest_used_symbol": "u",
+  "cos_nearest": 0.09714071452617645,
+  "untrained": false
+ },
+ {
+  "symbol": "j",
+  "index": 52,
+  "english_count": 199,
+  "norm_plbert": 1.0625780820846558,
+  "norm_textenc": 25.473909378051758,
+  "nearest_used_symbol": "̩",
+  "cos_nearest": 0.1903059482574463,
+  "untrained": false
+ },
+ {
+  "symbol": "k",
+  "index": 53,
+  "english_count": 1324,
+  "norm_plbert": 0.9981867671012878,
+  "norm_textenc": 22.357454299926758,
+  "nearest_used_symbol": "p",
+  "cos_nearest": 0.12040244042873383,
+  "untrained": false
+ },
+ {
+  "symbol": "l",
+  "index": 54,
+  "english_count": 1667,
+  "norm_plbert": 0.9769335985183716,
+  "norm_textenc": 21.99628257751465,
+  "nearest_used_symbol": "ɹ",
+  "cos_nearest": 0.09080282598733902,
+  "untrained": false
+ },
+ {
+  "symbol": "m",
+  "index": 55,
+  "english_count": 796,
+  "norm_plbert": 1.0152162313461304,
+  "norm_textenc": 22.950220108032227,
+  "nearest_used_symbol": "f",
+  "cos_nearest": 0.10046260058879852,
+  "untrained": false
+ },
+ {
+  "symbol": "n",
+  "index": 56,
+  "english_count": 2140,
+  "norm_plbert": 0.8378301858901978,
+  "norm_textenc": 19.731243133544922,
+  "nearest_used_symbol": "ŋ",
+  "cos_nearest": 0.09646965563297272,
+  "untrained": false
+ },
+ {
+  "symbol": "o",
+  "index": 57,
+  "english_count": 257,
+  "norm_plbert": 1.0284193754196167,
+  "norm_textenc": 23.663497924804688,
+  "nearest_used_symbol": "ɔ",
+  "cos_nearest": 0.12647925317287445,
+  "untrained": false
+ },
+ {
+  "symbol": "p",
+  "index": 58,
+  "english_count": 940,
+  "norm_plbert": 1.0222656726837158,
+  "norm_textenc": 24.42805290222168,
+  "nearest_used_symbol": "k",
+  "cos_nearest": 0.12040244042873383,
+  "untrained": false
+ },
+ {
+  "symbol": "q",
+  "index": 59,
+  "english_count": 0,
+  "norm_plbert": 0.8984692692756653,
+  "norm_textenc": 21.92966079711914,
+  "nearest_used_symbol": "ʔ",
+  "cos_nearest": 0.25096628069877625,
+  "untrained": true
+ },
+ {
+  "symbol": "r",
+  "index": 60,
+  "english_count": 0,
+  "norm_plbert": 1.127630591392517,
+  "norm_textenc": 25.79115867614746,
+  "nearest_used_symbol": "ʔ",
+  "cos_nearest": 0.3709978461265564,
+  "untrained": true
+ },
+ {
+  "symbol": "s",
+  "index": 61,
+  "english_count": 1916,
+  "norm_plbert": 0.9211658239364624,
+  "norm_textenc": 20.547866821289062,
+  "nearest_used_symbol": "z",
+  "cos_nearest": 0.10026063024997711,
+  "untrained": false
+ },
+ {
+  "symbol": "t",
+  "index": 62,
+  "english_count": 2805,
+  "norm_plbert": 0.9867599010467529,
+  "norm_textenc": 20.662376403808594,
+  "nearest_used_symbol": "ɾ",
+  "cos_nearest": 0.11608361452817917,
+  "untrained": false
+ },
+ {
+  "symbol": "u",
+  "index": 63,
+  "english_count": 368,
+  "norm_plbert": 1.075803518295288,
+  "norm_textenc": 23.94197654724121,
+  "nearest_used_symbol": "ɜ",
+  "cos_nearest": 0.1492292881011963,
+  "untrained": false
+ },
+ {
+  "symbol": "v",
+  "index": 64,
+  "english_count": 544,
+  "norm_plbert": 1.063178300857544,
+  "norm_textenc": 23.565763473510742,
+  "nearest_used_symbol": "p",
+  "cos_nearest": 0.10872873663902283,
+  "untrained": false
+ },
+ {
+  "symbol": "w",
+  "index": 65,
+  "english_count": 918,
+  "norm_plbert": 1.0809504985809326,
+  "norm_textenc": 23.855592727661133,
+  "nearest_used_symbol": "ɒ",
+  "cos_nearest": 0.16635559499263763,
+  "untrained": false
+ },
+ {
+  "symbol": "x",
+  "index": 66,
+  "english_count": 0,
+  "norm_plbert": 1.0643532276153564,
+  "norm_textenc": 23.948266983032227,
+  "nearest_used_symbol": "ʔ",
+  "cos_nearest": 0.38067299127578735,
+  "untrained": true
+ },
+ {
+  "symbol": "y",
+  "index": 67,
+  "english_count": 0,
+  "norm_plbert": 1.2462373971939087,
+  "norm_textenc": 23.28839111328125,
+  "nearest_used_symbol": "ɒ",
+  "cos_nearest": 0.27343636751174927,
+  "untrained": true
+ },
+ {
+  "symbol": "z",
+  "index": 68,
+  "english_count": 1124,
+  "norm_plbert": 0.9767032861709595,
+  "norm_textenc": 22.169448852539062,
+  "nearest_used_symbol": "s",
+  "cos_nearest": 0.10026063024997711,
+  "untrained": false
+ },
+ {
+  "symbol": "ɑ",
+  "index": 69,
+  "english_count": 435,
+  "norm_plbert": 1.0216008424758911,
+  "norm_textenc": 23.451019287109375,
+  "nearest_used_symbol": "ɒ",
+  "cos_nearest": 0.20906692743301392,
+  "untrained": false
+ },
+ {
+  "symbol": "ɐ",
+  "index": 70,
+  "english_count": 481,
+  "norm_plbert": 1.0709148645401,
+  "norm_textenc": 24.228313446044922,
+  "nearest_used_symbol": "æ",
+  "cos_nearest": 0.15062324702739716,
+  "untrained": false
+ },
+ {
+  "symbol": "ɒ",
+  "index": 71,
+  "english_count": 505,
+  "norm_plbert": 1.2382453680038452,
+  "norm_textenc": 23.522720336914062,
+  "nearest_used_symbol": "ʔ",
+  "cos_nearest": 0.24701236188411713,
+  "untrained": false
+ },
+ {
+  "symbol": "æ",
+  "index": 72,
+  "english_count": 503,
+  "norm_plbert": 0.9640215039253235,
+  "norm_textenc": 23.68611717224121,
+  "nearest_used_symbol": "ɐ",
+  "cos_nearest": 0.15062324702739716,
+  "untrained": false
+ },
+ {
+  "symbol": "ɓ",
+  "index": 73,
+  "english_count": 0,
+  "norm_plbert": 0.21509994566440582,
+  "norm_textenc": 22.454242706298828,
+  "nearest_used_symbol": "l",
+  "cos_nearest": 0.07308977097272873,
+  "untrained": true
+ },
+ {
+  "symbol": "ʙ",
+  "index": 74,
+  "english_count": 0,
+  "norm_plbert": 0.22011171281337738,
+  "norm_textenc": 22.132644653320312,
+  "nearest_used_symbol": ".",
+  "cos_nearest": 0.13623017072677612,
+  "untrained": true
+ },
+ {
+  "symbol": "β",
+  "index": 75,
+  "english_count": 0,
+  "norm_plbert": 1.1299899816513062,
+  "norm_textenc": 24.403959274291992,
+  "nearest_used_symbol": "b",
+  "cos_nearest": 0.33970627188682556,
+  "untrained": true
+ },
+ {
+  "symbol": "ɔ",
+  "index": 76,
+  "english_count": 740,
+  "norm_plbert": 1.0771762132644653,
+  "norm_textenc": 23.91556739807129,
+  "nearest_used_symbol": "ɒ",
+  "cos_nearest": 0.1505773663520813,
+  "untrained": false
+ },
+ {
+  "symbol": "ɕ",
+  "index": 77,
+  "english_count": 0,
+  "norm_plbert": 1.1304173469543457,
+  "norm_textenc": 23.781150817871094,
+  "nearest_used_symbol": "ʊ",
+  "cos_nearest": 0.3599551022052765,
+  "untrained": true
+ },
+ {
+  "symbol": "ç",
+  "index": 78,
+  "english_count": 0,
+  "norm_plbert": 0.8937408328056335,
+  "norm_textenc": 22.866178512573242,
+  "nearest_used_symbol": "ʔ",
+  "cos_nearest": 0.28388887643814087,
+  "untrained": true
+ },
+ {
+  "symbol": "ɗ",
+  "index": 79,
+  "english_count": 0,
+  "norm_plbert": 0.2255004644393921,
+  "norm_textenc": 23.24724006652832,
+  "nearest_used_symbol": "p",
+  "cos_nearest": 0.12643012404441833,
+  "untrained": true
+ },
+ {
+  "symbol": "ɖ",
+  "index": 80,
+  "english_count": 0,
+  "norm_plbert": 0.7761111259460449,
+  "norm_textenc": 22.320096969604492,
+  "nearest_used_symbol": "ʔ",
+  "cos_nearest": 0.31382834911346436,
+  "untrained": true
+ },
+ {
+  "symbol": "ð",
+  "index": 81,
+  "english_count": 1836,
+  "norm_plbert": 1.0297603607177734,
+  "norm_textenc": 23.2654972076416,
+  "nearest_used_symbol": "ɜ",
+  "cos_nearest": 0.0887632668018341,
+  "untrained": false
+ },
+ {
+  "symbol": "ʤ",
+  "index": 82,
+  "english_count": 0,
+  "norm_plbert": 0.20083872973918915,
+  "norm_textenc": 23.000547409057617,
+  "nearest_used_symbol": "p",
+  "cos_nearest": 0.10486702620983124,
+  "untrained": true
+ },
+ {
+  "symbol": "ə",
+  "index": 83,
+  "english_count": 2575,
+  "norm_plbert": 0.7777256369590759,
+  "norm_textenc": 20.733966827392578,
+  "nearest_used_symbol": "ɚ",
+  "cos_nearest": 0.08636760711669922,
+  "untrained": false
+ },
+ {
+  "symbol": "ɘ",
+  "index": 84,
+  "english_count": 0,
+  "norm_plbert": 0.2139817774295807,
+  "norm_textenc": 21.269500732421875,
+  "nearest_used_symbol": "n",
+  "cos_nearest": 0.08543357253074646,
+  "untrained": true
+ },
+ {
+  "symbol": "ɚ",
+  "index": 85,
+  "english_count": 204,
+  "norm_plbert": 1.0310873985290527,
+  "norm_textenc": 23.852947235107422,
+  "nearest_used_symbol": "̩",
+  "cos_nearest": 0.12246202677488327,
+  "untrained": false
+ },
+ {
+  "symbol": "ɛ",
+  "index": 86,
+  "english_count": 794,
+  "norm_plbert": 0.9386792182922363,
+  "norm_textenc": 21.95907211303711,
+  "nearest_used_symbol": "ɒ",
+  "cos_nearest": 0.11736950278282166,
+  "untrained": false
+ },
+ {
+  "symbol": "ɜ",
+  "index": 87,
+  "english_count": 311,
+  "norm_plbert": 1.1222970485687256,
+  "norm_textenc": 24.734907150268555,
+  "nearest_used_symbol": "ɑ",
+  "cos_nearest": 0.16272319853305817,
+  "untrained": false
+ },
+ {
+  "symbol": "ɝ",
+  "index": 88,
+  "english_count": 0,
+  "norm_plbert": 0.21243694424629211,
+  "norm_textenc": 23.000150680541992,
+  "nearest_used_symbol": "j",
+  "cos_nearest": 0.14408744871616364,
+  "untrained": true
+ },
+ {
+  "symbol": "ɞ",
+  "index": 89,
+  "english_count": 0,
+  "norm_plbert": 0.19840368628501892,
+  "norm_textenc": 22.417573928833008,
+  "nearest_used_symbol": " ",
+  "cos_nearest": 0.0739765614271164,
+  "untrained": true
+ },
+ {
+  "symbol": "ɟ",
+  "index": 90,
+  "english_count": 0,
+  "norm_plbert": 0.756851077079773,
+  "norm_textenc": 22.857131958007812,
+  "nearest_used_symbol": "ʔ",
+  "cos_nearest": 0.2509104609489441,
+  "untrained": true
+ },
+ {
+  "symbol": "ʄ",
+  "index": 91,
+  "english_count": 0,
+  "norm_plbert": 0.2059735804796219,
+  "norm_textenc": 23.35993766784668,
+  "nearest_used_symbol": "ɜ",
+  "cos_nearest": 0.1376858949661255,
+  "untrained": true
+ },
+ {
+  "symbol": "ɡ",
+  "index": 92,
+  "english_count": 354,
+  "norm_plbert": 1.0853936672210693,
+  "norm_textenc": 24.91853904724121,
+  "nearest_used_symbol": "b",
+  "cos_nearest": 0.1348257213830948,
+  "untrained": false
+ },
+ {
+  "symbol": "ɠ",
+  "index": 93,
+  "english_count": 0,
+  "norm_plbert": 0.24202021956443787,
+  "norm_textenc": 22.788787841796875,
+  "nearest_used_symbol": "ɡ",
+  "cos_nearest": 0.12790632247924805,
+  "untrained": true
+ },
+ {
+  "symbol": "ɢ",
+  "index": 94,
+  "english_count": 0,
+  "norm_plbert": 0.20416496694087982,
+  "norm_textenc": 22.577381134033203,
+  "nearest_used_symbol": "ɚ",
+  "cos_nearest": 0.14989778399467468,
+  "untrained": true
+ },
+ {
+  "symbol": "ʛ",
+  "index": 95,
+  "english_count": 0,
+  "norm_plbert": 0.2090475857257843,
+  "norm_textenc": 22.523075103759766,
+  "nearest_used_symbol": "s",
+  "cos_nearest": 0.14743638038635254,
+  "untrained": true
+ },
+ {
+  "symbol": "ɦ",
+  "index": 96,
+  "english_count": 0,
+  "norm_plbert": 0.21672546863555908,
+  "norm_textenc": 23.2475643157959,
+  "nearest_used_symbol": "o",
+  "cos_nearest": 0.09003052860498428,
+  "untrained": true
+ },
+ {
+  "symbol": "ɧ",
+  "index": 97,
+  "english_count": 0,
+  "norm_plbert": 0.2038404494524002,
+  "norm_textenc": 23.177223205566406,
+  "nearest_used_symbol": "ʔ",
+  "cos_nearest": 0.11634986102581024,
+  "untrained": true
+ },
+ {
+  "symbol": "ħ",
+  "index": 98,
+  "english_count": 0,
+  "norm_plbert": 0.24114356935024261,
+  "norm_textenc": 23.115800857543945,
+  "nearest_used_symbol": "ɪ",
+  "cos_nearest": 0.1440136432647705,
+  "untrained": true
+ },
+ {
+  "symbol": "ɥ",
+  "index": 99,
+  "english_count": 0,
+  "norm_plbert": 0.23288488388061523,
+  "norm_textenc": 22.64821434020996,
+  "nearest_used_symbol": "ʊ",
+  "cos_nearest": 0.12712112069129944,
+  "untrained": true
+ },
+ {
+  "symbol": "ʜ",
+  "index": 100,
+  "english_count": 0,
+  "norm_plbert": 0.20997536182403564,
+  "norm_textenc": 22.494991302490234,
+  "nearest_used_symbol": "ɚ",
+  "cos_nearest": 0.13372913002967834,
+  "untrained": true
+ },
+ {
+  "symbol": "ɨ",
+  "index": 101,
+  "english_count": 0,
+  "norm_plbert": 0.2552642226219177,
+  "norm_textenc": 23.116474151611328,
+  "nearest_used_symbol": "ə",
+  "cos_nearest": 0.11765886843204498,
+  "untrained": true
+ },
+ {
+  "symbol": "ɪ",
+  "index": 102,
+  "english_count": 3140,
+  "norm_plbert": 0.8943278193473816,
+  "norm_textenc": 19.947416305541992,
+  "nearest_used_symbol": "ʊ",
+  "cos_nearest": 0.08884406089782715,
+  "untrained": false
+ },
+ {
+  "symbol": "ʝ",
+  "index": 103,
+  "english_count": 0,
+  "norm_plbert": 0.21077744662761688,
+  "norm_textenc": 21.646202087402344,
+  "nearest_used_symbol": "ɑ",
+  "cos_nearest": 0.0776984915137291,
+  "untrained": true
+ },
+ {
+  "symbol": "ɭ",
+  "index": 104,
+  "english_count": 0,
+  "norm_plbert": 0.5949645042419434,
+  "norm_textenc": 22.90694236755371,
+  "nearest_used_symbol": "ʔ",
+  "cos_nearest": 0.22424544394016266,
+  "untrained": true
+ },
+ {
+  "symbol": "ɬ",
+  "index": 105,
+  "english_count": 0,
+  "norm_plbert": 1.1929278373718262,
+  "norm_textenc": 22.673839569091797,
+  "nearest_used_symbol": "ʔ",
+  "cos_nearest": 0.3656080961227417,
+  "untrained": true
+ },
+ {
+  "symbol": "ɫ",
+  "index": 106,
+  "english_count": 0,
+  "norm_plbert": 0.6532115936279297,
+  "norm_textenc": 22.979026794433594,
+  "nearest_used_symbol": "ʔ",
+  "cos_nearest": 0.1763049215078354,
+  "untrained": true
+ },
+ {
+  "symbol": "ɮ",
+  "index": 107,
+  "english_count": 0,
+  "norm_plbert": 0.24183160066604614,
+  "norm_textenc": 22.67979621887207,
+  "nearest_used_symbol": "k",
+  "cos_nearest": 0.09863069653511047,
+  "untrained": true
+ },
+ {
+  "symbol": "ʟ",
+  "index": 108,
+  "english_count": 0,
+  "norm_plbert": 0.24284078180789948,
+  "norm_textenc": 23.321407318115234,
+  "nearest_used_symbol": "θ",
+  "cos_nearest": 0.1274481862783432,
+  "untrained": true
+ },
+ {
+  "symbol": "ɱ",
+  "index": 109,
+  "english_count": 0,
+  "norm_plbert": 0.22966037690639496,
+  "norm_textenc": 22.28565788269043,
+  "nearest_used_symbol": "ˈ",
+  "cos_nearest": 0.11063837260007858,
+  "untrained": true
+ },
+ {
+  "symbol": "ɯ",
+  "index": 110,
+  "english_count": 0,
+  "norm_plbert": 1.055052638053894,
+  "norm_textenc": 23.39426612854004,
+  "nearest_used_symbol": "e",
+  "cos_nearest": 0.2783777117729187,
+  "untrained": true
+ },
+ {
+  "symbol": "ɰ",
+  "index": 111,
+  "english_count": 0,
+  "norm_plbert": 0.21716690063476562,
+  "norm_textenc": 22.936784744262695,
+  "nearest_used_symbol": ".",
+  "cos_nearest": 0.09225184470415115,
+  "untrained": true
+ },
+ {
+  "symbol": "ŋ",
+  "index": 112,
+  "english_count": 282,
+  "norm_plbert": 1.1085923910140991,
+  "norm_textenc": 24.799007415771484,
+  "nearest_used_symbol": "ɡ",
+  "cos_nearest": 0.11296454071998596,
+  "untrained": false
+ },
+ {
+  "symbol": "ɳ",
+  "index": 113,
+  "english_count": 0,
+  "norm_plbert": 0.7074026465415955,
+  "norm_textenc": 22.24205780029297,
+  "nearest_used_symbol": "ʔ",
+  "cos_nearest": 0.311995267868042,
+  "untrained": true
+ },
+ {
+  "symbol": "ɲ",
+  "index": 114,
+  "english_count": 0,
+  "norm_plbert": 0.46856558322906494,
+  "norm_textenc": 23.193889617919922,
+  "nearest_used_symbol": "v",
+  "cos_nearest": 0.09554231911897659,
+  "untrained": true
+ },
+ {
+  "symbol": "ɴ",
+  "index": 115,
+  "english_count": 0,
+  "norm_plbert": 0.19846919178962708,
+  "norm_textenc": 24.15293312072754,
+  "nearest_used_symbol": "ɚ",
+  "cos_nearest": 0.17265421152114868,
+  "untrained": true
+ },
+ {
+  "symbol": "ø",
+  "index": 116,
+  "english_count": 0,
+  "norm_plbert": 0.2282821387052536,
+  "norm_textenc": 21.543136596679688,
+  "nearest_used_symbol": "ɒ",
+  "cos_nearest": 0.11847114562988281,
+  "untrained": true
+ },
+ {
+  "symbol": "ɵ",
+  "index": 117,
+  "english_count": 0,
+  "norm_plbert": 0.2147301733493805,
+  "norm_textenc": 21.81092643737793,
+  "nearest_used_symbol": "ŋ",
+  "cos_nearest": 0.12660618126392365,
+  "untrained": true
+ },
+ {
+  "symbol": "ɸ",
+  "index": 118,
+  "english_count": 0,
+  "norm_plbert": 0.23321756720542908,
+  "norm_textenc": 24.122629165649414,
+  "nearest_used_symbol": "ᵻ",
+  "cos_nearest": 0.07146850228309631,
+  "untrained": true
+ },
+ {
+  "symbol": "θ",
+  "index": 119,
+  "english_count": 194,
+  "norm_plbert": 1.1118156909942627,
+  "norm_textenc": 27.197284698486328,
+  "nearest_used_symbol": "ʔ",
+  "cos_nearest": 0.2113075703382492,
+  "untrained": false
+ },
+ {
+  "symbol": "œ",
+  "index": 120,
+  "english_count": 0,
+  "norm_plbert": 0.22085997462272644,
+  "norm_textenc": 22.892192840576172,
+  "nearest_used_symbol": "v",
+  "cos_nearest": 0.09554070234298706,
+  "untrained": true
+ },
+ {
+  "symbol": "ɶ",
+  "index": 121,
+  "english_count": 0,
+  "norm_plbert": 0.2157861590385437,
+  "norm_textenc": 22.203039169311523,
+  "nearest_used_symbol": "z",
+  "cos_nearest": 0.11131887137889862,
+  "untrained": true
+ },
+ {
+  "symbol": "ʘ",
+  "index": 122,
+  "english_count": 0,
+  "norm_plbert": 0.2158941924571991,
+  "norm_textenc": 23.367765426635742,
+  "nearest_used_symbol": "ɾ",
+  "cos_nearest": 0.14031314849853516,
+  "untrained": true
+ },
+ {
+  "symbol": "ɹ",
+  "index": 123,
+  "english_count": 1661,
+  "norm_plbert": 0.9929472804069519,
+  "norm_textenc": 22.60502052307129,
+  "nearest_used_symbol": "l",
+  "cos_nearest": 0.09080282598733902,
+  "untrained": false
+ },
+ {
+  "symbol": "ɺ",
+  "index": 124,
+  "english_count": 0,
+  "norm_plbert": 0.23025338351726532,
+  "norm_textenc": 22.957700729370117,
+  "nearest_used_symbol": ".",
+  "cos_nearest": 0.09111827611923218,
+  "untrained": true
+ },
+ {
+  "symbol": "ɾ",
+  "index": 125,
+  "english_count": 70,
+  "norm_plbert": 1.112544298171997,
+  "norm_textenc": 24.356489181518555,
+  "nearest_used_symbol": "ʔ",
+  "cos_nearest": 0.15102234482765198,
+  "untrained": false
+ },
+ {
+  "symbol": "ɻ",
+  "index": 126,
+  "english_count": 0,
+  "norm_plbert": 0.4367319643497467,
+  "norm_textenc": 22.05284309387207,
+  "nearest_used_symbol": "ʔ",
+  "cos_nearest": 0.21748021245002747,
+  "untrained": true
+ },
+ {
+  "symbol": "ʀ",
+  "index": 127,
+  "english_count": 0,
+  "norm_plbert": 0.8547858595848083,
+  "norm_textenc": 22.9664306640625,
+  "nearest_used_symbol": "ɹ",
+  "cos_nearest": 0.4090278148651123,
+  "untrained": true
+ },
+ {
+  "symbol": "ʁ",
+  "index": 128,
+  "english_count": 0,
+  "norm_plbert": 0.743076741695404,
+  "norm_textenc": 23.608367919921875,
+  "nearest_used_symbol": "ʔ",
+  "cos_nearest": 0.3110601305961609,
+  "untrained": true
+ },
+ {
+  "symbol": "ɽ",
+  "index": 129,
+  "english_count": 0,
+  "norm_plbert": 0.20427434146404266,
+  "norm_textenc": 21.61228370666504,
+  "nearest_used_symbol": "t",
+  "cos_nearest": 0.08544270694255829,
+  "untrained": true
+ },
+ {
+  "symbol": "ʂ",
+  "index": 130,
+  "english_count": 0,
+  "norm_plbert": 0.7083050012588501,
+  "norm_textenc": 22.960744857788086,
+  "nearest_used_symbol": "ʔ",
+  "cos_nearest": 0.2260943502187729,
+  "untrained": true
+ },
+ {
+  "symbol": "ʃ",
+  "index": 131,
+  "english_count": 514,
+  "norm_plbert": 1.0539369583129883,
+  "norm_textenc": 24.128767013549805,
+  "nearest_used_symbol": "ʒ",
+  "cos_nearest": 0.1797260344028473,
+  "untrained": false
+ },
+ {
+  "symbol": "ʈ",
+  "index": 132,
+  "english_count": 0,
+  "norm_plbert": 0.7060198783874512,
+  "norm_textenc": 22.58173179626465,
+  "nearest_used_symbol": "̩",
+  "cos_nearest": 0.18660613894462585,
+  "untrained": true
+ },
+ {
+  "symbol": "ʧ",
+  "index": 133,
+  "english_count": 0,
+  "norm_plbert": 0.2285846322774887,
+  "norm_textenc": 22.0014705657959,
+  "nearest_used_symbol": "ʌ",
+  "cos_nearest": 0.0915723368525505,
+  "untrained": true
+ },
+ {
+  "symbol": "ʉ",
+  "index": 134,
+  "english_count": 0,
+  "norm_plbert": 0.7377796173095703,
+  "norm_textenc": 23.330591201782227,
+  "nearest_used_symbol": "ʔ",
+  "cos_nearest": 0.2504289448261261,
+  "untrained": true
+ },
+ {
+  "symbol": "ʊ",
+  "index": 135,
+  "english_count": 1002,
+  "norm_plbert": 0.937814474105835,
+  "norm_textenc": 24.056718826293945,
+  "nearest_used_symbol": "̩",
+  "cos_nearest": 0.11719560623168945,
+  "untrained": false
+ },
+ {
+  "symbol": "ʋ",
+  "index": 136,
+  "english_count": 0,
+  "norm_plbert": 0.6673177480697632,
+  "norm_textenc": 24.251754760742188,
+  "nearest_used_symbol": "ʔ",
+  "cos_nearest": 0.25998032093048096,
+  "untrained": true
+ },
+ {
+  "symbol": "ⱱ",
+  "index": 137,
+  "english_count": 0,
+  "norm_plbert": 0.19051493704319,
+  "norm_textenc": 22.50583839416504,
+  "nearest_used_symbol": "ɐ",
+  "cos_nearest": 0.14886559545993805,
+  "untrained": true
+ },
+ {
+  "symbol": "ʌ",
+  "index": 138,
+  "english_count": 776,
+  "norm_plbert": 0.9622884392738342,
+  "norm_textenc": 24.03374671936035,
+  "nearest_used_symbol": "ɒ",
+  "cos_nearest": 0.1181284636259079,
+  "untrained": false
+ },
+ {
+  "symbol": "ɣ",
+  "index": 139,
+  "english_count": 0,
+  "norm_plbert": 1.1346036195755005,
+  "norm_textenc": 22.820266723632812,
+  "nearest_used_symbol": "ɡ",
+  "cos_nearest": 0.386664479970932,
+  "untrained": true
+ },
+ {
+  "symbol": "ɤ",
+  "index": 140,
+  "english_count": 0,
+  "norm_plbert": 0.25397929549217224,
+  "norm_textenc": 23.19096565246582,
+  "nearest_used_symbol": "m",
+  "cos_nearest": 0.13276493549346924,
+  "untrained": true
+ },
+ {
+  "symbol": "ʍ",
+  "index": 141,
+  "english_count": 0,
+  "norm_plbert": 0.20230688154697418,
+  "norm_textenc": 21.26622200012207,
+  "nearest_used_symbol": "w",
+  "cos_nearest": 0.09710876643657684,
+  "untrained": true
+ },
+ {
+  "symbol": "χ",
+  "index": 142,
+  "english_count": 0,
+  "norm_plbert": 0.5362697243690491,
+  "norm_textenc": 22.32061767578125,
+  "nearest_used_symbol": "ʔ",
+  "cos_nearest": 0.23173730075359344,
+  "untrained": true
+ },
+ {
+  "symbol": "ʎ",
+  "index": 143,
+  "english_count": 0,
+  "norm_plbert": 0.2128676325082779,
+  "norm_textenc": 21.397363662719727,
+  "nearest_used_symbol": "ə",
+  "cos_nearest": 0.09909535944461823,
+  "untrained": true
+ },
+ {
+  "symbol": "ʏ",
+  "index": 144,
+  "english_count": 0,
+  "norm_plbert": 0.22828802466392517,
+  "norm_textenc": 22.679615020751953,
+  "nearest_used_symbol": "ˈ",
+  "cos_nearest": 0.09789231419563293,
+  "untrained": true
+ },
+ {
+  "symbol": "ʑ",
+  "index": 145,
+  "english_count": 0,
+  "norm_plbert": 0.8905444741249084,
+  "norm_textenc": 23.713424682617188,
+  "nearest_used_symbol": "ʔ",
+  "cos_nearest": 0.32334303855895996,
+  "untrained": true
+ },
+ {
+  "symbol": "ʐ",
+  "index": 146,
+  "english_count": 0,
+  "norm_plbert": 0.2942377030849457,
+  "norm_textenc": 21.54720687866211,
+  "nearest_used_symbol": "ʔ",
+  "cos_nearest": 0.10925506055355072,
+  "untrained": true
+ },
+ {
+  "symbol": "ʒ",
+  "index": 147,
+  "english_count": 186,
+  "norm_plbert": 1.1459523439407349,
+  "norm_textenc": 24.84139633178711,
+  "nearest_used_symbol": "ʃ",
+  "cos_nearest": 0.1797260344028473,
+  "untrained": false
+ },
+ {
+  "symbol": "ʔ",
+  "index": 148,
+  "english_count": 8,
+  "norm_plbert": 1.1414804458618164,
+  "norm_textenc": 25.81403160095215,
+  "nearest_used_symbol": "ɒ",
+  "cos_nearest": 0.24701236188411713,
+  "untrained": false
+ },
+ {
+  "symbol": "ʡ",
+  "index": 149,
+  "english_count": 0,
+  "norm_plbert": 0.209908589720726,
+  "norm_textenc": 22.810649871826172,
+  "nearest_used_symbol": "m",
+  "cos_nearest": 0.11673572659492493,
+  "untrained": true
+ },
+ {
+  "symbol": "ʕ",
+  "index": 150,
+  "english_count": 0,
+  "norm_plbert": 0.20348481833934784,
+  "norm_textenc": 21.843961715698242,
+  "nearest_used_symbol": "ɐ",
+  "cos_nearest": 0.11904251575469971,
+  "untrained": true
+ },
+ {
+  "symbol": "ʢ",
+  "index": 151,
+  "english_count": 0,
+  "norm_plbert": 0.21820561587810516,
+  "norm_textenc": 22.603912353515625,
+  "nearest_used_symbol": "t",
+  "cos_nearest": 0.1358916312456131,
+  "untrained": true
+ },
+ {
+  "symbol": "ǀ",
+  "index": 152,
+  "english_count": 0,
+  "norm_plbert": 0.2160368114709854,
+  "norm_textenc": 21.479290008544922,
+  "nearest_used_symbol": "ʒ",
+  "cos_nearest": 0.14602768421173096,
+  "untrained": true
+ },
+ {
+  "symbol": "ǁ",
+  "index": 153,
+  "english_count": 0,
+  "norm_plbert": 0.21043972671031952,
+  "norm_textenc": 21.67562484741211,
+  "nearest_used_symbol": "ɐ",
+  "cos_nearest": 0.12783598899841309,
+  "untrained": true
+ },
+ {
+  "symbol": "ǂ",
+  "index": 154,
+  "english_count": 0,
+  "norm_plbert": 0.1931581348180771,
+  "norm_textenc": 23.12775230407715,
+  "nearest_used_symbol": "ɚ",
+  "cos_nearest": 0.10583324730396271,
+  "untrained": true
+ },
+ {
+  "symbol": "ǃ",
+  "index": 155,
+  "english_count": 0,
+  "norm_plbert": 0.19796273112297058,
+  "norm_textenc": 23.47542953491211,
+  "nearest_used_symbol": "ᵻ",
+  "cos_nearest": 0.07821185141801834,
+  "untrained": true
+ },
+ {
+  "symbol": "ˈ",
+  "index": 156,
+  "english_count": 6722,
+  "norm_plbert": 0.7304378151893616,
+  "norm_textenc": 18.665449142456055,
+  "nearest_used_symbol": "ˌ",
+  "cos_nearest": 0.14124733209609985,
+  "untrained": false
+ },
+ {
+  "symbol": "ˌ",
+  "index": 157,
+  "english_count": 414,
+  "norm_plbert": 0.9729659557342529,
+  "norm_textenc": 22.592845916748047,
+  "nearest_used_symbol": "ˈ",
+  "cos_nearest": 0.14124733209609985,
+  "untrained": false
+ },
+ {
+  "symbol": "ː",
+  "index": 158,
+  "english_count": 2351,
+  "norm_plbert": 0.8595065474510193,
+  "norm_textenc": 19.197044372558594,
+  "nearest_used_symbol": "ʊ",
+  "cos_nearest": 0.1121109127998352,
+  "untrained": false
+ },
+ {
+  "symbol": "ˑ",
+  "index": 159,
+  "english_count": 0,
+  "norm_plbert": 0.22109532356262207,
+  "norm_textenc": 22.892166137695312,
+  "nearest_used_symbol": "j",
+  "cos_nearest": 0.12252623587846756,
+  "untrained": true
+ },
+ {
+  "symbol": "ʼ",
+  "index": 160,
+  "english_count": 0,
+  "norm_plbert": 0.2131463587284088,
+  "norm_textenc": 23.146177291870117,
+  "nearest_used_symbol": "ɜ",
+  "cos_nearest": 0.12440471351146698,
+  "untrained": true
+ },
+ {
+  "symbol": "ʴ",
+  "index": 161,
+  "english_count": 0,
+  "norm_plbert": 0.22076860070228577,
+  "norm_textenc": 22.884496688842773,
+  "nearest_used_symbol": "l",
+  "cos_nearest": 0.08636239916086197,
+  "untrained": true
+ },
+ {
+  "symbol": "ʰ",
+  "index": 162,
+  "english_count": 0,
+  "norm_plbert": 1.1901330947875977,
+  "norm_textenc": 23.349069595336914,
+  "nearest_used_symbol": "ˌ",
+  "cos_nearest": 0.22364084422588348,
+  "untrained": true
+ },
+ {
+  "symbol": "ʱ",
+  "index": 163,
+  "english_count": 0,
+  "norm_plbert": 0.21097511053085327,
+  "norm_textenc": 22.663267135620117,
+  "nearest_used_symbol": "ɔ",
+  "cos_nearest": 0.1380915343761444,
+  "untrained": true
+ },
+ {
+  "symbol": "ʲ",
+  "index": 164,
+  "english_count": 0,
+  "norm_plbert": 0.9088733792304993,
+  "norm_textenc": 22.95232391357422,
+  "nearest_used_symbol": "ʔ",
+  "cos_nearest": 0.3947683572769165,
+  "untrained": true
+ },
+ {
+  "symbol": "ʷ",
+  "index": 165,
+  "english_count": 0,
+  "norm_plbert": 0.2487574815750122,
+  "norm_textenc": 23.239086151123047,
+  "nearest_used_symbol": "p",
+  "cos_nearest": 0.1115332841873169,
+  "untrained": true
+ },
+ {
+  "symbol": "ˠ",
+  "index": 166,
+  "english_count": 0,
+  "norm_plbert": 0.2253790944814682,
+  "norm_textenc": 22.97842788696289,
+  "nearest_used_symbol": "ˌ",
+  "cos_nearest": 0.12747922539710999,
+  "untrained": true
+ },
+ {
+  "symbol": "ˤ",
+  "index": 167,
+  "english_count": 0,
+  "norm_plbert": 0.22412626445293427,
+  "norm_textenc": 22.884336471557617,
+  "nearest_used_symbol": "ɚ",
+  "cos_nearest": 0.15126663446426392,
+  "untrained": true
+ },
+ {
+  "symbol": "˞",
+  "index": 168,
+  "english_count": 0,
+  "norm_plbert": 0.20734184980392456,
+  "norm_textenc": 22.694555282592773,
+  "nearest_used_symbol": "ɹ",
+  "cos_nearest": 0.09914284199476242,
+  "untrained": true
+ },
+ {
+  "symbol": "↓",
+  "index": 169,
+  "english_count": 0,
+  "norm_plbert": 0.21816080808639526,
+  "norm_textenc": 23.501813888549805,
+  "nearest_used_symbol": "a",
+  "cos_nearest": 0.17081284523010254,
+  "untrained": true
+ },
+ {
+  "symbol": "↑",
+  "index": 170,
+  "english_count": 0,
+  "norm_plbert": 0.22637061774730682,
+  "norm_textenc": 21.319969177246094,
+  "nearest_used_symbol": "ɡ",
+  "cos_nearest": 0.11934171617031097,
+  "untrained": true
+ },
+ {
+  "symbol": "→",
+  "index": 171,
+  "english_count": 0,
+  "norm_plbert": 0.2398771345615387,
+  "norm_textenc": 23.121732711791992,
+  "nearest_used_symbol": ",",
+  "cos_nearest": 0.07838725298643112,
+  "untrained": true
+ },
+ {
+  "symbol": "↗",
+  "index": 172,
+  "english_count": 0,
+  "norm_plbert": 0.2100602388381958,
+  "norm_textenc": 22.4682559967041,
+  "nearest_used_symbol": "ʒ",
+  "cos_nearest": 0.16805407404899597,
+  "untrained": true
+ },
+ {
+  "symbol": "↘",
+  "index": 173,
+  "english_count": 0,
+  "norm_plbert": 0.2310991883277893,
+  "norm_textenc": 22.456924438476562,
+  "nearest_used_symbol": " ",
+  "cos_nearest": 0.1051146388053894,
+  "untrained": true
+ },
+ {
+  "symbol": "̩",
+  "index": 175,
+  "english_count": 8,
+  "norm_plbert": 1.122754454612732,
+  "norm_textenc": 25.412260055541992,
+  "nearest_used_symbol": "ʔ",
+  "cos_nearest": 0.2217874675989151,
+  "untrained": false
+ },
+ {
+  "symbol": "'",
+  "index": 176,
+  "english_count": 0,
+  "norm_plbert": 1.2276476621627808,
+  "norm_textenc": 20.538198471069336,
+  "nearest_used_symbol": "v",
+  "cos_nearest": 0.22151052951812744,
+  "untrained": true
+ },
+ {
+  "symbol": "ᵻ",
+  "index": 177,
+  "english_count": 72,
+  "norm_plbert": 1.1224826574325562,
+  "norm_textenc": 24.356306076049805,
+  "nearest_used_symbol": "ɐ",
+  "cos_nearest": 0.14599907398223877,
+  "untrained": false
+ }
+]

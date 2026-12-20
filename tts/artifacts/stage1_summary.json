@@ -1,0 +1,254 @@
+{
+ "runs": {
+  "a": {
+   "cer": {
+    "whisper": 0.13571023619898878,
+    "ctc": 0.20082959094918895
+   },
+   "pairs_acc": {
+    "whisper": 0.6724137931034483,
+    "ctc": 0.7586206896551724
+   },
+   "map_vs_rows": {
+    "full_edit": 0.13571023619898878,
+    "map_only_editor_rows_removed": 0.12825031482464078
+   },
+   "english_rows_changed": 2,
+   "english_audio_identical": false,
+   "english_wer_ok": true,
+   "audit": [],
+   "deterministic": true,
+   "asr_calls": 30,
+   "vs_baselines_whisper_ci95": {
+    "naive": [
+     -0.05054739365762657,
+     -0.006072866055199718
+    ],
+    "as_is": [
+     -0.11870792855978755,
+     -0.07234663516375406
+    ],
+    "rule_map": [
+     -0.06306809951300357,
+     -0.021870367437582916
+    ],
+    "closed_form": [
+     -0.05403540289038456,
+     -0.007776725668828179
+    ],
+    "grad_rows": [
+     -0.05394696237354698,
+     -0.00736219029450845
+    ]
+   }
+  },
+  "b": {
+   "cer": {
+    "whisper": 0.10634711474037818,
+    "ctc": 0.17970830042259564
+   },
+   "pairs_acc": {
+    "whisper": 0.6206896551724138,
+    "ctc": 0.7758620689655172
+   },
+   "map_vs_rows": {
+    "full_edit": 0.10634711474037818,
+    "map_only_editor_rows_removed": 0.16031602679871174
+   },
+   "english_rows_changed": 0,
+   "english_audio_identical": true,
+   "english_wer_ok": true,
+   "audit": [],
+   "deterministic": true,
+   "asr_calls": 27,
+   "vs_baselines_whisper_ci95": {
+    "naive": [
+     -0.0743363049034272,
+     -0.04080894385148645
+    ],
+    "as_is": [
+     -0.14808181087752953,
+     -0.10275527162515502
+    ],
+    "rule_map": [
+     -0.09412094699381253,
+     -0.05052594546794554
+    ],
+    "closed_form": [
+     -0.07922463505220644,
+     -0.041931029949149476
+    ],
+    "grad_rows": [
+     -0.07847696517158799,
+     -0.04186059300568783
+    ]
+   }
+  },
+  "c": {
+   "cer": {
+    "whisper": 0.16038103199574225,
+    "ctc": 0.18505290853749984
+   },
+   "pairs_acc": {
+    "whisper": 0.6379310344827587,
+    "ctc": 0.7758620689655172
+   },
+   "map_vs_rows": {
+    "full_edit": 0.16038103199574225,
+    "map_only_editor_rows_removed": 0.1741361829471828
+   },
+   "english_rows_changed": 2,
+   "english_audio_identical": false,
+   "english_wer_ok": true,
+   "audit": [],
+   "deterministic": true,
+   "asr_calls": 26,
+   "vs_baselines_whisper_ci95": {
+    "naive": [
+     -0.02510385144484238,
+     0.01880746423439939
+    ],
+    "as_is": [
+     -0.09609735833354062,
+     -0.04580414146450093
+    ],
+    "rule_map": [
+     -0.039599383967918456,
+     0.0031622970605155428
+    ],
+    "closed_form": [
+     -0.029149577283252397,
+     0.01640938591007588
+    ],
+    "grad_rows": [
+     -0.028915565365984514,
+     0.016620597480631938
+    ]
+   }
+  }
+ },
+ "baselines": {
+  "naive": {
+   "whisper": 0.16390377725882574,
+   "ctc": 0.24633670995177132
+  },
+  "as_is": {
+   "whisper": 0.23145275309853708,
+   "ctc": 0.2979340138199444
+  },
+  "rule_map": {
+   "whisper": 0.17833443016654685,
+   "ctc": 0.29611075028038614
+  },
+  "closed_form": {
+   "whisper": 0.16688389297767006,
+   "ctc": 0.24664104449627072
+  },
+  "grad_rows": {
+   "whisper": 0.16661067058055515,
+   "ctc": 0.24565853540000965
+  }
+ },
+ "real": {
+  "whisper": 0.04563819308294649,
+  "ctc": 0.04696184427736717
+ },
+ "fable_mean": {
+  "whisper": 0.13414612764503642,
+  "ctc": 0.18853026663642813
+ },
+ "fable_min_max_whisper": [
+  0.10634711474037818,
+  0.16038103199574225
+ ],
+ "pairs_built_sounds_pooled_3_runs": {
+  "ɢ (ق/غ, untrained row)": {
+   "whisper": {
+    "correct": 16,
+    "n": 30,
+    "acc": 0.5333333333333333,
+    "p_one_sided": 0.427767775952816,
+    "ci95": [
+     0.3614229949695976,
+     0.6976761120463056
+    ]
+   },
+   "ctc": {
+    "correct": 15,
+    "n": 30,
+    "acc": 0.5,
+    "p_one_sided": 0.572232224047184,
+    "ci95": [
+     0.33154125522739103,
+     0.6684587447726089
+    ]
+   }
+  },
+  "x (خ, row trained in PL-BERT)": {
+   "whisper": {
+    "correct": 24,
+    "n": 42,
+    "acc": 0.5714285714285714,
+    "p_one_sided": 0.22039953367129783,
+    "ci95": [
+     0.4220623976565314,
+     0.7088234891896241
+    ]
+   },
+   "ctc": {
+    "correct": 35,
+    "n": 42,
+    "acc": 0.8333333333333334,
+    "p_one_sided": 7.548600478912704e-06,
+    "ci95": [
+     0.6939599712938105,
+     0.9168408339882488
+    ]
+   }
+  },
+  "ʔ (ع/ء)": {
+   "whisper": {
+    "correct": 5,
+    "n": 12,
+    "acc": 0.4166666666666667,
+    "p_one_sided": 0.80615234375,
+    "ci95": [
+     0.1932603124346072,
+     0.6804886891575758
+    ]
+   },
+   "ctc": {
+    "correct": 5,
+    "n": 12,
+    "acc": 0.4166666666666667,
+    "p_one_sided": 0.80615234375,
+    "ci95": [
+     0.1932603124346072,
+     0.6804886891575758
+    ]
+   }
+  },
+  "trill (ر doubled)": "listening test only: کُرّه/کَره are spelled identically without diacritics"
+ },
+ "success_bars": {
+  "every_run_below_every_baseline_ci95": false,
+  "per_baseline_all_runs_below": {
+   "naive": false,
+   "as_is": true,
+   "rule_map": false,
+   "closed_form": false,
+   "grad_rows": false
+  },
+  "pairs_above_chance_every_built_sound_p05_both_recognizers": {
+   "ɢ (ق/غ, untrained row)": false,
+   "x (خ, row trained in PL-BERT)": false,
+   "ʔ (ع/ء)": false
+  },
+  "english_held_per_run": {
+   "a": false,
+   "b": true,
+   "c": false
+  },
+  "note": "grad_rows had 3 x tokens and no ɢ or r tokens in the 31 s of dev audio to learn from"
+ }
+}

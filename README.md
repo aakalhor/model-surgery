@@ -67,6 +67,37 @@ These are single runs on one network seed: spikes to learn what works, not final
 - The editor runs were Claude subagents in a local folder, isolated by instruction and checked by audit, not by an OS sandbox.
 - Least-squares regularization strength was picked after seeing test scores, so the top of its range is optimistic.
 
+## An English voice learns Persian (December 19, 2026)
+
+[Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v0.19 is a small text-to-speech model trained only on English. Claude Fable 5.2 read its weights, listened through tools (spectrograms, a limited number of speech-recognizer calls on its own practice sentences) to 31 seconds of Persian audio, and wrote `edit.py` by hand: **6 new token rows**, each a hand-written mix of existing English rows, plus pronunciation rules (final-syllable stress, doubled t/d so they aren't flapped into ر, coda h). **No training of any kind**; the scorer audits every `edit.py` for gradients, fitting and audio loading.
+
+Character error rate of a Persian speech recognizer on 100 held-out test sentences (lower is better):
+
+| System | Error rate |
+|---|---|
+| Real human recordings | 4.6% |
+| **Fable, best run (b)** | **10.6%** |
+| Fable run a | 13.6% |
+| Fable run c | 16.0% |
+| Naive map (nearest English sound) | 16.4% |
+| Rows from a feature formula / rows trained on the same 31 s | 16.7% / 16.7% |
+| Unedited model reading Persian sounds | 23.1% |
+
+What it found on its own, in all three runs:
+
+- **The two token tables do different jobs.** One sets a sound's colour, the other its timing and energy (whether a closure is made), so each new sound got a separate recipe for each table. Example: خ = colour 0.6·h + 0.4·k with the timing of ʃ, so the air never stops.
+- **A trill needs at least two tokens**: the decoder only makes amplitude dips at token boundaries.
+- **English habits break Persian**: flapped t/d is heard as ر, and unstressed vowels get swallowed. Light stress on every vowel and doubled t/d fix most of it.
+
+Limits, stated plainly:
+
+- Runs a and b are significantly better than every baseline (paired bootstrap, 95%); run c is not.
+- The sounds English never had are still weak: ق/غ is told apart from گ only at chance, and خ beats chance on one recognizer but not the stricter one. That is the target of the next stage.
+- Run b left English untouched. Runs a and c changed the `?` and `!` rows, so English questions and exclamations got slightly longer (word recognition unchanged).
+- Three runs, one voice, one recognizer family; naturalness ratings by a native speaker are still to come.
+
+Code: `tts/`. Design: `docs/superpowers/specs/2026-12-18-persian-tts-design.md`. Every decision taken during the build is in `docs/superpowers/plans/2026-12-18-persian-tts-stage0-1.ledger.md`.
+
 ## Repository layout
 
 - `spike/`: the throwaway first experiments.
@@ -76,7 +107,8 @@ These are single runs on one network seed: spikes to learn what works, not final
   - `evaluate_edit.py`: harness-side scoring and audit.
   - `editor_ws*/`: each editor's task, its `edit.py`, its notes and analysis scripts.
   - `artifacts/`: result JSONs and the base weights.
-- `docs/superpowers/specs/`: the design for the full experiment harness.
+- `tts/`: the speech experiment: model loading, Persian text-to-sound, baselines, scorer, each Fable run's workspace (`editor_ws_s1_*`), and its tests (`python -m pytest tts/tests`).
+- `docs/superpowers/specs/`, `docs/superpowers/plans/`: the designs, build plans and decision ledgers.
 
 ## Data
 
@@ -86,6 +118,8 @@ These are single runs on one network seed: spikes to learn what works, not final
 | HODA Persian digits ([reader and files](https://github.com/amir-saniyan/HodaDatasetReader)) | Persian test and example photos | see source |
 | [Devanagari Handwritten Character Dataset](https://archive.ics.uci.edu/dataset/389) (Acharya & Gyawali, 2015) | Devanagari digits | CC BY 4.0 |
 | [Handwritten Chinese Numbers](https://data.ncl.ac.uk/articles/dataset/Handwritten_Chinese_Numbers/10280831/1) (Newcastle University) | Chinese numerals, writer-disjoint split | CC BY 4.0 |
+
+| [ManaTTS](https://huggingface.co/datasets/MahtaFetrat/Mana-TTS) | Persian speech: 31 s for the editor, 100 test sentences | CC0 |
 
 Datasets are not stored in this repository.
 
