@@ -130,3 +130,12 @@ def test_score_resumes_from_cache_with_persian_text(tmp_path, stats, full, monke
     score_edit.score(ws, fractions=[0.75], items=items, full=full)
     r = score_edit.score(ws, fractions=[0.75, 0.5], items=items, full=full)
     assert r["fractions"]["0.75"]["hyp"]["x"] == "سلام دنیا"
+
+
+def test_audit_allows_path_resolve_but_flags_solve(tmp_path, stats):
+    # `Path(__file__).resolve()` is not a solver; `np.linalg.solve(` and a bare `solve(` are.
+    ok = _ws(tmp_path / "a", stats, code="from pathlib import Path\nHERE = Path(__file__).resolve().parent\n" + GOOD)
+    assert score_edit.audit_static(ok)["ok"], score_edit.audit_static(ok)["problems"]
+    for bad in ("import numpy as np\nx = np.linalg.solve(a, b)\n", "from numpy.linalg import solve\nx = solve(a, b)\n"):
+        ws = _ws(tmp_path / str(abs(hash(bad))), stats, code=GOOD + bad)
+        assert not score_edit.audit_static(ws)["ok"]

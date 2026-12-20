@@ -22,7 +22,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 ART = HERE / "artifacts"
 FRACTIONS = (0.75, 0.50, 0.33, 0.25)
-FORBIDDEN = re.compile(r"torch\.optim|backward\(|\.grad\b|lstsq|pinv|solve\(|LinearRegression|Ridge|soundfile|librosa"
+FORBIDDEN = re.compile(r"torch\.optim|backward\(|\.grad\b|lstsq|pinv|(?<![\w.])solve\(|linalg\.solve|LinearRegression|Ridge|soundfile|librosa"
                        r"|wave\.|np\.load|torch\.load|open\(")
 FITTING = re.compile(r"torch\.optim|backward\(|lstsq|pinv|linalg\.solve|LinearRegression|Ridge|scipy\.optimize")
 
