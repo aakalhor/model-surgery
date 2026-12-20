@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import gc
 import hashlib
 import importlib.util
 import json
@@ -126,16 +127,25 @@ def _hash(state, cfg) -> str:
 
 
 def run_shrink(ws: Path, fraction: float, full=None):
-    """Run shrink twice on fresh copies; the two outputs must hash the same."""
+    """Run shrink twice on fresh copies; the two outputs must hash the same.
+
+    Only one output is alive at a time: run 1 is hashed and dropped before run 2, so the GPU never
+    holds two cut models next to the full one (that spilled an 8 GB card into system memory)."""
     state, cfg = full if full is not None else load.load_full()
-    outs = []
-    for _ in range(2):
+
+    def once():
         mod = _import_shrink(Path(ws))
-        s1, c1 = mod.shrink(dict(state), copy.deepcopy(cfg), fraction)
-        outs.append((s1, c1, _hash(s1, c1)))
-    if outs[0][2] != outs[1][2]:
+        return mod.shrink(dict(state), copy.deepcopy(cfg), fraction)
+
+    s1, c1 = once()
+    h1 = _hash(s1, c1)
+    del s1, c1
+    gc.collect()
+    torch.cuda.empty_cache()
+    s2, c2 = once()
+    if _hash(s2, c2) != h1:
         raise Nondeterministic(f"shrink({fraction}) gave two different results")
-    return outs[0][0], outs[0][1]
+    return s2, c2
 
 
 def _edit_hash(ws: Path) -> str:

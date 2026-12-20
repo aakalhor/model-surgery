@@ -79,3 +79,23 @@ def test_over_target_flagged_not_rejected(tmp_path, stats, full, monkeypatch):
     e = r["fractions"]["0.5"]
     assert e["within_target"] is False and e["fraction"] == pytest.approx(1.0) and "cer" in e
     assert r["audit"]["ok"]
+
+
+def test_run_shrink_keeps_one_output_at_a_time(tmp_path, stats, full):
+    # A second full-size output on the GPU next to the first pushed an 8 GB card into shared
+    # system memory and made scoring crawl: the determinism check must hash and drop run 1 first.
+    code = GOOD.replace("    return apply_cuts(state, config, cuts)",
+                        "    import gc, sys, types, weakref\n"
+                        "    t = sys.modules.setdefault('_live_tracker', types.SimpleNamespace(live=[]))\n"
+                        "    gc.collect()\n"
+                        "    alive = sum(1 for r in t.live if r() is not None)\n"
+                        "    if alive:\n"
+                        "        raise RuntimeError(f'{alive} earlier output(s) still alive')\n"
+                        "    class D(dict):\n"
+                        "        pass\n"
+                        "    d = D(state)\n"
+                        "    t.live.append(weakref.ref(d))\n"
+                        "    return d, config")
+    ws = _ws(tmp_path, stats, code=code)
+    s1, _ = score_edit.run_shrink(ws, 0.5, full=full)
+    assert len(s1) == len(full[0])
