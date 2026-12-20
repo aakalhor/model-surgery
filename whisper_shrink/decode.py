@@ -54,7 +54,8 @@ def greedy_ids(sw, feats: torch.Tensor, max_new: int = MAX_NEW, use_cache: bool 
     enc = m.model.encoder(feats).last_hidden_state
     prompt = prompt_ids()
     seq = sw.to_pos(torch.tensor([prompt] * b, device=feats.device))
-    eot_pos = sw.to_pos(torch.tensor([[EOT]], device=feats.device))[0, 0]
+    # a cut vocabulary may have lost <|endoftext|>: then nothing stops early and MAX_NEW ends the clip
+    eot_pos = sw.to_pos(torch.tensor([[EOT]], device=feats.device))[0, 0] if (sw.inv is None or EOT in sw.inv) else -1
     done = torch.zeros(b, dtype=torch.bool, device=feats.device)
     out: list[list[int]] = [[] for _ in range(b)]
     past = None
