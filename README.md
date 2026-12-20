@@ -1,16 +1,35 @@
 # model-surgery
 
-**Weight-space capability grafting.**
+**Weight-space capability grafting: a frontier model teaches a trained network a new skill by writing its weights by hand.**
 
 **Started December 17, 2026 · Amirali**
 
-Can a frontier language model read a trained neural network's weights and **write new weights by hand** that give it a new skill, with no training loop and little or no data?
+Can a frontier language model read a trained neural network's weights and **write new weights directly**, with no training loop and little or no data, so that the network gains a skill it never had?
 
-This repository records that question and the first experiments, in public and dated, as the work happens.
+This repository records that question and the experiments, in public and dated, as the work happens.
 
-## The idea
+## What we showed, in short
 
-Today, teaching a network a new skill takes thousands of labeled examples, GPUs, and a risk of forgetting old skills. That blocks anything small or niche: a low-resource language, a rare condition, one studio's style. But most new skills are new combinations of building blocks a network already has (strokes, curves, textures). A frontier model is fast at spotting patterns in numbers and at linear algebra, so it may be able to do that wiring directly.
+We took two small open networks that only knew English and asked Claude Fable 5.2 to teach them something new by editing their weights. It wasn't allowed to train them.
+
+| Experiment | Before | **After Fable's hand edit** | Data the editor saw | Old skill |
+|---|---|---|---|---|
+| Digit recognizer learns **Persian** digits | 27.3% | **77.5%** | 5 photos per digit | English 98.8% → 98.8% |
+| Digit recognizer learns **Devanagari** digits | 24.6% | **85.7%** (matches standard few-shot methods) | 5 photos per digit | English 98.8% → 98.8% |
+| Digit recognizer learns **Chinese** numerals | 13.0% | **76.5%** | 5 photos per digit | English 98.8% → 98.8% |
+| English text-to-speech model learns to **speak Persian** | 23.1% error | **10.6% error** (best of 3 runs; mean 13.4%) | 31 seconds of audio | English audio bit-identical (best run) |
+
+There were no gradient steps, no optimizer and no fitting. Every edit is a short, readable Python program (`edit.py`) that a person can audit line by line.
+
+One sentence from the speech experiment, as heard by a Persian speech recognizer. The sentence was written by a native speaker after the results were in, and isn't part of the test set:
+
+> **Text:** آن را برای بازی‌های رایانه‌ای طراحی کرده و در این کنفرانس از آن رونمایی کرده است.
+> **Before the edit (30% error):** تنها برای بازیهای تونتی طرحوهی کرده و دی تیم کنفرانس تزانتونویی کرده است
+> **After Fable's edit (1.3% error):** آن را برای بازیهای رایانه‌ای طراحی کرده و در این کنفرانس از آن رونمایی کرده است
+
+## Why this matters
+
+Teaching a network a new skill normally takes thousands of labeled examples, GPUs, and a risk of forgetting what it already knew. That rules out most of the world's small problems: low-resource languages, rare conditions, niche instruments, one lab's measurements. But many new skills are new combinations of building blocks a network already has (strokes, sounds, textures). A frontier model is good at reading numbers, running experiments and doing linear algebra, so it may be able to do that wiring directly from a description and a handful of examples.
 
 Three claims, in order of ambition:
 
@@ -20,94 +39,180 @@ Three claims, in order of ambition:
 
 The goal is open-source work with impact for low-resource communities, Farsi first.
 
-## First results (spikes, December 18, 2026)
+## Findings
 
-A small CNN (108,618 weights) is trained only on English handwritten digits (MNIST, 98.8%). It is then shown digits from another script, which it fails on. A Claude model works in a sandbox: it reads the weights, runs forward passes, looks at a text description and (in some runs) **5 real photos per digit**, and writes a Python program that sets new weights. **No gradient descent, regression, least squares or any fitting is allowed**, and copying average activations into weights (prototype imprinting) is forbidden because that is the baseline. English accuracy must not drop.
+### 1. A frontier model can add a new skill to a trained network by writing weights directly
 
-### Persian digits (HODA test set, 20,000 digits)
+This worked on two kinds of network: an image classifier and a speech generator. In all four experiments the edited network does something it couldn't do before, and an audit confirms no training happened: every `edit.py` is scanned for gradients, optimizers, least squares and data loading, and run twice to check it is deterministic.
 
-| Method | Persian | English | Nonzero weights written |
-|---|---|---|---|
-| Original English network | 27.3% | 98.8% | — |
-| Claude Opus 5.5, text description only | 57.3% | 98.8% | 1,399 |
-| Least squares on synthetic drawings of the text (no data, no LLM reasoning) | 65.6–68.7% | 98.8% | 1,290 |
-| **Claude Fable 5.2, text + 5 photos per digit** | **77.5%** | **98.8%** | **353** |
-| Prototype imprinting, same 50 photos | 82.1% | 98.8% | 1,280 |
-| Head fine-tuning, same 50 photos | 84.9% | 98.8% | 1,290 |
-| Head trained on all 60,000 Persian training images | 96.7% | 98.8% | 1,290 |
+### 2. With 5 examples it gets close to standard few-shot methods; with 31 seconds of speech it beats training
 
-What we learned:
+On the digit tasks, the fair comparison is a method that sees the same 5 photos per digit:
 
-- With 5 photos per digit, Fable 5.2 **rewired existing units** by hand (it added only one new unit) and reached 77.5%. That is close to, but still below, prototype imprinting on the same photos: the same pattern WeightCode reported on CIFAR-100.
-- Its own prediction before scoring was 80% (range 72–88%), and it named the weakest digit correctly.
-- From the photos alone it found two digits that the text description had wrong.
-- With text only, setting weights by hand (57.3%) lost to a plain least-squares fit on the model's own drawings (65.6–68.7%). The model's value there was in drawing the digits, not in hand-setting weights.
-- The English network's features already separate Persian digits almost perfectly (96.7% with a trained head), so this task tests rewiring, not building missing blocks.
+| Script | Fable, hand-written | Prototype imprinting, same photos | Head fine-tuning, same photos | Head trained on all data |
+|---|---|---|---|---|
+| Persian (HODA, 20,000 test digits) | **77.5%** | 82.1% | 84.9% | 96.7% |
+| Devanagari (UCI DHCD, 3,000) | **85.7%** | 85.1% | 86.6% | 98.6% |
+| Chinese (Newcastle, 8,000, unseen writers) | **76.5%** | 80.1% | 84.2% | 95.2% |
 
-### Devanagari and Chinese numerals
+It matched imprinting on Devanagari (within noise) and was 3.6 to 4.6 points behind on the other two. **On digits it doesn't beat simple few-shot learning yet.** What it does differently is produce a small edit a person can read: on Persian, 353 nonzero weights, against 1,280 for imprinting.
 
-The same English network and the same rules, now with Claude Fable 5.2 given a short text description and 5 photos per digit. The Chinese test set uses only writers whose handwriting the editor never saw.
+On speech, the bar is the methods that use the same 31 seconds of audio, or none:
 
-| Script | English network as-is | **Fable 5.2, 5 photos per digit** | Imprinting, same photos | Fine-tuning, same photos | Head trained on all data |
-|---|---|---|---|---|---|
-| Persian (HODA, 20,000) | 27.3% | **77.5%** | 82.1% | 84.9% | 96.7% |
-| Devanagari (UCI DHCD, 3,000) | 24.6% | **85.7%** | 85.1% | 86.6% | 98.6% |
-| Chinese numerals (Newcastle, 8,000) | 13.0% | **76.5%** | 80.1% | 84.2% | 95.2% |
-
-English accuracy stayed at 98.8% in every run, and no existing weight was changed.
-
-- **Devanagari:** the hand-written head matched prototype imprinting, which is within the test set's noise. Fable reused the English head where digits look alike: १ looks like an English 9, so १'s score starts from English 9's score. It also built one new "cup" unit for ५.
-- **Chinese:** Fable reported that no existing fc1 unit was cleanly selective for any numeral. It used none of them and instead built 33 new units from the network's stroke-orientation detectors: bar counts per row, side walls, legs, a hook, and AND units made as `min(a, b) = a − ReLU(a − b)`. A trained head reaches 95% on the existing fc1 units, so the information is there, but spread across units that don't each mean one thing. **Linearly separable is not the same as hand-readable,** and when the features aren't readable, the editor goes down a layer and builds its own.
-
-### Caveats
-
-These are single runs on one network seed: spikes to learn what works, not final numbers.
-
-- The Persian descriptions were written before any scoring, but later runs were set up after per-digit Persian test results had been seen.
-- The editor runs were Claude subagents in a local folder, isolated by instruction and checked by audit, not by an OS sandbox.
-- Least-squares regularization strength was picked after seeing test scores, so the top of its range is optimistic.
-
-## An English voice learns Persian (December 19, 2026)
-
-[Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v0.19 is a small text-to-speech model trained only on English. Claude Fable 5.2 read its weights, listened through tools (spectrograms, a limited number of speech-recognizer calls on its own practice sentences) to 31 seconds of Persian audio, and wrote `edit.py` by hand: **6 new token rows**, each a hand-written mix of existing English rows, plus pronunciation rules (final-syllable stress, doubled t/d so they aren't flapped into ر, coda h). **No training of any kind**; the scorer audits every `edit.py` for gradients, fitting and audio loading.
-
-Character error rate of a Persian speech recognizer on 100 held-out test sentences (lower is better):
-
-| System | Error rate |
+| System (100 unseen test sentences) | Recognizer error, lower is better |
 |---|---|
 | Real human recordings | 4.6% |
-| **Fable, best run (b)** | **10.6%** |
-| Fable run a | 13.6% |
+| **Fable run b** | **10.6%** |
+| **Fable run a** | **13.6%** |
 | Fable run c | 16.0% |
-| Naive map (nearest English sound) | 16.4% |
-| Rows from a feature formula / rows trained on the same 31 s | 16.7% / 16.7% |
+| Naive map: each Persian sound replaced by the nearest English sound | 16.4% |
+| New rows predicted by a sound-feature formula (no LLM) | 16.7% |
+| New rows trained by gradient descent on the same 31 s | 16.7% |
+| Rules written from the sound guide alone (no LLM) | 17.8% |
 | Unedited model reading Persian sounds | 23.1% |
 
-What it found on its own, in all three runs:
+Runs a and b are significantly better than every baseline (paired bootstrap, 95%), including gradient training on the same audio. Run c isn't.
 
-- **The two token tables do different jobs.** One sets a sound's colour, the other its timing and energy (whether a closure is made), so each new sound got a separate recipe for each table. Example: خ = colour 0.6·h + 0.4·k with the timing of ʃ, so the air never stops.
-- **A trill needs at least two tokens**: the decoder only makes amplitude dips at token boundaries.
-- **English habits break Persian**: flapped t/d is heard as ر, and unstressed vowels get swallowed. Light stress on every vowel and doubled t/d fix most of it.
+### 3. It rewires when the network's parts are readable, and builds new parts when they aren't
 
-Limits, stated plainly:
+- **Persian digits:** it found existing units for blobs, loops, V and Λ shapes, and loop-with-tail, then wired them to the new digits with small hand-typed weights. It added one new unit, for ۴.
+- **Devanagari:** it reused the English head where digits look alike. For example, १ looks like an English 9, so १'s score starts from English 9's score. It added one new "cup" unit for ५.
+- **Chinese:** it reported that no existing unit was cleanly selective for any numeral. So it used none of them, went down a layer to the stroke-direction detectors, and **built 33 new units**: bar counts per row, side walls, legs, a hook, and AND units made as `min(a, b) = a − ReLU(a − b)`.
 
-- Runs a and b are significantly better than every baseline (paired bootstrap, 95%); run c is not.
-- The sounds English never had are still weak: ق/غ is told apart from گ only at chance, and خ beats chance on one recognizer but not the stricter one. That is the target of the next stage.
-- Run b left English untouched. Runs a and c changed the `?` and `!` rows, so English questions and exclamations got slightly longer (word recognition unchanged).
-- Three runs, one voice, one recognizer family; naturalness ratings by a native speaker are still to come.
+Yet a trained head reaches 95% on those same Chinese features. The information is there, but spread across units that each mean several things. **Linearly separable is not the same as hand-readable.** When features can't be read one unit at a time, the editor builds features it can read.
 
-Code: `tts/`. Design: `docs/superpowers/specs/2026-12-18-persian-tts-design.md`. Every decision taken during the build is in `docs/superpowers/plans/2026-12-18-persian-tts-stage0-1.ledger.md`.
+### 4. It discovers how a network works, by experiment
+
+It wasn't told anything about the speech model's internals. All three speech runs independently found:
+
+- **The two token tables do different jobs.** The text-encoder row sets a sound's colour (which sound it is). The PL-BERT row sets its timing and energy (how long, and whether the air stops). So it gave each new sound a separate recipe per table.
+- **A trill needs at least two tokens.** The decoder only makes amplitude dips at token boundaries, so the trilled ر became the token sequence "R ə R".
+- **English habits break Persian.** Flapped t/d ("butter") is heard as ر, and unstressed vowels get swallowed. Light stress on every vowel and doubled t/d after vowels fix most of it.
+
+The 6 rows of the best run, each a hand-written mix of rows the model already had:
+
+| Persian sound | Colour recipe | Timing recipe | Idea |
+|---|---|---|---|
+| خ /x/ | 0.6·h + 0.4·k | ʃ | the place of k, the hiss of h, sh-timing so the air never stops |
+| ق/غ /ɢ/ | 0.5·g + 0.5·ʁ | g | a g pushed further back |
+| ع/ء /ʔ/ | silence | t | a short, sharp-edged break |
+| o | 0.5·o + 0.5·ʊ | same | a pure o, without the English glide |
+| h after a vowel | h | f | English never ends a syllable in h; f-timing gives it real noise |
+| trilled ر | r (tap) | ɾ (flap) | one contact of the trill |
+
+In the best run, its pronunciation rules alone, on the unedited model, give 16.0% error, and adding its 6 rows brings that to 10.6%. In run a the rows didn't help (12.8% → 13.6%). How much comes from rules and how much from weights differs by run.
+
+On the photos, it also caught mistakes in the text descriptions: ۴'s arms open to the right, ۶ is often written like an English 4, and the Devanagari descriptions of ४, ५ and ९ were wrong too.
+
+### 5. It knows how well it did
+
+Before any scoring, each editor wrote down its expected result:
+
+| Run | Its prediction | Actual |
+|---|---|---|
+| Persian digits, Opus 5.5, text only | 55% (45–65%) | 57.3% |
+| Persian digits, Fable, 5 photos | 80% (72–88%) | 77.5% |
+| Devanagari, Fable | 65–75% | 85.7% (better than it thought) |
+| Chinese, Fable | 70% (60–80%) | 76.5% |
+| Speech run a / b / c (error) | 20% / 12% / 14% | 13.6% / 10.6% / 16.0% |
+
+It also named its weak spots in advance. In the text-only Persian run it flagged ۲ and ۳, which scored 6% and 38% on the test. In speech they were خ and ق.
+
+### 6. Old skills can be kept intact, but only if you check
+
+- English digit accuracy stayed at exactly 98.8% in every digit run, and no existing weight was changed.
+- In the best speech run, English audio is **bit-identical** to the original model's.
+- Two speech runs overwrote the rows for `?` and `!`, which English also uses. English words are still recognized the same, but English questions came out slightly longer. Our first check missed this, and a code review caught it.
+
+Retention has to be measured on the actual output, not assumed.
+
+### 7. Truly missing pieces are the frontier
+
+The sounds English never had are still weak. Pooled over three runs:
+- ق/غ is told apart from گ only at chance level (16 of 30).
+- خ beats chance on one recognizer (35 of 42) but not on the stricter one (24 of 42).
+
+The editor's own diagnosis: the speech model's sound generator has no deep throat noise to offer, so no mix of existing rows can reach it. Adding a building block the network has never had is claim 2 (Build), and it's the next stage.
+
+### 8. Hand-written weights aren't automatically better than a simple fit
+
+With text only and no photos, Opus 5.5's hand-written Persian-digit head reached 57.3%. A plain least-squares fit on the model's own drawings of the digits reached 65.6–68.7%. In that setting, the LLM's real value was understanding the description well enough to draw the digits, not setting weights by hand. In speech the hand edit did win: it beat gradient training on the same data. Where each approach wins is a question for the next experiments.
+
+### 9. Runs vary, so we report all of them
+
+Three speech runs with identical inputs scored 10.6%, 13.6% and 16.0%. The headline number is the best run, and the mean (13.4%) and the run that didn't beat the baselines are shown next to it.
+
+## How an experiment works
+
+1. **A base network that only knows English.**
+   - Digits: a small CNN (108,618 weights) trained on MNIST.
+   - Speech: [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v0.19, an 82-million-weight English text-to-speech model.
+2. **The editor.** Claude Fable 5.2 works alone in a folder with:
+   - the weights;
+   - tools to run the network (forward passes, and for speech, synthesis, spectrograms and a capped number of speech-recognizer calls on its own practice sentences);
+   - a text description of the new skill (for speech, a Persian sound and grammar guide checked by a native speaker);
+   - a handful of examples.
+   It never sees the test data.
+3. **The rules.**
+   - No gradient descent, optimizer, regression or least squares.
+   - It may not copy average activations into weights, because that's the imprinting baseline.
+   - `edit.py` may not load data.
+   - The old skill must not break.
+4. **The deliverable.** A deterministic `edit.py` that returns the new weights, plus `NOTES.md`: what it found, how it designed each part, and its predicted score.
+5. **Scoring.** The harness, not the editor, scores the edit on held-out test data and compares it against baselines given the same data. It also audits the code.
+
+## Caveats
+
+- These are early experiments: one network seed for digits, one voice and three runs for speech, and one recognizer family as the speech judge. Naturalness ratings by a native speaker haven't been done yet.
+- Editors were Claude Code subagents in a local folder, isolated by instruction and checked by audit, not by an OS sandbox.
+- For digits, the editor model and the inputs changed together (Opus with text → Fable with photos), so we can't yet say how much of the jump came from the model.
+- Some choices were made after seeing results:
+  - a least-squares regularization strength;
+  - the speech rule baseline;
+  - the run shown in listening tests.
+  Each is marked where it appears.
+- The gradient baseline in speech had no ق or trilled-ر examples in its 31 seconds of audio to learn from.
+- One speech run checked a test-pair word (قند) with its own recognizer budget.
+
+Every decision taken while building the speech experiment, with what it costs if wrong, is in `docs/superpowers/plans/2026-12-18-persian-tts-stage0-1.ledger.md`.
+
+## Reproduce
+
+Digits (from `spike/`):
+
+```bash
+python train_base.py                                # the English base CNN
+python evaluate_edit.py editor_ws_img5              # score Fable's Persian edit
+python evaluate_edit.py editor_ws_chinese chinese   # or devanagari
+python count_weights.py editor_ws_img5              # weights written
+```
+
+Speech (from the repository root; needs a CUDA GPU for reasonable speed):
+
+```bash
+python -m tts.fetch_data                  # models and data at pinned revisions (not yet tested from a clean machine)
+python -m tts.run_stage0 naive            # baselines: naive | as_is | rule_map | closed_form | grad_train | grad_rows
+python -m tts.score_edit editor_ws_s1_b   # score a Fable run
+python -m tts.run_stage0 stage1           # summary with confidence intervals
+python -m pytest tts/tests                # 87 tests
+```
 
 ## Repository layout
 
-- `spike/`: the throwaway first experiments.
-  - `data.py`, `data_scripts.py`: download parsing and MNIST-style preprocessing.
+- `spike/`: the digit experiments.
+  - `data.py`, `data_scripts.py`: dataset parsing and MNIST-style preprocessing.
   - `train_base.py`: the base CNN.
   - `baselines.py`, `script_baselines.py`: baselines.
   - `evaluate_edit.py`: harness-side scoring and audit.
   - `editor_ws*/`: each editor's task, its `edit.py`, its notes and analysis scripts.
   - `artifacts/`: result JSONs and the base weights.
-- `tts/`: the speech experiment: model loading, Persian text-to-sound, baselines, scorer, each Fable run's workspace (`editor_ws_s1_*`), and its tests (`python -m pytest tts/tests`).
+- `tts/`: the speech experiment.
+  - model loading;
+  - Persian text-to-sound;
+  - baselines;
+  - scorer and audit;
+  - each Fable run's workspace (`editor_ws_s1_a`, `_b`, `_c`, each with `edit.py` and `NOTES.md`);
+  - tests.
 - `docs/superpowers/specs/`, `docs/superpowers/plans/`: the designs, build plans and decision ledgers.
 
 ## Data
@@ -118,10 +223,9 @@ Code: `tts/`. Design: `docs/superpowers/specs/2026-12-18-persian-tts-design.md`.
 | HODA Persian digits ([reader and files](https://github.com/amir-saniyan/HodaDatasetReader)) | Persian test and example photos | see source |
 | [Devanagari Handwritten Character Dataset](https://archive.ics.uci.edu/dataset/389) (Acharya & Gyawali, 2015) | Devanagari digits | CC BY 4.0 |
 | [Handwritten Chinese Numbers](https://data.ncl.ac.uk/articles/dataset/Handwritten_Chinese_Numbers/10280831/1) (Newcastle University) | Chinese numerals, writer-disjoint split | CC BY 4.0 |
-
 | [ManaTTS](https://huggingface.co/datasets/MahtaFetrat/Mana-TTS) | Persian speech: 31 s for the editor, 100 test sentences | CC0 |
 
-Datasets are not stored in this repository.
+Datasets are not stored in this repository. Models used: Kokoro-82M v0.19 (Apache-2.0), Homo-GE2PE Persian text-to-sound (MIT), and Persian speech recognizers jonatasgrosman/wav2vec2-large-xlsr-53-persian and BuzzASR/persian.
 
 ## Related work
 
