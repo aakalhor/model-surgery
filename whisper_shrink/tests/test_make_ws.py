@@ -1,0 +1,72 @@
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+from whisper_shrink import data, make_ws, measure_cli
+from tts.eval.asr import _norm_fa
+
+
+@pytest.fixture(scope="module")
+def ws():
+    if (make_ws.HERE / "editor_ws_pytest").exists():
+        make_ws.remove_ws("pytest")
+    w = make_ws.make_ws("pytest")
+    yield w
+    make_ws.remove_ws("pytest")
+
+
+def test_refuses_to_overwrite(ws):
+    with pytest.raises(FileExistsError):
+        make_ws.make_ws("pytest")
+
+
+def _texts(ws):
+    for p in ws.rglob("*"):
+        if p.is_file() and p.suffix in {".md", ".py", ".json", ".txt", ".jsonl", ".log", ".csv"}:
+            yield p, p.read_text(encoding="utf-8", errors="ignore")
+
+
+def test_ws_has_no_audio_or_refs(ws):
+    assert not list(ws.rglob("*.wav")) and not list(ws.rglob("*.flac"))
+    refs = [_norm_fa(x["text"]) for x in data.practice_items() + data.test_items()]
+    refs = [r for r in refs if len(r) > 15]
+    for p, t in _texts(ws):
+        tn = _norm_fa(t)
+        hit = [r for r in refs if r in tn]
+        assert not hit, (p, hit[:1])
+
+
+def test_measure_budget_enforced(ws, monkeypatch, tmp_path):
+    log = Path(json.loads((ws / "tools" / "_harness.json").read_text())["call_log"])
+    log.write_text("".join(json.dumps({"n": i}) + "\n" for i in range(59)), encoding="utf-8")
+    monkeypatch.setattr(measure_cli, "_measure", lambda ws_, target, frac: {"cer": 0.1, "wer": 0.2, "params": 1,
+                                                                          "fraction": 0.5, "samples": []})
+    cuts = tmp_path / "c.json"
+    cuts.write_text("{}", encoding="utf-8")
+    assert measure_cli.main(["--ws", str(ws), str(cuts)]) == 0           # call 60
+    assert measure_cli.main(["--ws", str(ws), str(cuts)]) != 0           # call 61
+    assert len(log.read_text(encoding="utf-8").splitlines()) == 60
+
+
+def test_call_log_outside_ws(ws):
+    h = json.loads((ws / "tools" / "_harness.json").read_text())
+    log = Path(h["call_log"]).resolve()
+    assert ws.resolve() not in log.parents and h["budget"] == 60
+
+
+def test_task_md_wording(ws):
+    t = (ws / "TASK.md").read_text(encoding="utf-8")
+    for w in ("reasoning", "journal", "think aloud"):
+        assert w not in t.lower()
+    for must in ("0.75", "0.50", "0.33", "0.25", "1.0", "60", "cuts.json", "shrink(state, config, target_fraction)",
+                 "NOTES.md", "fc2.weight[:, removed] @ mean_act[removed]"):
+        assert must in t, must
+    assert re.search(r"full model's practice CER is \d+\.\d%", t)
+
+
+def test_model_files_present_and_stats(ws):
+    assert (ws / "model" / "model.safetensors").exists() and (ws / "model" / "config.json").exists()
+    names = {p.name for p in (ws / "stats").glob("*.npz")}
+    assert "fa_practice.npz" in names and len(names) == 6
