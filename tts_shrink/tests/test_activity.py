@@ -49,3 +49,29 @@ def test_farsi_vs_english_differ(sys_):
     en = activity.collect(S.contrast()["en_us"][:10], None, g=g, voice=voice, lang="en")
     diff = max(np.abs(fa[f"phone_former.{i}.mlp.fire_rate"] - en[f"phone_former.{i}.mlp.fire_rate"]).max() for i in range(6))
     assert diff > 0.2
+
+
+def test_resume_from_checkpoint_matches(sys_, tmp_path, monkeypatch):
+    from tts_shrink import activity, sentences as S
+    g, voice = sys_
+    monkeypatch.setattr(activity, "STATS", tmp_path)
+    monkeypatch.setattr(activity, "CHECKPOINT_EVERY", 2)
+    sents = S.practice_fa()[:3]
+    whole = activity.collect(sents, None, g=g, voice=voice)
+    orig = activity._Acc.settle
+    calls = {"n": 0}
+
+    def boom(self, keep):
+        calls["n"] += 1
+        if calls["n"] == 3:
+            raise KeyboardInterrupt
+        return orig(self, keep)
+    monkeypatch.setattr(activity._Acc, "settle", boom)
+    with pytest.raises(KeyboardInterrupt):
+        activity.collect(sents, "r", g=g, voice=voice)
+    assert (tmp_path / "_parts" / "r.npz").exists()
+    monkeypatch.setattr(activity._Acc, "settle", orig)
+    resumed = activity.collect(sents, "r", g=g, voice=voice)
+    assert not (tmp_path / "_parts" / "r.npz").exists()
+    for k in ("temp_former.3.mlp.mean_act", "phone_rows.count", "mog.component.count", "n_speech_frames"):
+        assert np.allclose(whole[k], resumed[k], rtol=1e-4, atol=1e-6), k

@@ -25,6 +25,7 @@ from tts_shrink.paths import DATA
 
 FIRE = 0.01
 STATS = DATA / "stats"
+CHECKPOINT_EVERY = 4  # sentences; a stopped run resumes from its last checkpoint
 
 
 def _down_weight_key(part: str) -> str:
@@ -162,10 +163,19 @@ def collect(sents, cache_name: str | None, g=None, voice=None, lang: str = "fa")
             cur["bucket"] = None
     m.generate_frame = generate_frame
 
-    n_speech = n_frames = 0
+    n_speech = n_frames = done = 0
+    ckpt = STATS / "_parts" / f"{cache_name}.npz" if cache_name is not None else None
+    if ckpt is not None and ckpt.exists():
+        z = dict(np.load(ckpt))
+        done, n_speech, n_frames = int(z.pop("_done")), int(z.pop("_n_speech")), int(z.pop("_n_frames"))
+        for name, v in z.items():
+            key, field = name.split("|")
+            acc.tot[key] = {**(acc.tot[key] or {}), field: torch.from_numpy(v).to("cuda")}
     try:
         with no_cuda_graph(), torch.no_grad():
             for i, s in enumerate(sents):
+                if i < done:
+                    continue
                 cur.update(step=-1, mimi=-1)
                 torch.manual_seed(vox.seed_for(i, 0))
                 chunks = [f for f, _ in g.generate_stream(prompt_audio_path=vox.PROMPT, text=s["text"], language=lang,
@@ -187,6 +197,11 @@ def collect(sents, cache_name: str | None, g=None, voice=None, lang: str = "fa")
                 acc.settle(keep)
                 n_speech += sum(speech)
                 n_frames += len(speech)
+                if ckpt is not None and (i + 1) % CHECKPOINT_EVERY == 0 and i + 1 < len(sents):
+                    ckpt.parent.mkdir(parents=True, exist_ok=True)
+                    flat = {f"{k}|{f}": v.detach().cpu().numpy() for k, t in acc.tot.items() for f, v in t.items()}
+                    np.savez(ckpt.with_suffix(".tmp.npz"), _done=i + 1, _n_speech=n_speech, _n_frames=n_frames, **flat)
+                    ckpt.with_suffix(".tmp.npz").replace(ckpt)
     finally:
         for h in hooks:
             h.remove()
@@ -216,6 +231,8 @@ def collect(sents, cache_name: str | None, g=None, voice=None, lang: str = "fa")
     if cache_name is not None:
         STATS.mkdir(parents=True, exist_ok=True)
         np.savez(STATS / f"{cache_name}.npz", **out)
+        if ckpt.exists():
+            ckpt.unlink()
     return out
 
 
