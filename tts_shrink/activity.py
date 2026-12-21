@@ -178,7 +178,7 @@ def collect(sents, cache_name: str | None, g=None, voice=None, lang: str = "fa")
                     continue
                 cur.update(step=-1, mimi=-1)
                 torch.manual_seed(vox.seed_for(i, 0))
-                chunks = [f for f, _ in g.generate_stream(prompt_audio_path=vox.PROMPT, text=s["text"], language=lang,
+                chunks = [f for f, _ in g.generate_stream(prompt_audio_path=vox.PROMPT, text=vox.text_input(g, s["text"], lang), language=lang,
                                                            prompt_encoding=vox._encoding(g, voice))]
                 speech = [frame_has_speech(c) for c in chunks]
                 gen_steps = sorted(k for kind, k in acc.pending if kind == "gen")

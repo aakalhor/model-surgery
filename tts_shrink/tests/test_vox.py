@@ -53,3 +53,15 @@ def test_speak_stops_at_cap_on_endless_stream():
 
     a, info = vox.speak(Endless(), "x", seed=0, voice=None, cap_s=1.0)
     assert info["stopped_by_cap"] and abs(len(a) / vox.SR - 1.0) < 0.09
+
+
+def test_text_input_tags_english_only_in_farsi_with_latin():
+    from tts_shrink import vox
+
+    class G:
+        languages = ["fa", "en", "tr", "hi", "ar"]
+
+    assert vox.text_input(G(), "سلام دنیا", "fa") == "سلام دنیا"
+    assert vox.text_input(G(), "hello world", "en") == "hello world"
+    spans = vox.text_input(G(), "امروز یک meeting داشتیم", "fa")
+    assert [c for c, _ in spans if c != "fa"] == ["en"] and any("meeting" in p for c, p in spans if c == "en")

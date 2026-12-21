@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import gc
 import json
+import re
 import time
 import types
 from pathlib import Path
@@ -130,11 +131,30 @@ def count_system(g) -> int:
     return n
 
 
+_LATIN = re.compile(r"[A-Za-z]")
+_DETECTOR = None
+
+
+def text_input(g, text: str, lang: str = "fa"):
+    """What generate_stream gets: a Farsi sentence with Latin letters is split into language pieces by
+    VoXtream3's own LanguageDetector (prior: Farsi), as its app does; any other text goes as it is."""
+    global _DETECTOR
+    if lang != "fa" or not _LATIN.search(text):
+        return text
+    if _DETECTOR is None:
+        from voxtream.utils.text.language_detection import LanguageDetector
+        _DETECTOR = LanguageDetector(model_languages=g.languages)
+    d = _DETECTOR.detect(text, prior="fa")
+    if d.error:
+        raise ValueError(f"language detection failed for {text!r}: {d.error}")
+    return d.spans
+
+
 def speak(g, text, seed: int, voice: dict | None, lang: str = "fa", cap_s: float | None = None,
           rate=None) -> tuple[np.ndarray, dict]:
     """One utterance with seed `seed`; `voice=None` encodes the prompt file (unstripped model only)."""
     torch.manual_seed(seed)
-    kw = dict(prompt_audio_path=PROMPT, text=text, language=lang, speaking_rate=rate)
+    kw = dict(prompt_audio_path=PROMPT, text=text_input(g, text, lang), language=lang, speaking_rate=rate)
     if voice is not None:
         kw["prompt_encoding"] = _encoding(g, voice)
     t0, first, frames, n, capped = time.time(), None, [], 0, False
