@@ -189,6 +189,8 @@ def run_shrink(shrink_py: Path, state: dict, config: dict, fraction: float) -> t
     import importlib.util
     import sys
     p = Path(shrink_py).resolve()
+    for name in [n for n in sys.modules if n == "tools" or n.startswith("tools.") or n == "cutlib"]:
+        del sys.modules[name]
     spec = importlib.util.spec_from_file_location(f"editor_shrink_{abs(hash(str(p)))}", p)
     mod = importlib.util.module_from_spec(spec)
     sys.path.insert(0, str(p.parent))
