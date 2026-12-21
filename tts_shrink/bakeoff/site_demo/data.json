@@ -1,0 +1,189 @@
+{
+ "fa_basic": {
+  "desc": "Farsi, the chosen voice",
+  "lang": "fa",
+  "text": "سلام! من یک دستیار صوتی هستم و می‌توانم هر متنی را که بنویسید، با صدای طبیعی برایتان بخوانم.",
+  "audio_s": 8.88,
+  "gen_s": 3.95,
+  "first_audio_s": 2.384,
+  "stream": false,
+  "hyp": "سلام من یک دستیار صوتی هستم و می توانم هر متن را که بنویسید با صدای طبیعی برایتان بخوانم",
+  "cer": 0.0112
+ },
+ "rate_2": {
+  "desc": "Speaking rate fixed at 2 syllables/second",
+  "lang": "fa",
+  "text": "سلام! من یک دستیار صوتی هستم و می‌توانم هر متنی را که بنویسید، با صدای طبیعی برایتان بخوانم.",
+  "audio_s": 15.12,
+  "gen_s": 2.72,
+  "first_audio_s": 0.197,
+  "stream": false,
+  "hyp": "سلام من یک دستیار صوتی هستم و می توانم هر متن را که بنویسید با صدای طبیعی برایتان بخوانم",
+  "cer": 0.0112
+ },
+ "rate_4": {
+  "desc": "Speaking rate fixed at 4 syllables/second",
+  "lang": "fa",
+  "text": "سلام! من یک دستیار صوتی هستم و می‌توانم هر متنی را که بنویسید، با صدای طبیعی برایتان بخوانم.",
+  "audio_s": 9.44,
+  "gen_s": 1.7,
+  "first_audio_s": 0.185,
+  "stream": false,
+  "hyp": "سلام من یک دستیار صوتی هستم و می توانم هر متن را که بنویسید با صدای طبیعی برایتان بخوانم",
+  "cer": 0.0112
+ },
+ "rate_6": {
+  "desc": "Speaking rate fixed at 6 syllables/second",
+  "lang": "fa",
+  "text": "سلام! من یک دستیار صوتی هستم و می‌توانم هر متنی را که بنویسید، با صدای طبیعی برایتان بخوانم.",
+  "audio_s": 8.4,
+  "gen_s": 1.52,
+  "first_audio_s": 0.187,
+  "stream": false,
+  "hyp": "سلام من یک دستیار صوتی هستم و می توانم هر متن را که بنویسید با صدای طبیعی برایتان بخوانم",
+  "cer": 0.0112
+ },
+ "rate_ramp": {
+  "desc": "Speaking rate changing while it speaks: 2 → 6 syllables/second",
+  "lang": "fa",
+  "text": "سلام! من یک دستیار صوتی هستم و می‌توانم هر متنی را که بنویسید، با صدای طبیعی برایتان بخوانم.",
+  "audio_s": 9.2,
+  "gen_s": 1.66,
+  "first_audio_s": 0.189,
+  "stream": false,
+  "hyp": "سلام من یک دستیار صوتی هستم و می توانم هر متن را که بنویسید با صدای طبیعی برایتان بخوانم",
+  "cer": 0.0112
+ },
+ "cross_en": {
+  "desc": "Same Farsi voice speaking en",
+  "lang": "en",
+  "text": "This voice was recorded in Persian, and now it is speaking English.",
+  "audio_s": 4.88,
+  "gen_s": 1.08,
+  "first_audio_s": 0.228,
+  "stream": false
+ },
+ "cross_de": {
+  "desc": "Same Farsi voice speaking de",
+  "lang": "de",
+  "text": "Diese Stimme wurde auf Persisch aufgenommen und spricht jetzt Deutsch.",
+  "audio_s": 5.52,
+  "gen_s": 1.16,
+  "first_audio_s": 0.243,
+  "stream": false
+ },
+ "cross_fr": {
+  "desc": "Same Farsi voice speaking fr",
+  "lang": "fr",
+  "text": "Cette voix a été enregistrée en persan et parle maintenant français.",
+  "audio_s": 4.32,
+  "gen_s": 0.87,
+  "first_audio_s": 0.2,
+  "stream": false
+ },
+ "cross_ar": {
+  "desc": "Same Farsi voice speaking ar",
+  "error": "ModuleNotFoundError: No module named 'catt_tashkeel'"
+ },
+ "cross_tr": {
+  "desc": "Same Farsi voice speaking tr",
+  "lang": "tr",
+  "text": "Bu ses Farsça kaydedildi ve şimdi Türkçe konuşuyor.",
+  "audio_s": 4.48,
+  "gen_s": 1.46,
+  "first_audio_s": 0.744,
+  "stream": false
+ },
+ "cross_ru": {
+  "desc": "Same Farsi voice speaking ru",
+  "lang": "ru",
+  "text": "Этот голос был записан на персидском, а теперь говорит по-русски.",
+  "audio_s": 5.04,
+  "gen_s": 1.28,
+  "first_audio_s": 0.474,
+  "stream": false
+ },
+ "cross_hi": {
+  "desc": "Same Farsi voice speaking hi",
+  "lang": "hi",
+  "text": "यह आवाज़ फ़ारसी में रिकॉर्ड की गई थी, और अब यह हिंदी बोल रही है।",
+  "audio_s": 5.12,
+  "gen_s": 1.02,
+  "first_audio_s": 0.207,
+  "stream": false
+ },
+ "cross_cmn": {
+  "desc": "Same Farsi voice speaking cmn",
+  "error": "ModuleNotFoundError: No module named 'jieba'"
+ },
+ "switch": {
+  "desc": "Farsi sentence with English words mixed in",
+  "lang": "fa",
+  "text": "امروز صبح یک جلسه درباره‌ی machine learning داشتیم و قرار شد پروژه را تا next Friday تحویل بدهیم.",
+  "audio_s": 9.2,
+  "gen_s": 1.66,
+  "first_audio_s": 0.201,
+  "stream": false,
+  "hyp": "امروز صبح یک جلسه درباره ماشین آنلاین داشتیم و قرار شد پروژه را تا نخست فردا تحویل بدهیم"
+ },
+ "long": {
+  "desc": "Long-form Farsi story (one call)",
+  "lang": "fa",
+  "text": "روزی روزگاری در شهری کوچک در کنار دریا، پیرمردی زندگی می‌کرد که هر صبح پیش از طلوع آفتاب به ساحل می‌رفت. او تورش را آرام در آب می‌انداخت و به صدای موج‌ها گوش می‌داد. مردم شهر می‌گفتند که او با دریا حرف می‌زند. یک روز پسر کوچکی از او پرسید: پدربزرگ، دریا به تو چه می‌گوید؟ پیرمرد لبخندی زد و گفت: دریا می‌گوید صبور باش، هر چیزی زمان خودش را دارد. از آن روز پسرک هر صبح همراه پیرمرد به ساحل می‌رفت، و سال‌ها بعد، وقتی خودش پیر شد، همین داستان را برای نوه‌هایش تعریف کرد.",
+  "audio_s": 43.44,
+  "gen_s": 7.25,
+  "first_audio_s": 0.233,
+  "stream": false,
+  "hyp": "روزی روزگاری در شهری کوچک در کنار دریا پیرمردی زندگی می‌کرد که هر صبح پیش از طلوع آفتاب به ساحل می‌رفت او تورش را آرام در آب می‌انداخت و به صدای موج‌ها گوش می‌داد مردم شهر می‌گفتند که او با دریا حرف می‌زند یک روز پسر کوچکی از او پرسید پدر بزرگ دریا به تو چه می‌گوید پیرمرد لبخندی زد و گفت دریا می‌گوید صبور باش هر چیزی زمان خودش را دارد از آن روزپسرک هر صبح همراه پیرمرد به ساحل می‌رفت و سالها بعد وقتی خودش پیر شد همین داستان را برای نوهایش تعریف کرد",
+  "cer": 0.011
+ },
+ "stream_words": {
+  "desc": "Full streaming: text fed word by word, as an assistant would write it",
+  "lang": "fa",
+  "text": "سلام! من یک دستیار صوتی هستم و می‌توانم هر متنی را که بنویسید، با صدای طبیعی برایتان بخوانم.",
+  "audio_s": 9.6,
+  "gen_s": 1.87,
+  "first_audio_s": 0.261,
+  "stream": true,
+  "hyp": "سلام من یک دستیار صوتی هستم و می توانم هر متن را که بنویسید با صدای طبیعی برایتان بخوانم",
+  "cer": 0.0112
+ },
+ "voice_fa_male": {
+  "desc": "Other voice: Farsi male prompt",
+  "lang": "fa",
+  "text": "سلام! من یک دستیار صوتی هستم و می‌توانم هر متنی را که بنویسید، با صدای طبیعی برایتان بخوانم.",
+  "audio_s": 8.24,
+  "gen_s": 1.72,
+  "first_audio_s": 0.28,
+  "stream": false,
+  "hyp": "سلام من یک دستیار صوتی هستم و می توانم هر متن را که بنویسید با صدای طبیعی برایتان بخوانم",
+  "cer": 0.0112
+ },
+ "voice_en_female": {
+  "desc": "Other voice: English female prompt speaking Farsi",
+  "lang": "fa",
+  "text": "سلام! من یک دستیار صوتی هستم و می‌توانم هر متنی را که بنویسید، با صدای طبیعی برایتان بخوانم.",
+  "audio_s": 6.64,
+  "gen_s": 1.65,
+  "first_audio_s": 0.396,
+  "stream": false,
+  "hyp": "من یک دستیار صوتی هستم و می توانم هر متن را که بنویسید با صدای طبیعی برایتان بخوانم",
+  "cer": 0.0674
+ },
+ "voice_en_male": {
+  "desc": "Other voice: English male prompt speaking Farsi",
+  "lang": "fa",
+  "text": "سلام! من یک دستیار صوتی هستم و می‌توانم هر متنی را که بنویسید، با صدای طبیعی برایتان بخوانم.",
+  "audio_s": 7.92,
+  "gen_s": 1.63,
+  "first_audio_s": 0.33,
+  "stream": false,
+  "hyp": "سلام من یک دستیار صوتی هستم و می توانم هر متن را که بنویسید با صدای طبیعی برایتان بخوانم",
+  "cer": 0.0112
+ },
+ "prompt_female": {
+  "desc": "The reference recording the voice is copied from (FLEURS-R, CC BY 4.0)",
+  "text": "این پدیده ناتوانی یادگیری نیست، بلکه اختلال یادگیری است؛ «بین 3 تا 5 درصد از همه کودکان دچار آن هستند، احتمالاً چیزی حدود 2 میلیون کودک آمریکایی».",
+  "audio_s": 14.84
+ }
+}

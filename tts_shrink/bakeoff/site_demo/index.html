@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoXtream3 capability tour</title>
+<meta name="claude:search" content="A listening page that tours what the VoXtream3 text-to-speech model can do before it is shrunk: Farsi speech in one chosen voice, speaking-rate control, other languages, mixed Farsi and English, word-by-word streaming, long stories and voice cloning. Each ability has audio players, the text, timing and a speech-recognizer check, plus a breakdown of the model's parameters. It looks like a lapis-blue research demo sheet with Persian lettering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#10131c);--ink:light-dark(#151a2b,#eef0f6);--mute:light-dark(#5a6178,#a7aec4);--lap:#2140a0;--lapd:light-dark(#2140a0,#1a2c6b);--tq:light-dark(#0e8f8a,#3cc9c1);--pom:light-dark(#c0283c,#ff6b7d);--card:light-dark(#fff,#181c29);--line:light-dark(#e3e1da,#2a3042)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Vazirmatn,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--lapd);color:#fff;padding:40px 16px 36px}
+.w{max-width:1100px;margin:0 auto;padding:0 16px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 12px;font-weight:800}
+h2{font-size:26px;line-height:1.15;margin:0 0 6px}
+header p{max-width:62ch;margin:0 0 22px;color:#dfe5ff}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fig{background:rgba(255,255,255,.08);border-radius:10px;padding:12px 14px}
+.fig b{display:block;font-size:30px;line-height:1.1;font-weight:800}
+.fig span{color:#cfd7ff;font-size:14px}
+.listen{background:rgba(255,255,255,.1);border-radius:12px;padding:16px}
+.listen h3{margin:0 0 8px;font-size:17px}
+audio{width:100%;height:40px;margin:4px 0}
+.fa{direction:rtl;text-align:right;font-size:17px}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.lead{color:var(--mute);max-width:70ch;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.clip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.clip h4{margin:0 0 4px;font-size:16px}
+.meta{font-size:13px;color:var(--mute)}
+.meta b{color:var(--tq)}
+.hyp{font-size:14px;color:var(--mute);margin-top:6px}
+.bar{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:14px}
+.bar i{display:block;height:14px;background:var(--lap);border-radius:0 4px 4px 0}
+.bar .l{width:9em;flex:none}
+.keep{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.keep div{border-radius:12px;padding:16px;background:var(--card);border:1px solid var(--line)}
+.keep h3{margin:0 0 8px}
+.keep ul{margin:0;padding-inline-start:20px}
+.k{color:var(--tq)}.c{color:var(--pom)}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.hero,.keep{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="w hero">
+ <div>
+  <h1>VoXtream3 can do a lot. Here's all of it, before we shrink it.</h1>
+  <p>Every clip below was made on your RTX 3070 in the female Farsi voice you picked, unless a clip says otherwise. These are the "before" recordings: after the shrink we'll make the same clips again and compare.</p>
+  <div class="figs" id="figs"></div>
+ </div>
+ <div class="listen">
+  <h3>The voice it copies (a real recording)</h3>
+  <audio controls preload="none" src="a/prompt_female.wav"></audio>
+  <h3 style="margin-top:14px">VoXtream3 speaking a new sentence in that voice</h3>
+  <audio controls preload="none" src="a/fa_basic.wav"></audio>
+  <div class="fa" id="basic_t"></div>
+ </div>
+</div></header>
+<main class="w">
+ <section><h2>What's inside: 574 million weights</h2>
+  <p class="lead">The part that writes speech has 473M weights. It hands codes to an audio decoder (96M) and gets the voice from a small voice-matching model (4.8M).</p>
+  <div id="parts"></div>
+ </section>
+ <div id="sections"></div>
+ <section><h2>What a Farsi-only, one-voice model keeps and drops</h2>
+  <div class="keep">
+   <div><h3 class="k">Keeps</h3><ul><li>Farsi speech in this one voice</li><li>Speaking-rate control, including changing speed mid-sentence</li><li>Word-by-word streaming with about 0.2 s to the first sound</li><li>Long stories</li></ul></div>
+   <div><h3 class="c">May drop</h3><ul><li>The other 79 languages</li><li>English words inside Farsi sentences, unless we choose to keep them</li><li>Copying other voices (the voice-matching model can go)</li></ul></div>
+  </div>
+ </section>
+ <p class="note" style="padding:20px 0 40px">Recognizer error is measured by a strong Persian speech recognizer on the Farsi clips. Timing was measured on an RTX 3070 shared with other programs. Arabic and Chinese were skipped: they need extra text-reading packages (a diacritizer for Arabic, a word splitter for Chinese) that aren't installed. Model license: CC BY-NC 4.0, research use only.</p>
+</main>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LANG={en:'English',de:'German',fr:'French',tr:'Turkish',ru:'Russian',hi:'Hindi',ar:'Arabic',cmn:'Chinese'};
+const parts=[['Main time model (12 layers)',182.5],['Audio palette, 1,024 sound shapes',123],['Audio decoder (Mimi)',96.2],['Phoneme reader (6 layers)',91.2],['Other generator parts',46],['Detail model (2 layers)',30.4],['Voice-matching model',4.75]];
+const max=Math.max(...parts.map(p=>p[1]));
+document.getElementById('parts').innerHTML=parts.map(([n,v])=>`<div class="bar"><span class="l">${n}</span><i style="width:${v/max*60}%"></i><span>${v}M</span></div>`).join('');
+const groups=[
+ ['Speaking-rate control','Set the speed in syllables per second, or change it while it speaks.',['rate_2','rate_4','rate_6','rate_ramp'],'rate'],
+ ['Other languages in the same Farsi voice','The voice was recorded in Farsi, and it speaks other languages with no extra recording.',['cross_en','cross_de','cross_fr','cross_tr','cross_ru','cross_hi'],''],
+ ['Farsi with English words mixed in','The way people often talk: one sentence that switches language mid-way.',['switch'],''],
+ ['Full streaming','The text arrives one word at a time, the way an assistant writes its answer, and audio starts before the sentence is finished.',['stream_words'],''],
+ ['Long-form speech','A 43-second story in a single call.',['long'],''],
+ ['Copying other voices','The same Farsi sentence in voices copied from other short recordings, two of them in English.',['voice_fa_male','voice_en_female','voice_en_male'],'']
+];
+fetch('data.json').then(r=>r.json()).then(m=>{
+ document.getElementById('basic_t').textContent=m.fa_basic.text;
+ const ok=Object.entries(m).filter(([k,v])=>v.gen_s&&k!=='fa_basic');
+ const rtf=ok.reduce((s,[,v])=>s+v.gen_s,0)/ok.reduce((s,[,v])=>s+v.audio_s,0);
+ const fst=ok.map(([,v])=>v.first_audio_s).sort((a,b)=>a-b)[ok.length>>1];
+ document.getElementById('figs').innerHTML=[['80','languages'],['574M','weights in all'],[(1/rtf).toFixed(1)+'×','faster than real time'],[fst.toFixed(2)+' s','to the first sound']].map(([b,s])=>`<div class="fig"><b>${b}</b><span>${s}</span></div>`).join('');
+ const clip=k=>{const v=m[k];if(!v)return'';const fa=v.lang==='fa'||v.lang==='ar';const title=k.startsWith('cross_')?LANG[v.lang]:esc(v.desc);
+  if(v.error)return`<div class="clip"><h4>${title}</h4><p class="meta">Not generated: ${esc(v.error)}</p></div>`;
+  return`<div class="clip"><h4>${title}</h4><audio controls preload="none" src="a/${k}.wav"></audio><div class="${fa?'fa':''}">${esc(v.text)}</div><div class="meta">${v.audio_s} s of audio · made in ${v.gen_s} s · first sound after ${v.first_audio_s} s${v.cer!=null?` · recognizer error <b>${(v.cer*100).toFixed(1)}%</b>`:''}</div>${v.hyp?`<div class="hyp fa">Recognizer heard: ${esc(v.hyp)}</div>`:''}</div>`};
+ const rateBars=()=>{const r=['rate_2','rate_4','rate_6'].map(k=>[k.slice(5)+' syllables/s',m[k].audio_s]);r.push(['default',m.fa_basic.audio_s]);const mx=Math.max(...r.map(x=>x[1]));return'<p class="meta">Length of the same sentence:</p>'+r.map(([n,v])=>`<div class="bar"><span class="l">${n}</span><i style="width:${v/mx*60}%;background:var(--tq)"></i><span>${v} s</span></div>`).join('')};
+ const extra=[];if(m.cross_ar)extra.push('cross_ar');if(m.cross_cmn)extra.push('cross_cmn');
+ document.getElementById('sections').innerHTML=groups.map(([h,p,ks,x])=>{if(h.startsWith('Other lang'))ks=ks.concat(extra);return`<section><h2>${h}</h2><p class="lead">${p}</p>${x==='rate'?rateBars():''}<div class="grid">${ks.map(clip).join('')}</div></section>`}).join('');
+}).catch(()=>{document.getElementById('sections').textContent='Could not load the clip list.'});
+}
+</script>
+</body>
+</html>

@@ -54,3 +54,16 @@ whisper_shrink/editor_ws_*/runs/*.json
 whisper_shrink/editor_ws_*/*.npz
 whisper_shrink/editor_ws_*/**/__pycache__/
 whisper_shrink/editor_ws_*/tools/_harness.json
+tts_shrink/out/
+tts_shrink/bakeoff/out/
+tts_shrink/bakeoff/site*/a/
+tts_shrink/**/*.wav
+tts_shrink/**/*.flac
+tts_shrink/editor_ws_*/model/
+tts_shrink/editor_ws_*/stats/
+tts_shrink/editor_ws_*/**/__pycache__/
+tts_shrink/editor_ws_*/tools/_harness.json
+tts_shrink/editor_ws_*/*.npz
+tts_shrink/editor_ws_pytest/
+tts_shrink/bakeoff/files*.json
+tts_shrink/bakeoff/sentences.json
