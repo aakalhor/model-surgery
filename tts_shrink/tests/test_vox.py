@@ -41,3 +41,15 @@ def test_generate_set_cap(g, three, tmp_path):
     man = vox.generate_set(g, three[:1], tmp_path, voice, draw=0, cap={three[0]["id"]: 0.5})
     assert man[0]["stopped_by_cap"] and man[0]["audio_s"] <= 0.5 + 0.09
     assert (tmp_path / f"{three[0]['id']}.wav").exists()
+
+
+def test_speak_stops_at_cap_on_endless_stream():
+    from tts_shrink import vox
+
+    class Endless:
+        def generate_stream(self, **kw):
+            while True:
+                yield np.zeros(1920, np.float32), 0.0
+
+    a, info = vox.speak(Endless(), "x", seed=0, voice=None, cap_s=1.0)
+    assert info["stopped_by_cap"] and abs(len(a) / vox.SR - 1.0) < 0.09
