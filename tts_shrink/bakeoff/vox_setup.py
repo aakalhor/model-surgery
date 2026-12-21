@@ -40,6 +40,18 @@ cfg.update(gguf=False, model_weight_path=str(R / "voxtream3/model.safetensors"),
            model_config_path=str(R / "voxtream3/config.json"), phoneme_vocab_path=str(R / "voxtream3/phoneme_vocab.json"))
 config = SpeechGeneratorConfig(**cfg)
 spk_rate = json.load(open(find_file("configs/speaking_rate.json")))
-g_ = SpeechGenerator(config, spk_rate)
+
+
+def build_generator() -> SpeechGenerator:
+    return SpeechGenerator(config, spk_rate)
+
+
+def __getattr__(name):  # `from vox_setup import g_` builds one shared generator on first use
+    if name == "g_":
+        globals()["g_"] = build_generator()
+        return globals()["g_"]
+    raise AttributeError(name)
+
+
 SR = config.mimi_sr
 ASSETS = Path(find_file("assets/audio/english_female.flac")).parent
