@@ -28,8 +28,18 @@ def caps_from(manifest: list[dict]) -> dict[str, float]:
     return {r["id"]: min(CAP_X * r["audio_s"], CAP_MAX) for r in manifest}
 
 
-def cuts_hash(cuts: Path | None) -> str:
-    return "none" if cuts is None else hashlib.sha256(Path(cuts).read_bytes()).hexdigest()[:12]
+def cuts_hash(cuts) -> str:
+    """cuts: None, a cuts.json path, or ("shrink", shrink.py path, fraction). A shrink.py is keyed by every
+    .py and .json file in its folder (what it may import or read) and the fraction."""
+    if cuts is None:
+        return "none"
+    if isinstance(cuts, tuple):
+        _, py, frac = cuts
+        h = hashlib.sha256(f"{frac:.6f}".encode())
+        for p in sorted([*Path(py).parent.glob("*.py"), *Path(py).parent.glob("*.json")]):
+            h.update(p.name.encode() + p.read_bytes())
+        return "s" + h.hexdigest()[:11]
+    return hashlib.sha256(Path(cuts).read_bytes()).hexdigest()[:12]
 
 
 def _run(args: list[str]) -> None:
@@ -39,7 +49,9 @@ def _run(args: list[str]) -> None:
 
 def _gen(system, set_name, cuts, draw, out_dir: Path, cap_file) -> None:
     args = ["-m", "tts_shrink.vox", "gen", "--system", system, "--set", set_name, "--draw", str(draw), "--out", str(out_dir)]
-    if cuts is not None:
+    if isinstance(cuts, tuple):
+        args += ["--shrink", str(cuts[1]), "--fraction", str(cuts[2])]
+    elif cuts is not None:
         args += ["--cuts", str(cuts)]
     if cap_file is not None:
         args += ["--cap", str(cap_file)]
@@ -66,7 +78,7 @@ def _one(system, set_name, cuts, draw, keep) -> dict:
     if f.exists():
         return json.loads(f.read_text(encoding="utf-8"))
     sents = _sents(set_name)
-    out = CLIPS / system / set_name / f"d{draw}"
+    out = CLIPS / system / set_name / cuts_hash(cuts) / f"d{draw}"
     cap = None if system == "full" else _cap_file(set_name, draw)
     _gen(system, set_name, cuts, draw, out, cap)
     _spk(out)
@@ -90,7 +102,7 @@ def _one(system, set_name, cuts, draw, keep) -> dict:
     return json.loads(f.read_text(encoding="utf-8"))
 
 
-def evaluate(system: str, set_name: str, cuts: Path | None = None, draws=(0,), keep: bool = False) -> dict:
+def evaluate(system: str, set_name: str, cuts=None, draws=(0,), keep: bool = False) -> dict:
     recs = [_one(system, set_name, cuts, d, keep) for d in draws]
     mean = lambda xs: sum(xs) / len(xs)
     spk = [mean(list(r["spk_per_item"].values())) for r in recs]
@@ -98,6 +110,7 @@ def evaluate(system: str, set_name: str, cuts: Path | None = None, draws=(0,), k
     out = {"system": system, "set": set_name, "draws": list(draws),
            "spk": mean(spk), "spk_per_draw": spk,
            "per_item": {r["draw"]: (r.get("fa") or r.get("en"))["per_item"] for r in recs},
+           "hyp": {r["draw"]: (r.get("fa") or r.get("en"))["hyp"] for r in recs},
            "spk_per_item": {r["draw"]: r["spk_per_item"] for r in recs},
            "rtf": sum(r["gen_s"] for r in recs) / max(sum(r["audio_s"] for r in recs), 1e-9),
            "first_audio_s": mean(firsts) if firsts else None,

@@ -52,6 +52,24 @@ def load_full_state(g) -> tuple[dict, dict]:
     return state, {"layout": layout}
 
 
+def save_fixed_state(state: dict, config: dict, path, layout_path) -> None:
+    """Write the fixed-voice state (safetensors) and its layout (json) for editors and the scorer."""
+    import json
+    from pathlib import Path
+
+    from safetensors.torch import save_file
+    save_file({k: v.contiguous() for k, v in state.items()}, str(path))
+    Path(layout_path).write_text(json.dumps(config), encoding="utf-8")
+
+
+def load_fixed_state(path, layout_path, device: str = "cpu") -> tuple[dict, dict]:
+    import json
+    from pathlib import Path
+
+    from safetensors.torch import load_file
+    return load_file(str(path), device=device), json.loads(Path(layout_path).read_text(encoding="utf-8"))
+
+
 def count_params(state: dict) -> int:
     return sum(t.numel() for t in state.values() if t.is_floating_point() or t.numel() > 1)
 

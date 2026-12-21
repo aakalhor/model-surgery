@@ -183,15 +183,34 @@ def sets() -> dict:
     return d
 
 
-def fixed_generator(cuts: Path | None = None):
-    """The fixed-voice system, optionally with a cut applied (tts_shrink.load)."""
+def run_shrink(shrink_py: Path, state: dict, config: dict, fraction: float) -> tuple[dict, dict]:
+    """Call shrink(state, config, fraction) from an editor's shrink.py, with its folder importable."""
+    import copy
+    import importlib.util
+    import sys
+    p = Path(shrink_py).resolve()
+    spec = importlib.util.spec_from_file_location(f"editor_shrink_{abs(hash(str(p)))}", p)
+    mod = importlib.util.module_from_spec(spec)
+    sys.path.insert(0, str(p.parent))
+    try:
+        spec.loader.exec_module(mod)
+        return mod.shrink(dict(state), copy.deepcopy(config), fraction)
+    finally:
+        sys.path.remove(str(p.parent))
+
+
+def fixed_generator(cuts: Path | None = None, shrink: Path | None = None, fraction: float | None = None):
+    """The fixed-voice system, optionally with a cut (cuts.json) or an editor's shrink.py at `fraction`."""
     g = build_generator()
     voice = make_voice(g)
     strip_fixed_voice(g, voice)
-    if cuts is not None:
+    if cuts is not None or shrink is not None:
         from tts_shrink import load
         state, config = load.load_full_state(g)
-        state, config = load.apply_cuts(state, config, json.loads(Path(cuts).read_text(encoding="utf-8")))
+        if cuts is not None:
+            state, config = load.apply_cuts(state, config, json.loads(Path(cuts).read_text(encoding="utf-8")))
+        if shrink is not None:
+            state, config = run_shrink(shrink, state, config, fraction)
         load.install(g, state, config)
     return g, voice
 
@@ -199,17 +218,27 @@ def fixed_generator(cuts: Path | None = None):
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("save-fixed")
     p = sub.add_parser("gen")
     p.add_argument("--system", required=True)
     p.add_argument("--set", required=True)
     p.add_argument("--cuts", type=Path)
+    p.add_argument("--shrink", type=Path)
+    p.add_argument("--fraction", type=float)
     p.add_argument("--draw", type=int, default=0)
     p.add_argument("--cap", type=Path)
     p.add_argument("--out", type=Path)
     a = ap.parse_args(argv)
+    if a.cmd == "save-fixed":
+        from tts_shrink import load
+        g, voice = fixed_generator()
+        state, config = load.load_full_state(g)
+        load.save_fixed_state(state, config, DATA / "fixed_state.safetensors", DATA / "fixed_layout.json")
+        print(load.count_params(state))
+        return 0
     ensure_free(2.0)
     out = a.out or DATA / "clips" / a.system / a.set / f"d{a.draw}"
-    g, voice = fixed_generator(a.cuts)
+    g, voice = fixed_generator(a.cuts, a.shrink, a.fraction)
     cap = json.loads(a.cap.read_text(encoding="utf-8")) if a.cap else None
     t0 = time.time()
     torch.cuda.reset_peak_memory_stats()

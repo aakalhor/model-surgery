@@ -54,10 +54,10 @@ def test_evaluate_cached(tmp_path, monkeypatch):
     monkeypatch.setattr(E, "_sents", lambda name: sents)
     monkeypatch.setattr(E, "SCORES", tmp_path / "scores")
     monkeypatch.setattr(E, "CLIPS", tmp_path / "clips")
-    monkeypatch.setattr(score, "farsi_cer", lambda d, s: {"cer": 0.5, "per_item": {x["id"]: 0.5 for x in s}, "hyp": {}})
+    monkeypatch.setattr(score, "farsi_cer", lambda d, s: {"cer": 0.5, "per_item": {x["id"]: 0.5 for x in s}, "hyp": {x["id"]: "" for x in s}})
     r1 = E.evaluate("sys", "practice_fa", None, [0])
     n = len(calls)
     r2 = E.evaluate("sys", "practice_fa", None, [0])
     assert n == 2 and len(calls) == n
     assert r1 == r2 and r1["cer"] == 0.5 and r1["spk"] == pytest.approx(0.9) and r1["params"] == 7
-    assert not (tmp_path / "clips" / "sys" / "practice_fa" / "d0" / "x1.wav").exists()  # clips deleted
+    assert not list((tmp_path / "clips").rglob("*.wav"))  # clips deleted
