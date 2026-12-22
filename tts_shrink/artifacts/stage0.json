@@ -1,0 +1,978 @@
+{
+ "floor": {
+  "per_draw": [
+   {
+    "cer": 0.03793223891023402,
+    "cer_per_draw": [
+     0.03793223891023402
+    ],
+    "spk": 0.9081758300463358,
+    "spk_per_draw": [
+     0.9081758300463358
+    ],
+    "params": 500036130,
+    "rtf": 0.14163874628478798,
+    "first_audio_s": 0.09385333333333336,
+    "peak_mem_mb": 1339.0,
+    "n_capped": 0,
+    "file_mb": 953.7
+   },
+   {
+    "cer": 0.03604610548375829,
+    "cer_per_draw": [
+     0.03604610548375829
+    ],
+    "spk": 0.9077321883042654,
+    "spk_per_draw": [
+     0.9077321883042654
+    ],
+    "params": 500036130,
+    "rtf": 0.1489361702127659,
+    "first_audio_s": 0.10795333333333335,
+    "peak_mem_mb": 1252.6,
+    "n_capped": 0,
+    "file_mb": 953.7
+   },
+   {
+    "cer": 0.03835137967167307,
+    "cer_per_draw": [
+     0.03835137967167307
+    ],
+    "spk": 0.9082590591907501,
+    "spk_per_draw": [
+     0.9082590591907501
+    ],
+    "params": 500036130,
+    "rtf": 0.1436360448807854,
+    "first_audio_s": 0.09648,
+    "peak_mem_mb": 1339.0,
+    "n_capped": 0,
+    "file_mb": 953.7
+   }
+  ],
+  "gaps": {
+   "cer": 0.002305274187914777,
+   "spk": 0.0005268708864847316
+  },
+  "half_bars": {
+   "cer": 0.005,
+   "spk": 0.025
+  },
+  "two_draws": false,
+  "draws": [
+   0
+  ]
+ },
+ "full": {
+  "practice_fa": {
+   "cer": 0.017144256674014206,
+   "cer_per_draw": [
+    0.017144256674014206
+   ],
+   "spk": 0.9096947818994522,
+   "spk_per_draw": [
+    0.9096947818994522
+   ],
+   "params": 500036130,
+   "rtf": 0.14211114280281417,
+   "first_audio_s": 0.11265000000000003,
+   "peak_mem_mb": 1339.0,
+   "n_capped": 0,
+   "file_mb": 953.7
+  },
+  "test_fa": {
+   "cer": 0.03793223891023402,
+   "cer_per_draw": [
+    0.03793223891023402
+   ],
+   "spk": 0.9081758300463358,
+   "spk_per_draw": [
+    0.9081758300463358
+   ],
+   "params": 500036130,
+   "rtf": 0.14163874628478798,
+   "first_audio_s": 0.09385333333333336,
+   "peak_mem_mb": 1339.0,
+   "n_capped": 0,
+   "file_mb": 953.7
+  }
+ },
+ "pilot": {
+  "per_draw": [
+   {
+    "spk": 0.8865469515323638,
+    "spk_per_draw": [
+     0.8865469515323638
+    ],
+    "en_rate": 0.4230769230769231,
+    "en_rate_per_draw": [
+     0.4230769230769231
+    ],
+    "params": 500036130,
+    "rtf": 0.15673352435530094,
+    "first_audio_s": 0.10258000000000003,
+    "peak_mem_mb": 1339.3,
+    "n_capped": 0,
+    "file_mb": 953.7
+   },
+   {
+    "spk": 0.886643762588501,
+    "spk_per_draw": [
+     0.886643762588501
+    ],
+    "en_rate": 0.40384615384615385,
+    "en_rate_per_draw": [
+     0.40384615384615385
+    ],
+    "params": 500036130,
+    "rtf": 0.15686116700201208,
+    "first_audio_s": 0.1007,
+    "peak_mem_mb": 1339.3,
+    "n_capped": 0,
+    "file_mb": 953.7
+   },
+   {
+    "spk": 0.8836869966983795,
+    "spk_per_draw": [
+     0.8836869966983795
+    ],
+    "en_rate": 0.38461538461538464,
+    "en_rate_per_draw": [
+     0.38461538461538464
+    ],
+    "params": 500036130,
+    "rtf": 0.1566158659668954,
+    "first_audio_s": 0.10064000000000002,
+    "peak_mem_mb": 1339.3,
+    "n_capped": 0,
+    "file_mb": 953.7
+   }
+  ],
+  "gaps": {
+   "en_rate": 0.038461538461538436,
+   "spk": 0.0029567658901215044
+  },
+  "half_bars": {
+   "en_rate": 0.05,
+   "spk": 0.025
+  },
+  "two_draws": false,
+  "en_rate": 0.4230769230769231,
+  "en_rule_applies": false
+ },
+ "kokoro": {
+  "cer": 0.07894959762812367,
+  "n": 124,
+  "params": 82000000
+ },
+ "baselines_t2": {
+  "t2_magnitude_0.75": {
+   "method": "magnitude",
+   "fraction_target": 0.75,
+   "params": 374466082,
+   "fraction": 0.7488780500721018,
+   "within_target": true,
+   "test_fa": {
+    "cer": 2.5589940621725464,
+    "cer_per_draw": [
+     2.5589940621725464
+    ],
+    "spk": 0.2155510342121124,
+    "spk_per_draw": [
+     0.2155510342121124
+    ],
+    "params": 374466082,
+    "rtf": 0.14311790475293243,
+    "first_audio_s": 0.09276000000000002,
+    "peak_mem_mb": 1074.8,
+    "n_capped": 0,
+    "file_mb": 714.2
+   }
+  },
+  "t2_magnitude_0.5": {
+   "method": "magnitude",
+   "fraction_target": 0.5,
+   "params": 248502818,
+   "fraction": 0.49696972496767383,
+   "within_target": true,
+   "test_fa": {
+    "cer": 3.003283269297939,
+    "cer_per_draw": [
+     3.003283269297939
+    ],
+    "spk": 0.16648905088504157,
+    "spk_per_draw": [
+     0.16648905088504157
+    ],
+    "params": 248502818,
+    "rtf": 0.12869681206931152,
+    "first_audio_s": 0.08611333333333335,
+    "peak_mem_mb": 754.6,
+    "n_capped": 0,
+    "file_mb": 474.0
+   }
+  },
+  "t2_magnitude_0.33": {
+   "method": "magnitude",
+   "fraction_target": 0.33,
+   "params": 160799266,
+   "fraction": 0.3215752949691855,
+   "within_target": true,
+   "test_fa": {
+    "cer": 3.6792874607055537,
+    "cer_per_draw": [
+     3.6792874607055537
+    ],
+    "spk": 0.15945052077372868,
+    "spk_per_draw": [
+     0.15945052077372868
+    ],
+    "params": 160799266,
+    "rtf": 0.1144217695048762,
+    "first_audio_s": 0.08416666666666671,
+    "peak_mem_mb": 540.4,
+    "n_capped": 10,
+    "file_mb": 306.7
+   }
+  },
+  "t2_magnitude_0.25": {
+   "method": "magnitude",
+   "fraction_target": 0.25,
+   "params": 119392802,
+   "fraction": 0.2387683505989857,
+   "within_target": true,
+   "test_fa": {
+    "cer": 1.6657352427523577,
+    "cer_per_draw": [
+     1.6657352427523577
+    ],
+    "spk": 0.16253886888424554,
+    "spk_per_draw": [
+     0.16253886888424554
+    ],
+    "params": 119392802,
+    "rtf": 0.11525937297996118,
+    "first_audio_s": 0.0787133333333334,
+    "peak_mem_mb": 447.2,
+    "n_capped": 0,
+    "file_mb": 227.7
+   }
+  },
+  "t2_activity_0.75": {
+   "method": "activity",
+   "fraction_target": 0.75,
+   "params": 374597154,
+   "fraction": 0.749140175130945,
+   "within_target": true,
+   "test_fa": {
+    "cer": 0.12651065316101992,
+    "cer_per_draw": [
+     0.12651065316101992
+    ],
+    "spk": 0.8519903492927551,
+    "spk_per_draw": [
+     0.8519903492927551
+    ],
+    "params": 374597154,
+    "rtf": 0.15000556947925356,
+    "first_audio_s": 0.10296000000000004,
+    "peak_mem_mb": 1077.6,
+    "n_capped": 0,
+    "file_mb": 714.5
+   }
+  },
+  "t2_activity_0.5": {
+   "method": "activity",
+   "fraction_target": 0.5,
+   "params": 247979554,
+   "fraction": 0.49592327258432306,
+   "within_target": true,
+   "test_fa": {
+    "cer": 1.429549423681453,
+    "cer_per_draw": [
+     1.429549423681453
+    ],
+    "spk": 0.28960830087463063,
+    "spk_per_draw": [
+     0.28960830087463063
+    ],
+    "params": 247979554,
+    "rtf": 0.13288122406638994,
+    "first_audio_s": 0.10861333333333337,
+    "peak_mem_mb": 767.3,
+    "n_capped": 0,
+    "file_mb": 473.0
+   }
+  },
+  "t2_activity_0.33": {
+   "method": "activity",
+   "fraction_target": 0.33,
+   "params": 160536098,
+   "fraction": 0.3210489969994768,
+   "within_target": true,
+   "test_fa": {
+    "cer": 1.8293398533007335,
+    "cer_per_draw": [
+     1.8293398533007335
+    ],
+    "spk": 0.1788469930489858,
+    "spk_per_draw": [
+     0.1788469930489858
+    ],
+    "params": 160536098,
+    "rtf": 0.11848729326341265,
+    "first_audio_s": 0.08754000000000005,
+    "peak_mem_mb": 533.2,
+    "n_capped": 2,
+    "file_mb": 306.2
+   }
+  },
+  "t2_activity_0.25": {
+   "method": "activity",
+   "fraction_target": 0.25,
+   "params": 118739490,
+   "fraction": 0.2374618210088139,
+   "within_target": true,
+   "test_fa": {
+    "cer": 2.1510303877052044,
+    "cer_per_draw": [
+     2.1510303877052044
+    ],
+    "spk": 0.1700248311460018,
+    "spk_per_draw": [
+     0.1700248311460018
+    ],
+    "params": 118739490,
+    "rtf": 0.121938555902292,
+    "first_audio_s": 0.08418000000000002,
+    "peak_mem_mb": 445.8,
+    "n_capped": 0,
+    "file_mb": 226.5
+   }
+  },
+  "t2_layer_importance_0.75": {
+   "method": "layer_importance",
+   "fraction_target": 0.75,
+   "params": 374844962,
+   "fraction": 0.7496357553203206,
+   "within_target": true,
+   "test_fa": {
+    "cer": 0.09249039469088369,
+    "cer_per_draw": [
+     0.09249039469088369
+    ],
+    "spk": 0.6612957080205282,
+    "spk_per_draw": [
+     0.6612957080205282
+    ],
+    "params": 374844962,
+    "rtf": 0.11703502281072656,
+    "first_audio_s": 0.07735333333333327,
+    "peak_mem_mb": 1060.6,
+    "n_capped": 0,
+    "file_mb": 715.0
+   }
+  },
+  "t2_layer_importance_0.5": {
+   "method": "layer_importance",
+   "fraction_target": 0.5,
+   "params": 248708642,
+   "fraction": 0.49738134322413863,
+   "within_target": true,
+   "test_fa": {
+    "cer": 1.1358016067062522,
+    "cer_per_draw": [
+     1.1358016067062522
+    ],
+    "spk": 0.33365632394949596,
+    "spk_per_draw": [
+     0.33365632394949596
+    ],
+    "params": 248708642,
+    "rtf": 0.10475108827697907,
+    "first_audio_s": 0.07729333333333331,
+    "peak_mem_mb": 748.9,
+    "n_capped": 0,
+    "file_mb": 474.4
+   }
+  },
+  "t2_layer_importance_0.33": {
+   "method": "layer_importance",
+   "fraction_target": 0.33,
+   "params": 162448930,
+   "fraction": 0.3248743845769705,
+   "within_target": true,
+   "test_fa": {
+    "cer": 1.871044359063919,
+    "cer_per_draw": [
+     1.871044359063919
+    ],
+    "spk": 0.13294937039415042,
+    "spk_per_draw": [
+     0.13294937039415042
+    ],
+    "params": 162448930,
+    "rtf": 0.0918844624176999,
+    "first_audio_s": 0.07398000000000002,
+    "peak_mem_mb": 533.0,
+    "n_capped": 13,
+    "file_mb": 309.8
+   }
+  },
+  "t2_layer_importance_0.25": {
+   "method": "layer_importance",
+   "fraction_target": 0.25,
+   "params": 121264674,
+   "fraction": 0.24251182409559086,
+   "within_target": true,
+   "test_fa": {
+    "cer": 2.3753405518686694,
+    "cer_per_draw": [
+     2.3753405518686694
+    ],
+    "spk": 0.13744176199038824,
+    "spk_per_draw": [
+     0.13744176199038824
+    ],
+    "params": 121264674,
+    "rtf": 0.08843052880134221,
+    "first_audio_s": 0.07618000000000007,
+    "peak_mem_mb": 444.5,
+    "n_capped": 0,
+    "file_mb": 231.3
+   }
+  },
+  "t2_palette_trim": {
+   "method": "palette_trim",
+   "fraction_target": null,
+   "params": 461341218,
+   "fraction": 0.9226157677846198,
+   "within_target": true,
+   "test_fa": {
+    "cer": 0.038560950052392594,
+    "cer_per_draw": [
+     0.038560950052392594
+    ],
+    "spk": 0.9075194573402405,
+    "spk_per_draw": [
+     0.9075194573402405
+    ],
+    "params": 461341218,
+    "rtf": 0.14421243635575773,
+    "first_audio_s": 0.0956133333333333,
+    "peak_mem_mb": 1293.4,
+    "n_capped": 0,
+    "file_mb": 879.9
+   }
+  }
+ },
+ "baselines_t1": {
+  "t1_magnitude_0.75": {
+   "method": "magnitude",
+   "fraction_target": 0.75,
+   "params": 374466082,
+   "fraction": 0.7488780500721018,
+   "within_target": true,
+   "test_fa": {
+    "cer": 2.5589940621725464,
+    "cer_per_draw": [
+     2.5589940621725464
+    ],
+    "spk": 0.2155510342121124,
+    "spk_per_draw": [
+     0.2155510342121124
+    ],
+    "params": 374466082,
+    "rtf": 0.1416959112534741,
+    "first_audio_s": 0.08724000000000005,
+    "peak_mem_mb": 1074.8,
+    "n_capped": 0,
+    "file_mb": 714.2
+   },
+   "cs_test": {
+    "spk": 0.20468636959791184,
+    "spk_per_draw": [
+     0.20468636959791184
+    ],
+    "en_rate": 0.0,
+    "en_rate_per_draw": [
+     0.0
+    ],
+    "params": 374466082,
+    "rtf": 0.15375858465213493,
+    "first_audio_s": 0.10369999999999996,
+    "peak_mem_mb": 1074.8,
+    "n_capped": 0,
+    "file_mb": 714.2
+   }
+  },
+  "t1_magnitude_0.5": {
+   "method": "magnitude",
+   "fraction_target": 0.5,
+   "params": 248502818,
+   "fraction": 0.49696972496767383,
+   "within_target": true,
+   "test_fa": {
+    "cer": 3.003283269297939,
+    "cer_per_draw": [
+     3.003283269297939
+    ],
+    "spk": 0.16648905088504157,
+    "spk_per_draw": [
+     0.16648905088504157
+    ],
+    "params": 248502818,
+    "rtf": 0.13056340737271696,
+    "first_audio_s": 0.08961333333333338,
+    "peak_mem_mb": 754.6,
+    "n_capped": 0,
+    "file_mb": 474.0
+   },
+   "cs_test": {
+    "spk": 0.16647550791502,
+    "spk_per_draw": [
+     0.16647550791502
+    ],
+    "en_rate": 0.0,
+    "en_rate_per_draw": [
+     0.0
+    ],
+    "params": 248502818,
+    "rtf": 0.13758,
+    "first_audio_s": 0.10422000000000001,
+    "peak_mem_mb": 754.6,
+    "n_capped": 0,
+    "file_mb": 474.0
+   }
+  },
+  "t1_magnitude_0.33": {
+   "method": "magnitude",
+   "fraction_target": 0.33,
+   "params": 160799266,
+   "fraction": 0.3215752949691855,
+   "within_target": true,
+   "test_fa": {
+    "cer": 3.6792874607055537,
+    "cer_per_draw": [
+     3.6792874607055537
+    ],
+    "spk": 0.15945052077372868,
+    "spk_per_draw": [
+     0.15945052077372868
+    ],
+    "params": 160799266,
+    "rtf": 0.11507202972618158,
+    "first_audio_s": 0.08536,
+    "peak_mem_mb": 540.4,
+    "n_capped": 10,
+    "file_mb": 306.7
+   },
+   "cs_test": {
+    "spk": 0.15278013706207275,
+    "spk_per_draw": [
+     0.15278013706207275
+    ],
+    "en_rate": 0.0,
+    "en_rate_per_draw": [
+     0.0
+    ],
+    "params": 160799266,
+    "rtf": 0.1249818915562914,
+    "first_audio_s": 0.10574000000000003,
+    "peak_mem_mb": 540.4,
+    "n_capped": 4,
+    "file_mb": 306.7
+   }
+  },
+  "t1_magnitude_0.25": {
+   "method": "magnitude",
+   "fraction_target": 0.25,
+   "params": 119392802,
+   "fraction": 0.2387683505989857,
+   "within_target": true,
+   "test_fa": {
+    "cer": 1.6657352427523577,
+    "cer_per_draw": [
+     1.6657352427523577
+    ],
+    "spk": 0.16253886888424554,
+    "spk_per_draw": [
+     0.16253886888424554
+    ],
+    "params": 119392802,
+    "rtf": 0.11520281189398826,
+    "first_audio_s": 0.07941333333333336,
+    "peak_mem_mb": 447.2,
+    "n_capped": 0,
+    "file_mb": 227.7
+   },
+   "cs_test": {
+    "spk": 0.15562230616807937,
+    "spk_per_draw": [
+     0.15562230616807937
+    ],
+    "en_rate": 0.0,
+    "en_rate_per_draw": [
+     0.0
+    ],
+    "params": 119392802,
+    "rtf": 0.13979083665338646,
+    "first_audio_s": 0.09920000000000005,
+    "peak_mem_mb": 447.2,
+    "n_capped": 0,
+    "file_mb": 227.7
+   }
+  },
+  "t1_activity_0.75": {
+   "method": "activity",
+   "fraction_target": 0.75,
+   "params": 374202914,
+   "fraction": 0.7483517521023931,
+   "within_target": true,
+   "test_fa": {
+    "cer": 0.1527768075445337,
+    "cer_per_draw": [
+     0.1527768075445337
+    ],
+    "spk": 0.8648619838555653,
+    "spk_per_draw": [
+     0.8648619838555653
+    ],
+    "params": 374202914,
+    "rtf": 0.14643201857359,
+    "first_audio_s": 0.10252000000000004,
+    "peak_mem_mb": 1076.1,
+    "n_capped": 0,
+    "file_mb": 713.7
+   },
+   "cs_test": {
+    "spk": 0.8374666082859039,
+    "spk_per_draw": [
+     0.8374666082859039
+    ],
+    "en_rate": 0.21153846153846154,
+    "en_rate_per_draw": [
+     0.21153846153846154
+    ],
+    "params": 374202914,
+    "rtf": 0.17046730846369834,
+    "first_audio_s": 0.13470000000000001,
+    "peak_mem_mb": 1076.0,
+    "n_capped": 0,
+    "file_mb": 713.7
+   }
+  },
+  "t1_activity_0.5": {
+   "method": "activity",
+   "fraction_target": 0.5,
+   "params": 248241698,
+   "fraction": 0.49644752270200954,
+   "within_target": true,
+   "test_fa": {
+    "cer": 1.1989521480964023,
+    "cer_per_draw": [
+     1.1989521480964023
+    ],
+    "spk": 0.49216640810171763,
+    "spk_per_draw": [
+     0.49216640810171763
+    ],
+    "params": 248241698,
+    "rtf": 0.13279399267010147,
+    "first_audio_s": 0.09520000000000003,
+    "peak_mem_mb": 768.8,
+    "n_capped": 0,
+    "file_mb": 473.5
+   },
+   "cs_test": {
+    "spk": 0.5330642879009246,
+    "spk_per_draw": [
+     0.5330642879009246
+    ],
+    "en_rate": 0.0,
+    "en_rate_per_draw": [
+     0.0
+    ],
+    "params": 248241698,
+    "rtf": 0.14977059742288165,
+    "first_audio_s": 0.11148,
+    "peak_mem_mb": 768.8,
+    "n_capped": 0,
+    "file_mb": 473.5
+   }
+  },
+  "t1_activity_0.33": {
+   "method": "activity",
+   "fraction_target": 0.33,
+   "params": 160931362,
+   "fraction": 0.32183946788005097,
+   "within_target": true,
+   "test_fa": {
+    "cer": 1.6034928396786587,
+    "cer_per_draw": [
+     1.6034928396786587
+    ],
+    "spk": 0.18264115770657857,
+    "spk_per_draw": [
+     0.18264115770657857
+    ],
+    "params": 160931362,
+    "rtf": 0.11825565980012245,
+    "first_audio_s": 0.08907333333333334,
+    "peak_mem_mb": 532.9,
+    "n_capped": 0,
+    "file_mb": 307.0
+   },
+   "cs_test": {
+    "spk": 0.17562353491783142,
+    "spk_per_draw": [
+     0.17562353491783142
+    ],
+    "en_rate": 0.0,
+    "en_rate_per_draw": [
+     0.0
+    ],
+    "params": 160931362,
+    "rtf": 0.1330206985769728,
+    "first_audio_s": 0.10468,
+    "peak_mem_mb": 532.9,
+    "n_capped": 0,
+    "file_mb": 307.0
+   }
+  },
+  "t1_activity_0.25": {
+   "method": "activity",
+   "fraction_target": 0.25,
+   "params": 118608418,
+   "fraction": 0.23719969594997065,
+   "within_target": true,
+   "test_fa": {
+    "cer": 2.7135871463499823,
+    "cer_per_draw": [
+     2.7135871463499823
+    ],
+    "spk": 0.17056981364885965,
+    "spk_per_draw": [
+     0.17056981364885965
+    ],
+    "params": 118608418,
+    "rtf": 0.11645348837209292,
+    "first_audio_s": 0.08137333333333331,
+    "peak_mem_mb": 445.2,
+    "n_capped": 0,
+    "file_mb": 226.2
+   },
+   "cs_test": {
+    "spk": 0.18308465853333472,
+    "spk_per_draw": [
+     0.18308465853333472
+    ],
+    "en_rate": 0.0,
+    "en_rate_per_draw": [
+     0.0
+    ],
+    "params": 118608418,
+    "rtf": 0.1376514317180616,
+    "first_audio_s": 0.09685999999999999,
+    "peak_mem_mb": 445.2,
+    "n_capped": 0,
+    "file_mb": 226.2
+   }
+  },
+  "t1_layer_importance_0.75": {
+   "method": "layer_importance",
+   "fraction_target": 0.75,
+   "params": 374762018,
+   "fraction": 0.7494698793065213,
+   "within_target": true,
+   "test_fa": {
+    "cer": 0.3455815578064967,
+    "cer_per_draw": [
+     0.3455815578064967
+    ],
+    "spk": 0.7248032931486765,
+    "spk_per_draw": [
+     0.7248032931486765
+    ],
+    "params": 374762018,
+    "rtf": 0.1417651009362779,
+    "first_audio_s": 0.10081333333333334,
+    "peak_mem_mb": 1076.0,
+    "n_capped": 0,
+    "file_mb": 714.8
+   },
+   "cs_test": {
+    "spk": 0.6787268424034119,
+    "spk_per_draw": [
+     0.6787268424034119
+    ],
+    "en_rate": 0.15384615384615385,
+    "en_rate_per_draw": [
+     0.15384615384615385
+    ],
+    "params": 374762018,
+    "rtf": 0.16042059748427676,
+    "first_audio_s": 0.12455999999999999,
+    "peak_mem_mb": 1076.0,
+    "n_capped": 0,
+    "file_mb": 714.8
+   }
+  },
+  "t1_layer_importance_0.5": {
+   "method": "layer_importance",
+   "fraction_target": 0.5,
+   "params": 248701474,
+   "fraction": 0.49736700825998315,
+   "within_target": true,
+   "test_fa": {
+    "cer": 1.8378623821166609,
+    "cer_per_draw": [
+     1.8378623821166609
+    ],
+    "spk": 0.18709846208492914,
+    "spk_per_draw": [
+     0.18709846208492914
+    ],
+    "params": 248701474,
+    "rtf": 0.12270961612468724,
+    "first_audio_s": 0.08982000000000004,
+    "peak_mem_mb": 762.3,
+    "n_capped": 0,
+    "file_mb": 474.4
+   },
+   "cs_test": {
+    "spk": 0.24663097828626632,
+    "spk_per_draw": [
+     0.24663097828626632
+    ],
+    "en_rate": 0.0,
+    "en_rate_per_draw": [
+     0.0
+    ],
+    "params": 248701474,
+    "rtf": 0.13541819852941175,
+    "first_audio_s": 0.10420000000000003,
+    "peak_mem_mb": 762.3,
+    "n_capped": 0,
+    "file_mb": 474.4
+   }
+  },
+  "t1_layer_importance_0.33": {
+   "method": "layer_importance",
+   "fraction_target": 0.33,
+   "params": 161642018,
+   "fraction": 0.32326067718346674,
+   "within_target": true,
+   "test_fa": {
+    "cer": 1.166049598323437,
+    "cer_per_draw": [
+     1.166049598323437
+    ],
+    "spk": 0.15861545473337174,
+    "spk_per_draw": [
+     0.15861545473337174
+    ],
+    "params": 161642018,
+    "rtf": 0.11914945846227078,
+    "first_audio_s": 0.09621333333333337,
+    "peak_mem_mb": 537.2,
+    "n_capped": 0,
+    "file_mb": 308.3
+   },
+   "cs_test": {
+    "spk": 0.16958559185266495,
+    "spk_per_draw": [
+     0.16958559185266495
+    ],
+    "en_rate": 0.0,
+    "en_rate_per_draw": [
+     0.0
+    ],
+    "params": 161642018,
+    "rtf": 0.12495516499282641,
+    "first_audio_s": 0.10395999999999997,
+    "peak_mem_mb": 537.2,
+    "n_capped": 0,
+    "file_mb": 308.3
+   }
+  },
+  "t1_layer_importance_0.25": {
+   "method": "layer_importance",
+   "fraction_target": 0.25,
+   "params": 120333858,
+   "fraction": 0.24065032660739935,
+   "within_target": true,
+   "test_fa": {
+    "cer": 3.1166608452672024,
+    "cer_per_draw": [
+     3.1166608452672024
+    ],
+    "spk": 0.13513656730453175,
+    "spk_per_draw": [
+     0.13513656730453175
+    ],
+    "params": 120333858,
+    "rtf": 0.11254728451769788,
+    "first_audio_s": 0.09002666666666671,
+    "peak_mem_mb": 369.2,
+    "n_capped": 0,
+    "file_mb": 229.5
+   },
+   "cs_test": {
+    "spk": 0.13244811773300172,
+    "spk_per_draw": [
+     0.13244811773300172
+    ],
+    "en_rate": 0.0,
+    "en_rate_per_draw": [
+     0.0
+    ],
+    "params": 120333858,
+    "rtf": 0.10519411262798634,
+    "first_audio_s": 0.07864,
+    "peak_mem_mb": 452.3,
+    "n_capped": 0,
+    "file_mb": 229.5
+   }
+  },
+  "t1_palette_trim": {
+   "method": "palette_trim",
+   "fraction_target": null,
+   "params": 463181346,
+   "fraction": 0.9262957578685365,
+   "within_target": true,
+   "test_fa": {
+    "cer": 0.039119804400977995,
+    "cer_per_draw": [
+     0.039119804400977995
+    ],
+    "spk": 0.9075155568122864,
+    "spk_per_draw": [
+     0.9075155568122864
+    ],
+    "params": 463181346,
+    "rtf": 0.13454623980996605,
+    "first_audio_s": 0.08565333333333332,
+    "peak_mem_mb": 1296.4,
+    "n_capped": 0,
+    "file_mb": 883.4
+   },
+   "cs_test": {
+    "spk": 0.8838475811481475,
+    "spk_per_draw": [
+     0.8838475811481475
+    ],
+    "en_rate": 0.34615384615384615,
+    "en_rate_per_draw": [
+     0.34615384615384615
+    ],
+    "params": 463181346,
+    "rtf": 0.14993897477624088,
+    "first_audio_s": 0.09725999999999997,
+    "peak_mem_mb": 1296.9,
+    "n_capped": 0,
+    "file_mb": 883.4
+   }
+  }
+ }
+}
