@@ -64,7 +64,7 @@ def _fill(text: str, target: int, nums: dict) -> str:
     return text
 
 
-def make_ws(run: str, target: int) -> Path:
+def make_ws(run: str, target: int, prior: bool = True) -> Path:
     if target not in TARGET:
         raise ValueError(f"target must be 1 or 2, not {target!r}")
     ws = WS_ROOT / f"editor_ws_t{target}{run}"
@@ -73,7 +73,8 @@ def make_ws(run: str, target: int) -> Path:
     stats = [STATS / f"{n}.npz" for n in ("practice_fa", *CONTRAST)]
     if target == 1:
         stats.append(STATS / "cs_practice.npz")
-    prior = [WS_ROOT / f"editor_ws_t1{r}" / "NOTES.md" for r in "abc"] if target == 2 else []
+    use_prior = prior and target == 2
+    prior = [WS_ROOT / f"editor_ws_t1{r}" / "NOTES.md" for r in "abc"] if use_prior else []
     for p in [FIXED, LAYOUT, *stats, *prior]:
         if not p.exists():
             raise FileNotFoundError(p)
@@ -93,7 +94,10 @@ def make_ws(run: str, target: int) -> Path:
         for p in prior:
             shutil.copy(p, ws / "prior" / f"{p.parent.name.removeprefix('editor_ws_')}_NOTES.md")
     task = ws / "TASK.md"
-    task.write_text(_fill(task.read_text(encoding="utf-8"), target, nums), encoding="utf-8")
+    text = task.read_text(encoding="utf-8")
+    if not use_prior:
+        text = text.replace("{PRIOR}", "")
+    task.write_text(_fill(text, target, nums), encoding="utf-8")
     CALLS.mkdir(parents=True, exist_ok=True)
     log = CALLS / f"{ws.name}.jsonl"
     log.write_text("", encoding="utf-8")
@@ -112,4 +116,4 @@ def remove_ws(ws: Path) -> None:
 
 if __name__ == "__main__":
     import sys
-    print(make_ws(sys.argv[1], int(sys.argv[2])))
+    print(make_ws(sys.argv[1], int(sys.argv[2]), prior="--no-prior" not in sys.argv))

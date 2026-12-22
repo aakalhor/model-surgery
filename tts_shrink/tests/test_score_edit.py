@@ -99,7 +99,8 @@ def test_over_target_flagged_not_rejected(tmp_path, full, monkeypatch):
     def fake_eval(system, set_name, cuts=None, draws=(0,), keep=False):
         calls.append((system, set_name, cuts))
         return {"cer": 0.02 if system == "full" else 0.025, "spk": 0.9, "params": 7, "per_item": {0: {}},
-                "spk_per_item": {0: {}}, "rtf": 0.4, "first_audio_s": 0.2, "peak_mem_mb": 1.0, "n_capped": 0}
+                "spk_per_item": {0: {}}, "rtf": 0.4, "first_audio_s": 0.2, "peak_mem_mb": 1.0, "n_capped": 0,
+                **({"en_rate": 0.4} if set_name == "cs_test" else {})}
 
     monkeypatch.setattr(ev, "evaluate", fake_eval)
     monkeypatch.setattr(score_edit, "ART", tmp_path / "art")
@@ -110,4 +111,11 @@ def test_over_target_flagged_not_rejected(tmp_path, full, monkeypatch):
     assert f["cer"] == 0.025 and f["pass_cer"] is True and f["passes"] is False
     assert ("edit_" + ws.name, "test_fa", ("shrink", ws / "shrink.py", 0.5)) in calls
     again = score_edit.score(ws, fractions=[0.5], full=full)
-    assert again == r and len([c for c in calls if c[0] != "full"]) == 1  # cached by the edit hash
+    assert again == r and len([c for c in calls if c[0] != "full"]) == 2  # test_fa + cs_test once each, then cached by the edit hash
+
+
+def test_sets_report_english_for_every_target():
+    from tts_shrink import score_edit as S
+    assert S.score_sets(1) == ["test_fa", "cs_test"]
+    assert S.score_sets(2) == ["test_fa", "cs_test"]
+    assert "pass_en" not in S._passes({"cer": 0.03, "spk": 0.9, "en_rate": 0.1}, {"cer": 0.03, "spk": 0.9, "en_rate": 0.4}, 2)

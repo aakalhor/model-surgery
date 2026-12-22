@@ -35,6 +35,11 @@ MIN_EN = 0.60
 BAR = {"cer": 0.01, "spk": 0.05, "en": 0.10}
 
 
+def score_sets(target: int) -> list:
+    """Every run is scored on the Farsi test sentences and, report-only for pure Farsi, the English-in-Farsi ones."""
+    return ["test_fa", "cs_test"]
+
+
 class Nondeterministic(RuntimeError):
     pass
 
@@ -243,11 +248,10 @@ def score(ws: Path, fractions=None, draws=(0,), full=None) -> dict:
                                                                      DATA / "fixed_layout.json")
     n0 = load.count_params(state)
     stats = _harness_stats()
-    sets = ["test_fa"] + (["cs_test"] if target == 1 else [])
+    sets = score_sets(target)
     full_r = {s: ev.evaluate("full", s, None, draws) for s in sets}
     full_num = {"cer": full_r["test_fa"]["cer"], "spk": full_r["test_fa"]["spk"]}
-    if target == 1:
-        full_num["en_rate"] = full_r["cs_test"]["en_rate"]
+    full_num["en_rate"] = full_r["cs_test"]["en_rate"]
     out["full"] = full_num
     for f in fractions:
         key = str(f)
@@ -264,7 +268,7 @@ def score(ws: Path, fractions=None, draws=(0,), full=None) -> dict:
                "cer": r["cer"], "spk": r["spk"], "per_item": r["per_item"], "spk_per_item": r["spk_per_item"],
                "rtf": r["rtf"], "first_audio_s": r["first_audio_s"], "peak_mem_mb": r["peak_mem_mb"],
                "n_capped": r["n_capped"], "audit": a}
-        if target == 1:
+        if "cs_test" in sets:
             cs = ev.evaluate(f"edit_{ws.name}", "cs_test", cuts, draws)
             rec.update(en_rate=cs["en_rate"], en_per_item=cs["per_item"], spk_cs=cs["spk"])
         rec.update(_passes(rec, full_num, target))

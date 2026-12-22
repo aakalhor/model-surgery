@@ -107,3 +107,12 @@ def test_fixed_state_roundtrip(tmp_path):
     load.save_fixed_state(st, cfg, tmp_path / "s.safetensors", tmp_path / "l.json")
     s2, c2 = load.load_fixed_state(tmp_path / "s.safetensors", tmp_path / "l.json")
     assert c2 == cfg and all(torch.equal(st[k], s2[k]) for k in st)
+
+
+def test_t2_without_prior(env):
+    M, _ = env
+    ws = M.make_ws("a", 2, prior=False)
+    assert not (ws / "prior").exists()
+    t = (ws / "TASK.md").read_text(encoding="utf-8")
+    assert "prior/" not in t and "pure Farsi" in t
+    assert "{" not in re.sub(r"```.*?```", "", t, flags=re.S)
