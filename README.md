@@ -96,9 +96,9 @@ Each run's notes, measurements and code: `whisper_shrink/editor_ws_a`, `_b`, `_c
 
 The same question for a model that **speaks**: can a frontier model cut a multilingual text-to-speech model down to one language and one voice, by removing parts only?
 
-- **Model:** [VoXtream3](https://huggingface.co/herimor/voxtream3), a streaming multilingual text-to-speech model. We locked it to one female Persian prompt voice, which already drops the voice-cloning parts. That leaves **500,036,130 weights** (954 MB). Locking the voice isn't counted as Fable's work.
+- **Model:** [VoXtream3](https://huggingface.co/herimor/voxtream3), a streaming multilingual text-to-speech model. We locked it to one female Persian prompt voice, which already drops the voice-cloning parts. That leaves **500,036,130 weights** (954 MB at 16-bit). Locking the voice isn't counted as Fable's work.
 - **Test:** 150 Persian sentences from FLEURS test, which no editor saw. The model reads each one; a Persian recognizer transcribes the audio, and a voice encoder compares it with the prompt voice. The full model gets **3.8% character error and 0.91 voice similarity**. A cut model **passes** at ≤ 4.8% error and ≥ 0.86 similarity.
-- **Editor:** Claude Fable 5.2, three independent runs (a, b, c) with identical instructions and no notes from each other or from the Whisper study. Each got the weights, activity statistics from 40 Persian practice sentences plus English, Turkish and Hindi text, and **60 tries** to hear a cut model read the practice sentences. No recorded speech at all: every sound in the study was made by the model itself.
+- **Editor:** Claude Fable 5.2, three independent runs (a, b, c) with identical instructions. They saw no notes from each other, only four general lessons the Whisper editors had left (give spread statistics, average over speech only, measure each part separately, plan for repair). Each got the weights, activity statistics from 40 Persian practice sentences plus English, Turkish and Hindi text, and **60 tries** to hear a cut model read the practice sentences. No recorded speech beyond the one prompt clip that sets the voice: every other sound in the study was made by the model itself.
 - **Allowed:** removing units, attention heads, layers and palette components, plus the same fixed bias formula as in the Whisper study. **Not allowed:** any training or fitting. Every cut model was audited tensor by tensor and rebuilt to prove it's deterministic.
 
 ![Farsi error against model size](tts_shrink/artifacts/curve_t2.png)
@@ -108,7 +108,7 @@ The same question for a model that **speaks**: can a frontier model cut a multil
 | ~75% | **4.09%, 0.92** ✅ | **4.33%, 0.91** ✅ | **4.22%, 0.92** ✅ | 9.2%, 0.66 (layer dropping) ❌ |
 | 71% | | | **4.39%, 0.91** ✅ | 12.0%, 0.65 (layer dropping) ❌ |
 | 65% | 4.92%, 0.91 (misses by 0.1) | | | 48.5% (activity), broken |
-| ~50% | 7.53%, 0.87 | 10.70%, 0.84 | 9.17%, 0.82 | 143% and up, broken |
+| ~50% | 7.53%, 0.87 | 10.70%, 0.84 | 9.17%, 0.82 | 114% and up, broken |
 | ~33% and ~25% | broken | broken | broken | broken |
 
 Each cell is character error, then voice similarity, on the 150 test sentences. Run a added 65% and run c added 70% (71% after rounding) on their own. Trimming only the palette components Farsi never uses passes at 92% (3.86%, 0.91).
@@ -116,18 +116,18 @@ Each cell is character error, then voice similarity, on the 150 test sentences. 
 ![Voice similarity against model size](tts_shrink/artifacts/spk_t2.png)
 
 **What this shows:**
-1. **Removal alone keeps full quality at three quarters of the size, in every run.** All three runs pass at 75%, and run c passes at 71% (355M weights, about 680 MB). The 75% models are measurably but slightly worse than the full model: +0.3 to +0.6 points (95% CIs from +0.0 to +0.9), inside the bar.
-2. **Standard pruning breaks much earlier, and Fable's cuts keep the voice.** At 75% every Fable run beats the best standard method by 4 to 6 points (95% CIs all below −4.0), and keeps the voice at 0.91 where the standard methods drop to 0.66–0.85. At 70% the best standard method has nearly three times run c's error. Amirali listened to both and judged Fable's models better by ear.
+1. **Removal alone keeps full quality at three quarters of the size, in every run.** All three runs pass at 75%, and run c passes at 71% (355M weights, about 680 MB at 16-bit). The 75% models are measurably but slightly worse than the full model: +0.3 to +0.5 points (95% CIs from +0.0 to +0.9), inside the bar. Run c's 71% pass is thinner: +0.6 points, with a 95% CI of +0.1 to +1.1 that reaches past the bar, from one run.
+2. **Standard pruning breaks much earlier, and Fable's cuts keep the voice.** At 75% every Fable run beats the best standard method by 4 to 6 points (95% CIs all below −4.0), and keeps the voice at 0.91 where the standard methods drop to 0.22–0.85. At 70% the best standard method has nearly three times run c's error. Amirali listened to 5 test sentences from each (not blind) and judged Fable's models better by ear.
 3. **The wall is around 65–70% without repair.** Every run fails at 50%, though the speech is still understandable (7.5–10.7%), while every standard method babbles there. At 33% every model babbles.
 
 **What Fable found inside VoXtream3 (all three runs, independently, unless marked):**
-- **The sound palette is almost unused.** Its mixture projection can go from 1,024 components to 8–128 for free. That's about 75–85 million weights, 15–17% of the model, and the weights themselves give no sign of it: it only showed up by listening.
+- **The sound palette is almost unused.** In single-part tests on practice sentences, its mixture projection went from 1,024 components to 8–128 for free, about 75–85 million weights (15–17% of the model). The passing 75% models kept 128–253 components. The weights themselves give no sign of it: it only showed up by listening.
 - **The parts have separate jobs.** The phoneme reader (`phone_former`) decides *what* is said: cutting it ruins the words and keeps the voice. The detail model (`dep_former`) and the palette's trunk carry *her voice*: cutting them keeps the words and changes the voice. The main time model (`temp_former`) carries both, and is where the size limit is. Its late layers are about three times as sensitive as its early ones.
 - **There's no Farsi-only part to keep.** Outside the phoneme reader, the units that matter for Farsi are the same ones that matter for English, Turkish and Hindi (rankings overlap 90–99%, against 57–78% in the phoneme reader; run c). So the savings come from general spare capacity, not from dropping other languages.
 - **Whole layers and attention heads aren't levers.** Dropping any layer of the main parts or halving attention heads wrecked the speech. Only two layers of the sound decoder's transformer were free.
 - **Damage compounds.** Cuts that are free one at a time collapse the model together, so single-part tests don't predict combinations.
 - **Why 33% can't work by removal (run b):** with every removable unit gone, attention and fixed tables still make up 22% of the model. A 33% model keeps only about a fifth of the working units; the smallest model that still spoke kept about half.
-- **Statistics alone mislead (run a).** Its first plan, built from activity statistics only, scored 52% error at 50% size. After measuring each part, the same size scored 5.1%.
+- **Statistics alone mislead (run a).** Its first plan, built from activity statistics only, scored 52% error at 50% size on the practice sentences. After measuring each part, the same size scored 5.1% on practice (7.5% on test).
 
 **For the next study** (cut and repair), the runs agree on the repair order: the late layers of the time model first, then the voice parts, then the phoneme reader's layers 4–5. The palette and the sound decoder don't need it.
 
@@ -287,6 +287,8 @@ Three speech runs with identical inputs scored 10.6%, 13.6% and 16.0%. The headl
   - VoXtream3's weights are CC-BY-NC 4.0, so the cut models are research results and can't ship in a product. The prompt voice is from VoXtream3's prompt set (CC BY).
   - Voice similarity uses ReDimNet2, which is VoXtream3's own voice encoder, so it isn't independent; Amirali's listening backs it up.
   - One draw per sentence: the full model scored against itself with three seed sets differs by at most 0.23 points, under half the bar, so the study uses one.
+  - The baselines aren't matched exactly. They're cut to at most each size, while editors may go up to 1% over, so Fable's models are slightly larger (75.4–75.9% against 74.9–75.0%; 71.0% against about 70%). And the baselines don't get the bias formula every Fable run used. The gaps (4.1–4.4% against 9.2–12%) are far larger than either difference could explain, but a fairer control (activity pruning plus the bias formula, as in the Whisper study) wasn't run.
+  - One measure call in run a was cut off after its score was saved, so it wasn't logged: run a really used 57 of its 60 tries. The tool now logs every call before it runs.
   - The 65% and 71% sizes come from one run each. The cut models aren't faster: runs a and b generate at the same speed as the full model, and run c's speed was measured while the machine was short of memory.
   - The English-words-inside-Farsi target was dropped: even the full model only got 42% of the English words recognized, so that test couldn't separate good from bad. The rate is still reported for every run in `tts_shrink/artifacts/`.
 - **Shrinking, isolation:** editors were isolated by instruction, a measurement budget enforced by our tool, and an audit afterwards (static scan, determinism check, and a tensor-by-tensor comparison against the original). A later review found holes in the first version of that audit (it trusted the workspace's copy of the statistics and didn't scan helper scripts for harness access). We closed them and re-audited all three runs: all pass.
