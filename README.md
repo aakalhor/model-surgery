@@ -21,6 +21,8 @@ We took two small open networks that only knew English and asked Claude Fable 5.
 
 And in the other direction, **shrinking**: Fable cut OpenAI's multilingual Whisper large-v3 (1.54 billion weights) down to a Farsi-only recognizer by removing parts, with no retraining. **All three runs stay within 1 point of the full model's Farsi error at 75% of the weights, and one run does at 66%** (6.6% vs 6.1% character error). At 50% the cut models still work (10.5–12.7%), while standard training-free pruning breaks completely, even when it gets the same vocabulary cut and bias formula Fable had. [Details below](#shrinking-whisper-to-farsi-december-20-2026).
 
+The same for a model that speaks: Fable cut the multilingual text-to-speech model VoXtream3 down to one Persian voice. **All three runs keep full quality at 75% of the weights, and one run does at 71%** (4.4% vs 3.8% character error, same voice). Every standard pruning method fails at 75%. No recorded speech was used. [Details below](#shrinking-a-speech-generator-to-one-farsi-voice-december-24-2026).
+
 There were no gradient steps, no optimizer and no fitting. Every edit is a short, readable Python program (`edit.py`) that a person can audit line by line.
 
 One sentence from the speech experiment, as heard by a Persian speech recognizer. The sentence was written by a native speaker after the results were in, and isn't part of the test set:
@@ -89,6 +91,49 @@ Full model 6.07%. OpenAI's **large-v3-turbo** (52%) gets 6.26%, but OpenAI **ret
 **For the next study** (shrinking a speech *generator* to one language), the runs' own advice: give the editor variance statistics, not just averages, and average over speech frames only (all three noticed that our encoder averages included silence padding). Measure each half of the network separately, since the fragile and redundant halves may swap in a generator. And plan for some repair to get below half size.
 
 Each run's notes, measurements and code: `whisper_shrink/editor_ws_a`, `_b`, `_c` (`NOTES.md`, `shrink.py`, `cuts.json`).
+
+## Shrinking a speech generator to one Farsi voice (December 24, 2026)
+
+The same question for a model that **speaks**: can a frontier model cut a multilingual text-to-speech model down to one language and one voice, by removing parts only?
+
+- **Model:** [VoXtream3](https://huggingface.co/herimor/voxtream3), a streaming multilingual text-to-speech model. We locked it to one female Persian prompt voice, which already drops the voice-cloning parts. That leaves **500,036,130 weights** (954 MB). Locking the voice isn't counted as Fable's work.
+- **Test:** 150 Persian sentences from FLEURS test, which no editor saw. The model reads each one; a Persian recognizer transcribes the audio, and a voice encoder compares it with the prompt voice. The full model gets **3.8% character error and 0.91 voice similarity**. A cut model **passes** at ≤ 4.8% error and ≥ 0.86 similarity.
+- **Editor:** Claude Fable 5.2, three independent runs (a, b, c) with identical instructions and no notes from each other or from the Whisper study. Each got the weights, activity statistics from 40 Persian practice sentences plus English, Turkish and Hindi text, and **60 tries** to hear a cut model read the practice sentences. No recorded speech at all: every sound in the study was made by the model itself.
+- **Allowed:** removing units, attention heads, layers and palette components, plus the same fixed bias formula as in the Whisper study. **Not allowed:** any training or fitting. Every cut model was audited tensor by tensor and rebuilt to prove it's deterministic.
+
+![Farsi error against model size](tts_shrink/artifacts/curve_t2.png)
+
+| Size kept | Run a | Run b | Run c | Best standard method at that size |
+|---|---|---|---|---|
+| ~75% | **4.09%, 0.92** ✅ | **4.33%, 0.91** ✅ | **4.22%, 0.92** ✅ | 9.2%, 0.66 (layer dropping) ❌ |
+| 71% | | | **4.39%, 0.91** ✅ | 12.0%, 0.65 (layer dropping) ❌ |
+| 65% | 4.92%, 0.91 (misses by 0.1) | | | 48.5% (activity), broken |
+| ~50% | 7.53%, 0.87 | 10.70%, 0.84 | 9.17%, 0.82 | 143% and up, broken |
+| ~33% and ~25% | broken | broken | broken | broken |
+
+Each cell is character error, then voice similarity, on the 150 test sentences. Run a added 65% and run c added 70% (71% after rounding) on their own. Trimming only the palette components Farsi never uses passes at 92% (3.86%, 0.91).
+
+![Voice similarity against model size](tts_shrink/artifacts/spk_t2.png)
+
+**What this shows:**
+1. **Removal alone keeps full quality at three quarters of the size, in every run.** All three runs pass at 75%, and run c passes at 71% (355M weights, about 680 MB). The 75% models are measurably but slightly worse than the full model: +0.3 to +0.6 points (95% CIs from +0.0 to +0.9), inside the bar.
+2. **Standard pruning breaks much earlier, and Fable's cuts keep the voice.** At 75% every Fable run beats the best standard method by 4 to 6 points (95% CIs all below −4.0), and keeps the voice at 0.91 where the standard methods drop to 0.66–0.85. At 70% the best standard method has nearly three times run c's error. Amirali listened to both and judged Fable's models better by ear.
+3. **The wall is around 65–70% without repair.** Every run fails at 50%, though the speech is still understandable (7.5–10.7%), while every standard method babbles there. At 33% every model babbles.
+
+**What Fable found inside VoXtream3 (all three runs, independently, unless marked):**
+- **The sound palette is almost unused.** Its mixture projection can go from 1,024 components to 8–128 for free. That's about 75–85 million weights, 15–17% of the model, and the weights themselves give no sign of it: it only showed up by listening.
+- **The parts have separate jobs.** The phoneme reader (`phone_former`) decides *what* is said: cutting it ruins the words and keeps the voice. The detail model (`dep_former`) and the palette's trunk carry *her voice*: cutting them keeps the words and changes the voice. The main time model (`temp_former`) carries both, and is where the size limit is. Its late layers are about three times as sensitive as its early ones.
+- **There's no Farsi-only part to keep.** Outside the phoneme reader, the units that matter for Farsi are the same ones that matter for English, Turkish and Hindi (rankings overlap 90–99%, against 57–78% in the phoneme reader; run c). So the savings come from general spare capacity, not from dropping other languages.
+- **Whole layers and attention heads aren't levers.** Dropping any layer of the main parts or halving attention heads wrecked the speech. Only two layers of the sound decoder's transformer were free.
+- **Damage compounds.** Cuts that are free one at a time collapse the model together, so single-part tests don't predict combinations.
+- **Why 33% can't work by removal (run b):** with every removable unit gone, attention and fixed tables still make up 22% of the model. A 33% model keeps only about a fifth of the working units; the smallest model that still spoke kept about half.
+- **Statistics alone mislead (run a).** Its first plan, built from activity statistics only, scored 52% error at 50% size. After measuring each part, the same size scored 5.1%.
+
+**For the next study** (cut and repair), the runs agree on the repair order: the late layers of the time model first, then the voice parts, then the phoneme reader's layers 4–5. The palette and the sound decoder don't need it.
+
+**Listen:** [the listening page](https://aakalhor.github.io/model-surgery/listen-shrink/) plays 5 test sentences from the full model, each Fable run's 75% model, run c's 71%, run a's 65% and 50%, and the two best standard methods at 75%.
+
+Each run's notes, measurements and code: `tts_shrink/editor_ws_t2a`, `_t2b`, `_t2c` (`NOTES.md`, `shrink.py`, `cuts.json`).
 
 ## Why this matters
 
@@ -238,6 +283,12 @@ Three speech runs with identical inputs scored 10.6%, 13.6% and 16.0%. The headl
 - One speech run checked a test-pair word (قند) with its own recognizer budget.
 - **Shrinking:** one test set (FLEURS read speech); a second domain (Common Voice) wasn't available here. The size is measured in weights, not speed. The 66% and 61% sizes come from one run only.
 - **Shrinking, the padding issue:** the encoder averages behind the bias formula (`mean_act`) were taken over the whole 30-second window, so about half of each average is silence padding, while the other statistics used speech frames only. The editors' instructions didn't say so; all three runs found it themselves and could work around it when ranking, but the audit fixed the bias values to this padded average. How much better the cut models would be with speech-only averages is untested. The instructions for future runs now state it.
+- **Shrinking the speech generator:**
+  - VoXtream3's weights are CC-BY-NC 4.0, so the cut models are research results and can't ship in a product. The prompt voice is from VoXtream3's prompt set (CC BY).
+  - Voice similarity uses ReDimNet2, which is VoXtream3's own voice encoder, so it isn't independent; Amirali's listening backs it up.
+  - One draw per sentence: the full model scored against itself with three seed sets differs by at most 0.23 points, under half the bar, so the study uses one.
+  - The 65% and 71% sizes come from one run each. The cut models aren't faster: runs a and b generate at the same speed as the full model, and run c's speed was measured while the machine was short of memory.
+  - The English-words-inside-Farsi target was dropped: even the full model only got 42% of the English words recognized, so that test couldn't separate good from bad. The rate is still reported for every run in `tts_shrink/artifacts/`.
 - **Shrinking, isolation:** editors were isolated by instruction, a measurement budget enforced by our tool, and an audit afterwards (static scan, determinism check, and a tensor-by-tensor comparison against the original). A later review found holes in the first version of that audit (it trusted the workspace's copy of the statistics and didn't scan helper scripts for harness access). We closed them and re-audited all three runs: all pass.
 
 Every decision taken while building the speech experiment, with what it costs if wrong, is in `docs/superpowers/plans/2026-12-18-persian-tts-stage0-1.ledger.md`; for shrinking, `docs/superpowers/plans/2026-12-20-whisper-farsi-shrink.ledger.md` (with the plan and design beside it).
@@ -263,7 +314,18 @@ python -m tts.run_stage0 stage1           # summary with confidence intervals
 python -m pytest tts/tests                # 87 tests
 ```
 
-Shrinking (from the repository root; CUDA GPU with 8 GB):
+Shrinking the speech generator (from the repository root; VoXtream3 runs in its own environment `data/raw/venv_vox`, built by `tts_shrink/bakeoff/vox_setup.py`):
+
+```bash
+python -m tts_shrink.run floor               # noise floor: the full model against itself
+python -m tts_shrink.run full                # the full model's score
+python -m tts_shrink.run baselines 2         # magnitude, activity, layer dropping, palette trim
+python -m tts_shrink.score_edit tts_shrink/editor_ws_t2c   # score a Fable run
+python -m tts_shrink.summary                 # summary.json and the two charts
+python -m pytest tts_shrink/tests
+```
+
+Shrinking Whisper (from the repository root; CUDA GPU with 8 GB):
 
 ```bash
 python -m whisper_shrink.run fetch        # Whisper large-v3 and FLEURS at pinned revisions
@@ -292,6 +354,7 @@ python -m pytest whisper_shrink/tests
   - each Fable run's workspace (`editor_ws_s1_a`, `_b`, `_c`, each with `edit.py` and `NOTES.md`);
   - tests.
 - `whisper_shrink/`: the shrinking experiment: loading and cutting Whisper, decoding, scoring, baselines, the editor's tools, each Fable run's workspace (`editor_ws_a`, `_b`, `_c`), results in `artifacts/`, tests.
+- `tts_shrink/`: the speech-generator shrink: the fixed-voice VoXtream3, cutting, scoring, baselines, the voice bake-off, the editor's tools, each Fable run's workspace (`editor_ws_t2a`, `_t2b`, `_t2c`), results in `artifacts/`, tests.
 - `docs/superpowers/specs/`, `docs/superpowers/plans/`: the designs, build plans and decision ledgers.
 
 ## Data
@@ -305,7 +368,7 @@ python -m pytest whisper_shrink/tests
 | [ManaTTS](https://huggingface.co/datasets/MahtaFetrat/Mana-TTS) | Persian speech: 31 s for the editor, 100 test sentences | CC0 |
 | [FLEURS](https://huggingface.co/datasets/google/fleurs) | Persian test (871 clips) and practice (100 dev clips); 5 other languages for contrast | CC BY 4.0 |
 
-Datasets are not stored in this repository. Models used: Kokoro-82M v0.19 (Apache-2.0), Homo-GE2PE Persian text-to-sound (MIT), and Persian speech recognizers jonatasgrosman/wav2vec2-large-xlsr-53-persian and BuzzASR/persian; for shrinking, OpenAI Whisper large-v3, medium, small, base and large-v3-turbo (MIT).
+Datasets are not stored in this repository. Models used: Kokoro-82M v0.19 (Apache-2.0), Homo-GE2PE Persian text-to-sound (MIT), and Persian speech recognizers jonatasgrosman/wav2vec2-large-xlsr-53-persian and BuzzASR/persian; for shrinking, OpenAI Whisper large-v3, medium, small, base and large-v3-turbo (MIT); for shrinking the speech generator, VoXtream3 with its Mimi codec and ReDimNet2 voice encoder (VoXtream3 weights CC-BY-NC 4.0; see each model card), using FLEURS Persian sentence text only (150 test, 40 practice).
 
 ## Related work
 

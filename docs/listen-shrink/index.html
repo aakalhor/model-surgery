@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoXtream3 Farsi shrink: after Fable</title>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1d1d1b;--mute:#6b6a64;--line:#e4e2da;--ok:#1f7a4d;--bad:#b3261e;--warn:#9a6700;--bar:#3b5bdb;--barbg:#e8ebf7}
+@media (prefers-color-scheme:dark){:root{--bg:#161614;--card:#201f1c;--ink:#eeece6;--mute:#a19f97;--line:#34332e;--ok:#5cc28f;--bad:#f2766d;--warn:#e0b04a;--bar:#8ea2ff;--barbg:#2a2e45}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1060px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:34px 0 10px}
+.sub{color:var(--mute);margin:0 0 18px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:14px 0;color:var(--mute)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);font-weight:600}
+tr:last-child td{border-bottom:0}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:10px;background:var(--barbg);border-radius:5px;min-width:120px;position:relative}
+.bar>span{position:absolute;left:0;top:0;bottom:0;background:var(--bar);border-radius:5px}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid currentColor}
+.pass{color:var(--ok)}.fail{color:var(--bad)}.ref{color:var(--mute)}
+.sent{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+.fa{direction:rtl;font-size:19px;line-height:1.8;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px}
+.clip{border:1px solid var(--line);border-radius:10px;padding:10px}
+.clip h3{font-size:13px;margin:0 0 6px;display:flex;justify-content:space-between;gap:8px}
+.clip h3 small{color:var(--mute);font-weight:500}
+audio{width:100%;height:34px}
+.hyp{direction:rtl;font-size:14px;color:var(--mute);margin-top:6px;display:none}
+.showhyp .hyp{display:block}
+button{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--bar);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>Shrinking VoXtream3 to Farsi: what Fable's surgery sounds like</h1>
+<p class="sub">Three independent Fable 5.2 runs each decided, by reading and testing the model, which parts to remove. No training and no recorded speech were used. Every model below uses the same fixed female voice and the same random seed per sentence, so differences come from the cuts.</p>
+
+<h2>How small each model is</h2>
+<div class="note">Sizes are counted against the fixed-voice model (500M weights). Locking one voice already removed 74M of VoXtream3's original 574M. <b>Pass</b> means Farsi error at most 4.8% and voice similarity at least 0.858 on all 150 test sentences.</div>
+<table id="sizes"><thead><tr><th>Model</th><th>Size</th><th></th><th class="num">Weights</th><th class="num">File</th><th class="num">Farsi error (150)</th><th class="num">Voice match</th><th></th></tr></thead><tbody></tbody></table>
+<p class="sub" style="margin-top:10px">All three Fable runs pass at 75%, and run c also passes at 71%. At 70% the best standard method gets 12.0% error. The 5 sentences below are a small sample, so their error rates bounce around more than the 150-sentence numbers.</p>
+
+<h2>Listen: 5 test sentences (Fable never saw any test sentence)</h2>
+<p><button id="t" aria-pressed="false">Show what the recognizer heard</button></p>
+<div id="sents"></div>
+</main>
+<script>
+fetch("data.json").then(r=>r.json()).then(d=>{
+  const tb=document.querySelector("#sizes tbody");
+  const verdict=s=>s.key==="full"?'<span class="badge ref">reference</span>':(s.cer150==null?'<span class="badge ref">scoring</span>':(s.cer150<=4.8&&s.spk150>=0.858?'<span class="badge pass">passes</span>':'<span class="badge fail">fails</span>'));
+  for(const s of d.systems){
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td><b>${s.label}</b><br><small style="color:var(--mute)">${s.method}</small></td>
+      <td class="num">${s.pct}%</td><td><div class="bar" title="${s.pct}% of the fixed-voice model"><span style="width:${s.pct}%"></span></div></td>
+      <td class="num">${(s.params/1e6).toFixed(0)}M</td><td class="num">${s.mb} MB</td>
+      <td class="num">${s.cer150==null?"pending":(s.cer150>100?s.cer150+"% (babbles)":s.cer150+"%")}</td><td class="num">${s.spk150==null?"pending":s.spk150.toFixed(2)}</td><td>${verdict(s)}</td>`;
+    tb.appendChild(tr);
+  }
+  const box=document.getElementById("sents"), name={}; d.systems.forEach(s=>name[s.key]=s);
+  d.sentences.forEach((x,n)=>{
+    const div=document.createElement("div"); div.className="sent";
+    let h=`<p class="fa">${n+1}. ${x.text}</p><div class="grid">`;
+    for(const s of d.systems){const c=x.clips[s.key];
+      h+=`<div class="clip"><h3><span>${s.label} · ${s.pct}%</span><small>error ${c.cer>100?">100":c.cer}%</small></h3>
+      <audio controls preload="none" src="${c.src}"></audio><div class="hyp">${c.hyp||"(nothing recognized)"}</div></div>`;}
+    div.innerHTML=h+"</div>"; box.appendChild(div);
+  });
+  const t=document.getElementById("t");
+  t.onclick=()=>{const on=document.body.classList.toggle("showhyp");t.setAttribute("aria-pressed",on);t.textContent=on?"Hide what the recognizer heard":"Show what the recognizer heard";};
+});
+</script>
+</body>
+</html>

@@ -15,7 +15,7 @@ SYSTEMS = [
     ("fable_c_0.75", "Fable run c", "surgery, no training", 4.22, 0.916),
     ("base_t2_layer_importance_0.75", "Best standard method", "layer dropping, 60 tries", 9.2, 0.661),
     ("base_t2_activity_0.75", "Standard method", "activity pruning", 12.7, 0.852),
-    ("fable_c_0.70", "Fable run c", "surgery, no training", None, None),
+    ("fable_c_0.70", "Fable run c", "surgery, no training", 4.39, 0.911),
     ("fable_a_0.65", "Fable run a", "surgery, no training", 4.92, 0.907),
     ("fable_a_0.5", "Fable run a", "surgery, no training", 7.53, 0.866),
 ]

@@ -69,3 +69,8 @@ tts_shrink/bakeoff/files*.json
 tts_shrink/bakeoff/sentences.json
 tts_shrink/editor_ws_*/runs/*.json
 tts_shrink/editor_ws_*/exp/*.json
+# editors' probe cut files at the top of a workspace (rebuilt by their scripts); deliverables stay tracked
+tts_shrink/editor_ws_*/*.json
+!tts_shrink/editor_ws_*/cuts.json
+!tts_shrink/editor_ws_*/cuts_v1_stats_only.json
+!tts_shrink/editor_ws_*/final_report.json
