@@ -54,6 +54,7 @@ def test_evaluate_cached(tmp_path, monkeypatch):
     monkeypatch.setattr(E, "_sents", lambda name: sents)
     monkeypatch.setattr(E, "SCORES", tmp_path / "scores")
     monkeypatch.setattr(E, "CLIPS", tmp_path / "clips")
+    monkeypatch.setattr(E, "_cap_file", lambda *a, **k: None)  # caching only; caps are tested in test_run
     monkeypatch.setattr(score, "farsi_cer", lambda d, s: {"cer": 0.5, "per_item": {x["id"]: 0.5 for x in s}, "hyp": {x["id"]: "" for x in s}})
     r1 = E.evaluate("sys", "practice_fa", None, [0])
     n = len(calls)
