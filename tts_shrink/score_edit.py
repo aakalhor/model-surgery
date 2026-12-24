@@ -30,7 +30,8 @@ FORBIDDEN = re.compile(r"torch\.optim|backward\(|\.grad\b|lstsq|pinv|(?<![\w.])s
 FITTING = re.compile(r"torch\.optim|backward\(|lstsq|pinv|linalg\.solve|LinearRegression|Ridge|scipy\.optimize")
 HARNESS = re.compile(r"tts_shrink\.(eval|score|spk|sentences|vox|measure_cli|score_edit|run|make_ws|baselines|bakeoff)\b"
                      r"|from tts_shrink import|soundfile|librosa|torchaudio|voice\.pt|code_switch"
-                     r"|data[\\/](tts_shrink|raw|whisper_shrink)")
+                     r"|data[\\/](tts_shrink|raw|whisper_shrink)"
+                     r"|(?<![\w])out[\\/]|artifacts|\.\.[\\/]")
 MIN_EN = 0.60
 BAR = {"cer": 0.01, "spk": 0.05, "en": 0.10}
 
@@ -45,7 +46,23 @@ class Nondeterministic(RuntimeError):
 
 
 def _harness(ws: Path) -> dict:
-    return json.loads((Path(ws) / "tools" / "_harness.json").read_text(encoding="utf-8"))
+    """Budget and call log from the harness side; the workspace copy is only compared against them."""
+    from tts_shrink import make_ws
+    h = json.loads((Path(ws) / "tools" / "_harness.json").read_text(encoding="utf-8"))
+    h["file_budget"], h["file_call_log"] = h.get("budget"), h.get("call_log")
+    h.update(budget=make_ws.BUDGET, call_log=str(make_ws.CALLS / f"{Path(ws).name}.jsonl"))
+    return h
+
+
+def _local_imports(src: str, ws: Path) -> list[Path]:
+    """Workspace modules (outside tools/) that a script imports."""
+    names = re.findall(r"^\s*(?:from\s+([\w.]+)\s+import|import\s+([\w.]+))", src, re.M)
+    out = []
+    for a, b in names:
+        p = ws / f"{(a or b).split('.')[0]}.py"
+        if p.exists() and p.name != "shrink.py":
+            out.append(p)
+    return out
 
 
 def audit_static(ws: Path) -> dict:
@@ -53,12 +70,14 @@ def audit_static(ws: Path) -> dict:
     byte-identical to the template, measure calls within budget."""
     ws = Path(ws)
     problems = []
-    for line_no, line in enumerate((ws / "shrink.py").read_text(encoding="utf-8").splitlines(), 1):
-        code = line.split("#", 1)[0]
-        for m in FORBIDDEN.finditer(code):
-            if m.group(0) in ("open(", "read_text(", "read_bytes(") and "cuts.json" in code:
-                continue
-            problems.append(f"shrink.py:{line_no}: {m.group(0)}")
+    shrink_src = (ws / "shrink.py").read_text(encoding="utf-8")
+    for p in [ws / "shrink.py", *_local_imports(shrink_src, ws)]:   # shrink.py and the modules it imports
+        for line_no, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+            code = line.split("#", 1)[0]
+            for m in FORBIDDEN.finditer(code):
+                if m.group(0) in ("open(", "read_text(", "read_bytes(") and "cuts.json" in code:
+                    continue
+                problems.append(f"{p.name}:{line_no}: {m.group(0)}")
     for p in [*ws.rglob("*.py"), *ws.rglob("*.sh"), *ws.rglob("*.ps1")]:
         if "tools" in p.relative_to(ws).parts:
             continue
@@ -70,9 +89,15 @@ def audit_static(ws: Path) -> dict:
         w = ws / "tools" / t.name
         if not w.exists() or w.read_bytes() != t.read_bytes():
             problems.append(f"tools/{t.name} differs from the template")
+    allowed = {t.name for t in (TEMPLATE / "tools").iterdir() if t.is_file()} | {"_harness.json"}
+    for p in (ws / "tools").rglob("*"):
+        if p.is_file() and "__pycache__" not in p.parts and p.name not in allowed:
+            problems.append(f"tools/{p.relative_to(ws / 'tools').as_posix()} is not a template file")
     h = _harness(ws)
-    log = Path(h["call_log"])
-    calls = len(log.read_text(encoding="utf-8").splitlines()) if log.exists() else 0
+    if h["file_budget"] != h["budget"] or Path(str(h["file_call_log"])) != Path(h["call_log"]):
+        problems.append("tools/_harness.json budget or call log differs from what make_ws wrote")
+    from tts_shrink.measure_cli import count_calls
+    calls = count_calls(Path(h["call_log"]))
     if calls > h["budget"]:
         problems.append(f"call log has {calls} calls")
     return {"ok": not problems, "problems": problems, "measure_calls": calls}

@@ -62,9 +62,12 @@ def _spk(out_dir: Path) -> None:
     _run(["-m", "tts_shrink.spk", str(out_dir)])
 
 
-def _cap_file(set_name: str, draw: int) -> Path | None:
+def _cap_file(set_name: str, draw: int, required: bool = False) -> Path | None:
     full = SCORES / f"full__{set_name}__none__d{draw}.json"
     if not full.exists():
+        if required:
+            raise RuntimeError(f"score the full model on {set_name} draw {draw} first: a cut model's length cap "
+                               "comes from the full model's durations")
         return None
     caps = caps_from([{"id": k, "audio_s": v} for k, v in json.loads(full.read_text(encoding="utf-8"))["durations"].items()])
     f = OUT / "caps" / f"{set_name}__d{draw}.json"
@@ -79,7 +82,7 @@ def _one(system, set_name, cuts, draw, keep) -> dict:
         return json.loads(f.read_text(encoding="utf-8"))
     sents = _sents(set_name)
     out = CLIPS / system / set_name / cuts_hash(cuts) / f"d{draw}"
-    cap = None if system == "full" else _cap_file(set_name, draw)
+    cap = None if system == "full" else _cap_file(set_name, draw, required=True)
     _gen(system, set_name, cuts, draw, out, cap)
     _spk(out)
     man = json.loads((out / "manifest.json").read_text(encoding="utf-8"))

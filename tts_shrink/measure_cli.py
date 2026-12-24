@@ -13,7 +13,21 @@ N_SAMPLES = 8
 
 
 def _harness(ws: Path) -> dict:
-    return json.loads((ws / "tools" / "_harness.json").read_text(encoding="utf-8"))
+    """The workspace's _harness.json, with budget and call log taken from the harness side (the editor can
+    write to its own folder, so the file's copies of those two are not trusted)."""
+    from tts_shrink import make_ws
+    h = json.loads((ws / "tools" / "_harness.json").read_text(encoding="utf-8"))
+    h.update(budget=make_ws.BUDGET, call_log=str(make_ws.CALLS / f"{ws.name}.jsonl"))
+    return h
+
+
+def count_calls(log: Path) -> int:
+    """Measure calls used: one 'attempt' line is written before each call; result lines don't count.
+    Lines with neither key come from logs written before attempts were logged, one line per call."""
+    if not Path(log).exists():
+        return 0
+    rows = [json.loads(l) for l in Path(log).read_text(encoding="utf-8").splitlines() if l.strip()]
+    return sum(1 for r in rows if not r.get("result"))
 
 
 def _measure(ws: Path, target: str, frac: float | None, h: dict) -> dict:
@@ -54,13 +68,17 @@ def main(argv=None) -> int:
     ws = Path(a.ws).resolve()
     h = _harness(ws)
     log = Path(h["call_log"])
-    used = len(log.read_text(encoding="utf-8").splitlines()) if log.exists() else 0
+    used = count_calls(log)
     if used >= h["budget"]:
         print(f"measure budget used up ({used}/{h['budget']})")
         return 2
     t = time.time()
+    log.parent.mkdir(parents=True, exist_ok=True)
+    with log.open("a", encoding="utf-8") as f:   # counted even if the call dies before it finishes
+        f.write(json.dumps({"t": t, "attempt": True, "target": a.target, "fraction_arg": a.fraction},
+                           ensure_ascii=False) + "\n")
     r = _measure(ws, a.target, a.fraction, h)
-    rec = {"t": t, "sec": round(time.time() - t, 1), "target": a.target, "fraction_arg": a.fraction,
+    rec = {"t": t, "result": True, "sec": round(time.time() - t, 1), "target": a.target, "fraction_arg": a.fraction,
            **{k: r.get(k) for k in ("cer", "spk", "en_rate", "params", "fraction", "n_capped", "hash")}}
     with log.open("a", encoding="utf-8") as f:
         f.write(json.dumps(rec, ensure_ascii=False) + "\n")

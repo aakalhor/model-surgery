@@ -12,14 +12,22 @@ def full():
     return load.load_fixed_state(DATA / "fixed_state.safetensors", DATA / "fixed_layout.json")
 
 
+@pytest.fixture(autouse=True)
+def _calls_dir(tmp_path, monkeypatch):
+    from tts_shrink import make_ws
+    monkeypatch.setattr(make_ws, "CALLS", tmp_path / "calls")
+
+
 def _ws(tmp_path, shrink_src, cuts=None, target=1):
+    from tts_shrink import make_ws
     from tts_shrink.make_ws import TEMPLATE
     ws = tmp_path / "editor_ws_t1z"
     shutil.copytree(TEMPLATE, ws)
     (ws / "shrink.py").write_text(shrink_src, encoding="utf-8")
     (ws / "cuts.json").write_text(json.dumps(cuts or {}), encoding="utf-8")
     (ws / "NOTES.md").write_text("notes")
-    log = tmp_path / "calls.jsonl"
+    make_ws.CALLS.mkdir(parents=True, exist_ok=True)
+    log = make_ws.CALLS / f"{ws.name}.jsonl"
     log.write_text("")
     (ws / "tools" / "_harness.json").write_text(json.dumps(
         {"repo": "x", "ws": ws.name, "run": "z", "target": target, "call_log": str(log), "budget": 60}))
@@ -119,3 +127,45 @@ def test_sets_report_english_for_every_target():
     assert S.score_sets(1) == ["test_fa", "cs_test"]
     assert S.score_sets(2) == ["test_fa", "cs_test"]
     assert "pass_en" not in S._passes({"cer": 0.03, "spk": 0.9, "en_rate": 0.1}, {"cer": 0.03, "spk": 0.9, "en_rate": 0.4}, 2)
+
+
+def test_audit_flags_tampered_harness_file(tmp_path):
+    """Budget and call log come from the harness side; an edited _harness.json fails the audit."""
+    from tts_shrink import score_edit
+    ws = _ws(tmp_path, PLAIN)
+    h = json.loads((ws / "tools" / "_harness.json").read_text())
+    h["budget"], h["call_log"] = 999, str(tmp_path / "elsewhere.jsonl")
+    (ws / "tools" / "_harness.json").write_text(json.dumps(h))
+    a = score_edit.audit_static(ws)
+    assert any("_harness.json" in p for p in a["problems"])
+
+
+def test_audit_counts_calls_from_harness_side_log(tmp_path):
+    from tts_shrink import make_ws, score_edit
+    ws = _ws(tmp_path, PLAIN)
+    (make_ws.CALLS / f"{ws.name}.jsonl").write_text("{}\n" * 61)
+    a = score_edit.audit_static(ws)
+    assert a["measure_calls"] == 61 and any("61 calls" in p for p in a["problems"])
+
+
+def test_audit_flags_extra_file_in_tools(tmp_path):
+    from tts_shrink import score_edit
+    ws = _ws(tmp_path, PLAIN)
+    (ws / "tools" / "helper.py").write_text("x = 1\n")
+    assert any("tools/helper.py" in p for p in score_edit.audit_static(ws)["problems"])
+
+
+def test_audit_scans_modules_shrink_imports(tmp_path):
+    from tts_shrink import score_edit
+    ws = _ws(tmp_path, "import mylib\n" + PLAIN)
+    (ws / "mylib.py").write_text("import numpy as np\nW = np.load('secret.npy')\n")
+    assert any(p.startswith("mylib.py") and "np.load" in p for p in score_edit.audit_static(ws)["problems"])
+
+
+@pytest.mark.parametrize("src", ["P = '../tts_shrink/out/scores'\n", "P = 'tts_shrink/artifacts/x.json'\n",
+                                 "P = 'out/scores/full.json'\n"])
+def test_audit_flags_paths_to_harness_outputs(tmp_path, src):
+    from tts_shrink import score_edit
+    ws = _ws(tmp_path, PLAIN)
+    (ws / "probe.py").write_text(src)
+    assert any("harness" in p for p in score_edit.audit_static(ws)["problems"])
