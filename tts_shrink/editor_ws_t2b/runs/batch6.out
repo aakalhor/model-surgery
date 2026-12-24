@@ -1,0 +1,6 @@
+m29_t01_12: CER 1.30%   speaker similarity 0.899   params 478,018,082   fraction 0.9560   clips stopped at the length cap 0   (call 27/60)
+m30_t23_12: CER 1.86%   speaker similarity 0.885   params 478,018,082   fraction 0.9560   clips stopped at the length cap 0   (call 28/60)
+m31_t45_12: CER 2.84%   speaker similarity 0.899   params 478,018,082   fraction 0.9560   clips stopped at the length cap 0   (call 29/60)
+m32_t67_12: CER 1.76%   speaker similarity 0.913   params 478,018,082   fraction 0.9560   clips stopped at the length cap 0   (call 30/60)
+m33_t89_25: CER 1.62%   speaker similarity 0.904   params 481,163,810   fraction 0.9623   clips stopped at the length cap 0   (call 31/60)
+m34_t1011_25: CER 2.13%   speaker similarity 0.883   params 481,163,810   fraction 0.9623   clips stopped at the length cap 0   (call 32/60)

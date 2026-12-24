@@ -1,0 +1,3 @@
+m51_edge66: CER 2.82%   speaker similarity 0.911   params 331,354,658   fraction 0.6627   clips stopped at the length cap 0   (call 49/60)
+m52_r33: CER 296.99%   speaker similarity 0.225   params 170,002,978   fraction 0.3400   clips stopped at the length cap 0   (call 50/60)
+m53_r25: CER 251.09%   speaker similarity 0.160   params 129,927,714   fraction 0.2598   clips stopped at the length cap 0   (call 51/60)

@@ -1,0 +1,4 @@
+m28_cand75: CER 1.57%   speaker similarity 0.913   params 369,099,298   fraction 0.7381   clips stopped at the length cap 0   (call 23/60)
+m25_phone25: CER 3.36%   speaker similarity 0.908   params 443,419,170   fraction 0.8868   clips stopped at the length cap 0   (call 24/60)
+m26_mimi_drop2345: CER 2.08%   speaker similarity 0.902   params 487,440,930   fraction 0.9748   clips stopped at the length cap 0   (call 25/60)
+m27_temp_early50: CER 1.47%   speaker similarity 0.909   params 474,874,402   fraction 0.9497   clips stopped at the length cap 0   (call 26/60)

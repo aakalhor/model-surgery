@@ -1,0 +1,7 @@
+m18_phone_e90: CER 16.12%   speaker similarity 0.906   params 446,939,682   fraction 0.8938   clips stopped at the length cap 0   (call 16/60)
+m19_temp_late50: CER 2.40%   speaker similarity 0.900   params 474,874,402   fraction 0.9497   clips stopped at the length cap 0   (call 17/60)
+m20_temp_mid50: CER 1.86%   speaker similarity 0.913   params 474,874,402   fraction 0.9497   clips stopped at the length cap 0   (call 18/60)
+m21_trunk75: CER 1.49%   speaker similarity 0.895   params 490,602,018   fraction 0.9811   clips stopped at the length cap 0   (call 19/60)
+m22_dep75: CER 1.69%   speaker similarity 0.894   params 493,746,722   fraction 0.9874   clips stopped at the length cap 0   (call 20/60)
+m24_mimi_keep07: CER 2.01%   speaker similarity 0.867   params 481,143,330   fraction 0.9622   clips stopped at the length cap 0   (call 21/60)
+m23_mimi25: CER 1.67%   speaker similarity 0.898   params 487,457,314   fraction 0.9748   clips stopped at the length cap 0   (call 22/60)

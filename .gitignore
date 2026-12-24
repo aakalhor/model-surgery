@@ -67,3 +67,4 @@ tts_shrink/editor_ws_*/*.npz
 tts_shrink/editor_ws_pytest/
 tts_shrink/bakeoff/files*.json
 tts_shrink/bakeoff/sentences.json
+tts_shrink/editor_ws_*/runs/*.json

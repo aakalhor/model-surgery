@@ -1,0 +1,6 @@
+m04_phone_mlp50: CER 1.79%   speaker similarity 0.912   params 462,293,538   fraction 0.9245   clips stopped at the length cap 0   (call 4/60)
+m05_dep_mlp50: CER 2.01%   speaker similarity 0.868   params 487,455,266   fraction 0.9748   clips stopped at the length cap 0   (call 5/60)
+m06_mimi_mlp50: CER 1.69%   speaker similarity 0.904   params 491,651,618   fraction 0.9832   clips stopped at the length cap 0   (call 6/60)
+m07_trunk_mlp50: CER 1.57%   speaker similarity 0.864   params 481,164,834   fraction 0.9623   clips stopped at the length cap 0   (call 7/60)
+m08_temp_drop369: CER 104.19%   speaker similarity 0.488   params 454,416,930   fraction 0.9088   clips stopped at the length cap 0   (call 8/60)
+m09_phone_drop13: CER 89.27%   speaker similarity 0.855   params 469,623,330   fraction 0.9392   clips stopped at the length cap 0   (call 9/60)

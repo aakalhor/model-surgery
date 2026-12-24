@@ -1,0 +1,5 @@
+m47_tempT3: CER 4.36%   speaker similarity 0.888   params 415,113,762   fraction 0.8302   clips stopped at the length cap 0   (call 41/60)
+m43_dep0_25: CER 1.22%   speaker similarity 0.873   params 490,599,970   fraction 0.9811   clips stopped at the length cap 0   (call 42/60)
+m44_trunk0_25: CER 1.25%   speaker similarity 0.897   params 490,599,970   fraction 0.9811   clips stopped at the length cap 0   (call 43/60)
+m45_trunk1_25: CER 1.49%   speaker similarity 0.874   params 490,599,970   fraction 0.9811   clips stopped at the length cap 0   (call 44/60)
+m46_trunk2_25: CER 1.42%   speaker similarity 0.873   params 490,599,970   fraction 0.9811   clips stopped at the length cap 0   (call 45/60)
