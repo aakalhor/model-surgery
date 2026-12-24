@@ -1,0 +1,51 @@
+e00_base               CER   1.71 sim 0.910 frac 1.0000  v: 
+e01_comp256            CER   1.08 sim 0.911 frac 0.8726  v: 
+e02_temp25             CER  94.83 sim 0.655 frac 0.7735  v: temp.0:0.146 temp.1:0.238 temp.2:0.262 temp.3:0.253 temp.4:0.285 temp.5:0.335 temp.6:0.392 temp.7:0.350 temp.8:0.336 temp.9:0.261 temp.10:0.292 temp.11:0.365
+e03_phone25            CER   7.25 sim 0.908 frac 0.8868  v: phone.0:0.052 phone.1:0.138 phone.2:0.147 phone.3:0.138 phone.4:0.131 phone.5:0.062
+e04_dep25              CER   1.69 sim 0.776 frac 0.9623  v: dep.0:0.385 dep.1:0.239
+e05_trunk25            CER   1.49 sim 0.821 frac 0.9434  v: trunk.0:0.291 trunk.1:0.286 trunk.2:0.299
+e06_mimi25             CER   1.64 sim 0.892 frac 0.9748  v: mimi_tr.0:0.454 mimi_tr.1:0.145 mimi_tr.2:0.136 mimi_tr.3:0.154 mimi_tr.4:0.196 mimi_tr.5:0.213 mimi_tr.6:0.237 mimi_tr.7:0.245
+e07_temp50             CER   3.01 sim 0.898 frac 0.8490  v: temp.0:0.097 temp.1:0.119 temp.2:0.106 temp.3:0.096 temp.4:0.108 temp.5:0.115 temp.6:0.111 temp.7:0.105 temp.8:0.099 temp.9:0.085 temp.10:0.084 temp.11:0.070
+e08_comp128            CER   1.45 sim 0.912 frac 0.8514  v: 
+e09_tempA25            CER   2.13 sim 0.890 frac 0.9245  v: temp.0:0.135 temp.1:0.214 temp.2:0.229 temp.3:0.224
+e10_tempB25            CER   3.92 sim 0.912 frac 0.9245  v: temp.4:0.286 temp.5:0.337 temp.6:0.393 temp.7:0.351
+e11_tempC25            CER   9.53 sim 0.757 frac 0.9245  v: temp.8:0.357 temp.9:0.283 temp.10:0.314 temp.11:0.402
+e12_comp32             CER   1.59 sim 0.910 frac 0.8355  v: 
+e13_phone50            CER   2.30 sim 0.912 frac 0.9245  v: phone.0:0.035 phone.1:0.033 phone.2:0.042 phone.3:0.034 phone.4:0.044 phone.5:0.024
+e14_comp128_rank16     CER   1.27 sim 0.924 frac 0.8356  v: 
+e15_trunk_drop2        CER   2.60 sim 0.885 frac 0.9748  v: 
+e16_mimi_drop01        CER   1.79 sim 0.889 frac 0.9874  v: 
+e17_phone_drop0        CER 157.56 sim 0.239 frac 0.9696  v: 
+e18_temp_drop0         CER 226.52 sim 0.297 frac 0.9696  v: 
+e19_dep60              CER   1.59 sim 0.882 frac 0.9799  v: dep.0:0.087 dep.1:0.103
+e20_trunk50            CER   1.86 sim 0.868 frac 0.9623  v: trunk.0:0.107 trunk.1:0.111 trunk.2:0.095
+e21_tempC70            CER   1.35 sim 0.910 frac 0.9698  v: temp.8:0.037 temp.9:0.039 temp.10:0.034 temp.11:0.022
+e22_comp32_rank4       CER   1.49 sim 0.913 frac 0.8305  v: 
+e23_tempB60            CER   1.54 sim 0.912 frac 0.9597  v: temp.4:0.088 temp.5:0.096 temp.6:0.085 temp.7:0.083
+e24_phone70            CER   1.59 sim 0.912 frac 0.9547  v: phone.0:0.023 phone.1:0.003 phone.2:0.005 phone.3:0.005 phone.4:0.011 phone.5:0.009
+e25_tempA12            CER   5.41 sim 0.844 frac 0.9119  v: temp.0:0.210 temp.1:0.381 temp.2:0.485 temp.3:0.490
+e26_tempq8             CER  14.23 sim 0.783 frac 0.9748  v: 
+e27_mimi25_h4          CER   1.71 sim 0.896 frac 0.9665  v: mimi_tr.0:0.454 mimi_tr.1:0.145 mimi_tr.2:0.136 mimi_tr.3:0.154 mimi_tr.4:0.196 mimi_tr.5:0.213 mimi_tr.6:0.237 mimi_tr.7:0.245
+e28_c75a               CER   1.22 sim 0.917 frac 0.7560  v: temp.0:0.069 temp.1:0.055 temp.2:0.038 temp.3:0.034 temp.8:0.037 temp.9:0.039 temp.10:0.034 temp.11:0.022
+e29_trunk0_40          CER   1.35 sim 0.905 frac 0.9849  v: trunk.0:0.143
+e30_trunk2_40          CER   1.79 sim 0.876 frac 0.9849  v: trunk.2:0.203
+e31_dep0_40            CER   1.37 sim 0.881 frac 0.9849  v: dep.0:0.270
+e32_dep1_40            CER   1.45 sim 0.895 frac 0.9849  v: dep.1:0.132
+e33_c50a               CER  22.31 sim 0.817 frac 0.5088  v: phone.0:0.057 phone.1:0.057 phone.2:0.057 phone.3:0.057 phone.4:0.057 phone.5:0.057 temp.0:0.195 temp.1:0.195 temp.2:0.195 temp.3:0.195 temp.4:0.120 temp.5:0.120 temp.6:0.120 temp.7:0.120 temp.8:0.055 temp.9:0.055 temp.10:0.055 temp.11:0.055 trunk.0:0.250 trunk.1:0.030 trunk.2:0.020 dep.0:0.030 dep.1:0.040 mimi_tr.0:0.200 mimi_tr.1:0.199 mimi_tr.2:0.200 mimi_tr.3:0.200 mimi_tr.4:0.200 mimi_tr.5:0.200 mimi_tr.6:0.200 mimi_tr.7:0.200
+e34_temp_drop5         CER 129.71 sim 0.855 frac 0.9696  v: 
+e35_phone_drop2        CER   3.53 sim 0.910 frac 0.9696  v: 
+e36_x1                 CER   4.82 sim 0.883 frac 0.5706  v: phone.0:0.035 phone.1:0.033 phone.2:0.042 phone.3:0.034 phone.4:0.044 phone.5:0.024 temp.0:0.097 temp.1:0.119 temp.2:0.106 temp.3:0.096 temp.4:0.108 temp.5:0.115 temp.6:0.111 temp.7:0.105 temp.8:0.099 temp.9:0.085 temp.10:0.084 temp.11:0.070 mimi_tr.0:0.454 mimi_tr.1:0.145 mimi_tr.2:0.136 mimi_tr.3:0.154 mimi_tr.4:0.196 mimi_tr.5:0.213 mimi_tr.6:0.237 mimi_tr.7:0.245
+e37_x2                 CER   5.93 sim 0.779 frac 0.5102  v: phone.0:0.035 phone.1:0.033 phone.2:0.042 phone.3:0.034 phone.4:0.044 phone.5:0.024 temp.0:0.097 temp.1:0.119 temp.2:0.106 temp.3:0.096 temp.4:0.108 temp.5:0.115 temp.6:0.111 temp.7:0.105 temp.8:0.099 temp.9:0.085 temp.10:0.084 temp.11:0.070 mimi_tr.0:0.454 mimi_tr.1:0.145 mimi_tr.2:0.136 mimi_tr.3:0.154 mimi_tr.4:0.196 mimi_tr.5:0.213 mimi_tr.6:0.237 mimi_tr.7:0.245 trunk.0:0.257 trunk.1:0.094 trunk.2:0.081 dep.0:0.082 dep.1:0.088
+e38_t1                 CER   4.38 sim 0.884 frac 0.5706  v: phone.0:0.035 phone.1:0.033 phone.2:0.042 phone.3:0.034 phone.4:0.044 phone.5:0.024 temp.0:0.105 temp.1:0.138 temp.2:0.130 temp.3:0.120 temp.4:0.131 temp.5:0.142 temp.6:0.142 temp.7:0.133 temp.8:0.056 temp.9:0.054 temp.10:0.048 temp.11:0.034 mimi_tr.0:0.454 mimi_tr.1:0.145 mimi_tr.2:0.136 mimi_tr.3:0.154 mimi_tr.4:0.196 mimi_tr.5:0.213 mimi_tr.6:0.237 mimi_tr.7:0.245
+e39_t2                 CER   6.56 sim 0.783 frac 0.5098  v: phone.0:0.038 phone.1:0.046 phone.2:0.057 phone.3:0.046 phone.4:0.058 phone.5:0.030 temp.0:0.105 temp.1:0.136 temp.2:0.129 temp.3:0.118 temp.4:0.138 temp.5:0.150 temp.6:0.150 temp.7:0.140 temp.8:0.130 temp.9:0.108 temp.10:0.107 temp.11:0.103 mimi_tr.0:0.565 mimi_tr.1:0.295 mimi_tr.2:0.247 mimi_tr.3:0.352 mimi_tr.4:0.435 mimi_tr.5:0.469 mimi_tr.6:0.460 mimi_tr.7:0.435 trunk.0:0.444 dep.1:0.031
+e40_m1                 CER   6.07 sim 0.823 frac 0.5118  v: phone.0:0.038 phone.1:0.046 phone.2:0.057 phone.3:0.046 phone.4:0.058 phone.5:0.030 temp.0:0.105 temp.1:0.136 temp.2:0.129 temp.3:0.118 temp.4:0.138 temp.5:0.150 temp.6:0.150 temp.7:0.140 temp.8:0.130 temp.9:0.108 temp.10:0.107 temp.11:0.103 mimi_tr.0:0.565 mimi_tr.1:0.295 mimi_tr.2:0.247 mimi_tr.3:0.352 mimi_tr.4:0.435 mimi_tr.5:0.469 mimi_tr.6:0.460 mimi_tr.7:0.435 trunk.0:0.155 trunk.1:0.023 dep.1:0.055
+e41_edge66             CER   3.18 sim 0.904 frac 0.6544  v: phone.0:0.023 phone.1:0.003 phone.2:0.005 phone.3:0.005 phone.4:0.011 phone.5:0.009 temp.0:0.069 temp.1:0.055 temp.2:0.038 temp.3:0.034 temp.4:0.088 temp.5:0.096 temp.6:0.085 temp.7:0.083 temp.8:0.037 temp.9:0.039 temp.10:0.034 temp.11:0.022 trunk.0:0.143
+e42_edge71             CER   1.69 sim 0.912 frac 0.7098  v: phone.0:0.012 phone.1:0.000 phone.2:0.000 phone.3:0.000 phone.4:0.002 phone.5:0.004 temp.0:0.066 temp.1:0.051 temp.2:0.036 temp.3:0.032 temp.4:0.033 temp.5:0.028 temp.6:0.018 temp.7:0.025 temp.8:0.027 temp.9:0.029 temp.10:0.024 temp.11:0.014
+e43_33p                CER 310.68 sim 0.230 frac 0.3387  v: phone.0:0.058 phone.1:0.180 phone.2:0.179 phone.3:0.179 phone.4:0.159 phone.5:0.074 temp.0:0.146 temp.1:0.238 temp.2:0.262 temp.3:0.253 temp.4:0.285 temp.5:0.335 temp.6:0.392 temp.7:0.350 temp.8:0.336 temp.9:0.261 temp.10:0.292 temp.11:0.365 mimi_tr.0:0.565 mimi_tr.1:0.295 mimi_tr.2:0.247 mimi_tr.3:0.352 mimi_tr.4:0.435 mimi_tr.5:0.469 mimi_tr.6:0.460 mimi_tr.7:0.435 trunk.0:0.541 trunk.1:0.355 trunk.2:0.403 dep.0:0.419 dep.1:0.262
+e44_33s                CER 401.25 sim 0.180 frac 0.3397  v: phone.0:0.052 phone.1:0.138 phone.2:0.147 phone.3:0.138 phone.4:0.131 phone.5:0.062 temp.0:0.132 temp.1:0.205 temp.2:0.216 temp.3:0.211 temp.4:0.235 temp.5:0.271 temp.6:0.309 temp.7:0.276 temp.8:0.264 temp.9:0.205 temp.10:0.225 temp.11:0.272 mimi_tr.0:0.629 mimi_tr.1:0.453 mimi_tr.2:0.352 mimi_tr.3:0.596 mimi_tr.4:0.643 mimi_tr.5:0.695 mimi_tr.6:0.673 mimi_tr.7:0.586 trunk.0:0.710 trunk.1:0.689 trunk.2:0.854 dep.0:0.724 dep.1:0.578
+e45_m2                 CER   7.76 sim 0.818 frac 0.5098  v: phone.0:0.045 phone.1:0.083 phone.2:0.093 phone.3:0.084 phone.4:0.086 phone.5:0.044 temp.0:0.097 temp.1:0.119 temp.2:0.106 temp.3:0.096 temp.4:0.108 temp.5:0.115 temp.6:0.111 temp.7:0.105 temp.8:0.099 temp.9:0.085 temp.10:0.084 temp.11:0.070 mimi_tr.0:0.565 mimi_tr.1:0.295 mimi_tr.2:0.247 mimi_tr.3:0.352 mimi_tr.4:0.435 mimi_tr.5:0.469 mimi_tr.6:0.460 mimi_tr.7:0.435 trunk.0:0.212 trunk.1:0.023 dep.1:0.055
+e46_m3                 CER   7.76 sim 0.795 frac 0.5098  v: phone.0:0.033 phone.1:0.023 phone.2:0.030 phone.3:0.023 phone.4:0.033 phone.5:0.020 temp.0:0.116 temp.1:0.157 temp.2:0.157 temp.3:0.148 temp.4:0.167 temp.5:0.187 temp.6:0.195 temp.7:0.181 temp.8:0.162 temp.9:0.137 temp.10:0.142 temp.11:0.147 mimi_tr.0:0.565 mimi_tr.1:0.295 mimi_tr.2:0.247 mimi_tr.3:0.352 mimi_tr.4:0.435 mimi_tr.5:0.469 mimi_tr.6:0.460 mimi_tr.7:0.435 trunk.0:0.212 trunk.1:0.023 dep.1:0.055
+e47_x1_equal           CER   4.31 sim 0.884 frac 0.5706  v: mimi_tr.0:0.454 mimi_tr.1:0.145 mimi_tr.2:0.136 mimi_tr.3:0.154 mimi_tr.4:0.196 mimi_tr.5:0.213 mimi_tr.6:0.237 mimi_tr.7:0.245 phone.0:0.008 phone.1:0.091 phone.2:0.075 phone.3:0.086 phone.4:0.052 phone.5:0.003 temp.0:0.035 temp.1:0.072 temp.2:0.095 temp.3:0.093 temp.4:0.106 temp.5:0.128 temp.6:0.172 temp.7:0.147 temp.8:0.133 temp.9:0.073 temp.10:0.098 temp.11:0.185
+logs/final_0.25.log CER 251.78%   speaker similarity 0.195   params 128,603,682   fraction 0.2572   clips stopped at the length ca
+logs/final_0.5.log CER 6.71%   speaker similarity 0.818   params 254,891,554   fraction 0.5097   clips stopped at the length cap 
+logs/final_0.75.log CER 1.22%   speaker similarity 0.918   params 379,371,042   fraction 0.7587   clips stopped at the length cap 
