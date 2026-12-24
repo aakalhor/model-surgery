@@ -293,7 +293,7 @@ Three speech runs with identical inputs scored 10.6%, 13.6% and 16.0%. The headl
   - The English-words-inside-Farsi target was dropped: even the full model only got 42% of the English words recognized, so that test couldn't separate good from bad. The rate is still reported for every run in `tts_shrink/artifacts/`.
 - **Shrinking, isolation:** editors were isolated by instruction, a measurement budget enforced by our tool, and an audit afterwards (static scan, determinism check, and a tensor-by-tensor comparison against the original). A later review found holes in the first version of that audit (it trusted the workspace's copy of the statistics and didn't scan helper scripts for harness access). We closed them and re-audited all three runs: all pass.
 
-Every decision taken while building the speech experiment, with what it costs if wrong, is in `docs/superpowers/plans/2026-12-18-persian-tts-stage0-1.ledger.md`; for shrinking, `docs/superpowers/plans/2026-12-20-whisper-farsi-shrink.ledger.md` (with the plan and design beside it).
+Every decision taken while building the speech experiment, with what it costs if wrong, is in `docs/superpowers/plans/2026-12-18-persian-tts-stage0-1.ledger.md`; for shrinking Whisper, `docs/superpowers/plans/2026-12-20-whisper-farsi-shrink.ledger.md`; for shrinking the speech generator, `docs/superpowers/plans/2026-12-20-voxtream-farsi-shrink.ledger.md` (each with its plan and design beside it).
 
 ## Reproduce
 
