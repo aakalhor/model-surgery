@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "<python>\lib\runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "<python>\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "<repo>\tts_shrink\measure_cli.py", line 77, in <module>
+    sys.exit(main())
+  File "<repo>\tts_shrink\measure_cli.py", line 62, in main
+    r = _measure(ws, a.target, a.fraction, h)
+  File "<repo>\tts_shrink\measure_cli.py", line 32, in _measure
+    fa = ev.evaluate(system, "practice_fa", cuts)
+  File "<repo>\tts_shrink\eval.py", line 106, in evaluate
+    recs = [_one(system, set_name, cuts, d, keep) for d in draws]
+  File "<repo>\tts_shrink\eval.py", line 106, in <listcomp>
+    recs = [_one(system, set_name, cuts, d, keep) for d in draws]
+  File "<repo>\tts_shrink\eval.py", line 83, in _one
+    _gen(system, set_name, cuts, draw, out, cap)
+  File "<repo>\tts_shrink\eval.py", line 58, in _gen
+    _run(args)
+  File "<repo>\tts_shrink\eval.py", line 47, in _run
+    subprocess.run([str(VENV_PY), *args], cwd=REPO, env=env, check=True)
+  File "<python>\lib\subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['<repo>\\data\\raw\\venv_vox\\Scripts\\python.exe', '-m', 'tts_shrink.vox', 'gen', '--system', 'measure_editor_ws_t2a', '--set', 'practice_fa', '--draw', '0', '--out', '<repo>\\data\\tts_shrink\\clips\\measure_editor_ws_t2a\\practice_fa\\b2136980b56f\\d0', '--cuts', '<repo>\\tts_shrink\\editor_ws_t2a\\r1_comps407.json', '--cap', '<repo>\\tts_shrink\\out\\caps\\practice_fa__d0.json']' returned non-zero exit status 3221225477.

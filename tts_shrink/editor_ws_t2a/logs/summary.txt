@@ -1,0 +1,121 @@
+m02_final075_v1 | CER 1.27% sim 0.897 params 379,852,322 (0.7596) call 1
+m03_final050_v1 | CER 52.39% sim 0.623 params 254,843,426 (0.5097) call 2
+r1_phone | CER 12.59%   speaker similarity 0.907   params 439,321,122   fraction 0.8786   clips stopped at the length cap 0   (call 3/60)
+   - cer 0.139 - cer 0.088 - cer 0.187 - cer 0.246 - cer 0.126 - cer 0.184 - cer 0.044 - cer 0.014 
+r1_temp | CER 4.07%   speaker similarity 0.892   params 410,496,546   fraction 0.8209   clips stopped at the length cap 0   (call 4/60)
+   - cer 0.020 - cer 0.078 - cer 0.000 - cer 0.008 - cer 0.096 - cer 0.000 - cer 0.022 - cer 0.014 
+r1_dep | CER 1.59%   speaker similarity 0.841   params 484,143,650   fraction 0.9682   clips stopped at the length cap 0   (call 5/60)
+   - cer 0.010 - cer 0.010 - cer 0.000 - cer 0.000 - cer 0.007 - cer 0.000 - cer 0.000 - cer 0.014 
+r1_trunk | CER 1.25%   speaker similarity 0.851   params 477,217,314   fraction 0.9544   clips stopped at the length cap 0   (call 6/60)
+   - cer 0.010 - cer 0.020 - cer 0.000 - cer 0.000 - cer 0.015 - cer 0.000 - cer 0.000 - cer 0.014 
+r1_mimi | DISK STILL FULL: 1859227648
+   DISK STILL FULL: 1859227648
+r1_comps407 | DISK STILL FULL: 1725997056
+   DISK STILL FULL: 1725997056
+QUEUE_DONE
+r1_comps407 | 
+   
+r2_comps253 | CER 1.18%   speaker similarity 0.911   params 436,086,306   fraction 0.8721   clips stopped at the length cap 0   (call 7/60)
+   - cer 0.010 - cer 0.000 - cer 0.000 - cer 0.000 - cer 0.007 - cer 0.000 - cer 0.033 - cer 0.014 
+r2_comps128 | CER 1.45%   speaker similarity 0.912   params 425,718,306   fraction 0.8514   clips stopped at the length cap 0   (call 8/60)
+   - cer 0.010 - cer 0.020 - cer 0.000 - cer 0.000 - cer 0.015 - cer 0.000 - cer 0.000 - cer 0.041 
+r2_temp25 | CER 64.24%   speaker similarity 0.766   params 386,802,210   fraction 0.7735   clips stopped at the length cap 0   (call 9/60)
+   - cer 0.337 - cer 6.363 - cer 0.507 - cer 0.123 - cer 4.274 - cer 0.165 - cer 0.198 - cer 0.315 
+r2_phone05 | CER 5.00%   speaker similarity 0.913   params 477,713,954   fraction 0.9554   clips stopped at the length cap 0   (call 10/60)
+   - cer 0.079 - cer 0.000 - cer 0.000 - cer 0.066 - cer 0.044 - cer 0.010 - cer 0.000 - cer 0.027 
+r2_phone14_50 | CER 1.25%   speaker similarity 0.909   params 474,874,402   fraction 0.9497   clips stopped at the length cap 0   (call 11/60)
+   - cer 0.010 - cer 0.000 - cer 0.000 - cer 0.000 - cer 0.007 - cer 0.000 - cer 0.011 - cer 0.014 
+r2_q_temp8 | CER 25.10%   speaker similarity 0.734   params 487,453,218   fraction 0.9748   clips stopped at the length cap 0   (call 12/60)
+   - cer 0.010 - cer 0.069 - cer 0.107 - cer 0.344 - cer 0.067 - cer 0.136 - cer 0.055 - cer 0.110 
+r2_rank32 | CER 1.45%   speaker similarity 0.929   params 458,093,090   fraction 0.9161   clips stopped at the length cap 0   (call 13/60)
+   - cer 0.010 - cer 0.020 - cer 0.000 - cer 0.000 - cer 0.022 - cer 0.000 - cer 0.000 - cer 0.041 
+r2_drop_temp56 | CER 25.08%   speaker similarity 0.836   params 469,623,330   fraction 0.9392   clips stopped at the length cap 0   (call 14/60)
+   - cer 0.228 - cer 0.108 - cer 0.227 - cer 0.189 - cer 0.363 - cer 0.223 - cer 0.297 - cer 0.260 
+r2_drop_temp01 | CER 269.48%   speaker similarity 0.435   params 469,623,330   fraction 0.9392   clips stopped at the length cap 0   (call 15/60)
+   - cer 1.901 - cer 5.657 - cer 1.427 - cer 4.156 - cer 0.733 - cer 0.767 - cer 1.143 - cer 2.205 
+r2_empty_p0_t0 | CER 143.86%   speaker similarity 0.573   params 474,872,354   fraction 0.9497   clips stopped at the length cap 0   (call 16/60)
+   - cer 1.109 - cer 0.647 - cer 0.453 - cer 4.197 - cer 0.526 - cer 0.631 - cer 4.198 - cer 0.630 
+r1_mimi | CER 1.62%   speaker similarity 0.911   params 494,985,762   fraction 0.9899   clips stopped at the length cap 0   (call 17/60)
+   - cer 0.010 - cer 0.049 - cer 0.000 - cer 0.000 - cer 0.007 - cer 0.000 - cer 0.000 - cer 0.041 
+r2_drop_mimi23 | CER 1.76%   speaker similarity 0.911   params 493,738,530   fraction 0.9874   clips stopped at the length cap 0   (call 18/60)
+   - cer 0.010 - cer 0.049 - cer 0.000 - cer 0.000 - cer 0.015 - cer 0.000 - cer 0.000 - cer 0.041 
+r2_drop_trunk1 | CER 1.69%   speaker similarity 0.900   params 487,451,170   fraction 0.9748   clips stopped at the length cap 0   (call 19/60)
+   - cer 0.010 - cer 0.010 - cer 0.000 - cer 0.000 - cer 0.015 - cer 0.000 - cer 0.011 - cer 0.041 
+r2_q_phone4 | CER 4.53%   speaker similarity 0.904   params 493,744,674   fraction 0.9874   clips stopped at the length cap 0   (call 20/60)
+   - cer 0.059 - cer 0.010 - cer 0.160 - cer 0.016 - cer 0.044 - cer 0.000 - cer 0.044 - cer 0.041 
+QUEUE_DONE
+r3_pal_128x16 | CER 1.27%   speaker similarity 0.924   params 417,853,986   fraction 0.8356   clips stopped at the length cap 0   (call 21/60)
+   - cer 0.010 - cer 0.010 - cer 0.000 - cer 0.000 - cer 0.007 - cer 0.000 - cer 0.000 - cer 0.041 
+r3_pal_32x8 | CER 1.71%   speaker similarity 0.915   params 415,461,922   fraction 0.8309   clips stopped at the length cap 0   (call 22/60)
+   - cer 0.010 - cer 0.020 - cer 0.000 - cer 0.000 - cer 0.007 - cer 0.019 - cer 0.000 - cer 0.041 
+r3_drop_trunk12 | CER 2.11%   speaker similarity 0.792   params 474,866,210   fraction 0.9497   clips stopped at the length cap 0   (call 23/60)
+   - cer 0.119 - cer 0.029 - cer 0.000 - cer 0.000 - cer 0.007 - cer 0.000 - cer 0.000 - cer 0.014 
+r3_drop_mimi1234 | CER 1.69%   speaker similarity 0.882   params 487,440,930   fraction 0.9748   clips stopped at the length cap 0   (call 24/60)
+   - cer 0.010 - cer 0.020 - cer 0.000 - cer 0.000 - cer 0.015 - cer 0.000 - cer 0.000 - cer 0.041 
+r3_temp_early33 | CER 2.72%   speaker similarity 0.900   params 449,464,866   fraction 0.8989   clips stopped at the length cap 0   (call 25/60)
+   - cer 0.010 - cer 0.010 - cer 0.000 - cer 0.000 - cer 0.044 - cer 0.039 - cer 0.044 - cer 0.027 
+r3_temp_late33 | CER 9.77%   speaker similarity 0.865   params 449,464,866   fraction 0.8989   clips stopped at the length cap 0   (call 26/60)
+   - cer 0.010 - cer 0.039 - cer 0.040 - cer 0.123 - cer 0.585 - cer 0.000 - cer 0.000 - cer 0.233 
+r3_phone14_25 | CER 1.49%   speaker similarity 0.908   params 462,291,490   fraction 0.9245   clips stopped at the length cap 0   (call 27/60)
+   - cer 0.010 - cer 0.020 - cer 0.000 - cer 0.000 - cer 0.030 - cer 0.019 - cer 0.011 - cer 0.041 
+r3_phone05_25 | CER 1.35%   speaker similarity 0.911   params 481,163,810   fraction 0.9623   clips stopped at the length cap 0   (call 28/60)
+   - cer 0.030 - cer 0.010 - cer 0.000 - cer 0.000 - cer 0.022 - cer 0.000 - cer 0.000 - cer 0.014 
+r3_pal_8x4 | CER 1.35%   speaker similarity 0.912   params 415,150,626   fraction 0.8302   clips stopped at the length cap 0   (call 29/60)
+   - cer 0.010 - cer 0.010 - cer 0.000 - cer 0.000 - cer 0.015 - cer 0.000 - cer 0.000 - cer 0.014 
+r3_drop_mimi1to6 | CER 2.01%   speaker similarity 0.867   params 481,143,330   fraction 0.9622   clips stopped at the length cap 0   (call 30/60)
+   - cer 0.010 - cer 0.010 - cer 0.000 - cer 0.000 - cer 0.030 - cer 0.000 - cer 0.000 - cer 0.041 
+r3_dep75 | CER 1.69%   speaker similarity 0.894   params 493,746,722   fraction 0.9874   clips stopped at the length cap 0   (call 31/60)
+   - cer 0.010 - cer 0.049 - cer 0.000 - cer 0.000 - cer 0.015 - cer 0.000 - cer 0.000 - cer 0.041 
+QUEUE_DONE
+s_C50 | CER 8.62%   speaker similarity 0.836   params 254,166,562   fraction 0.5083   clips stopped at the length cap 0   (call 32/60)
+   - cer 0.059 - cer 0.029 - cer 0.107 - cer 0.049 - cer 0.081 - cer 0.175 - cer 0.187 - cer 0.041 
+s_A75 | CER 1.74%   speaker similarity 0.918   params 376,960,546   fraction 0.7539   clips stopped at the length cap 0   (call 33/60)
+   - cer 0.010 - cer 0.010 - cer 0.000 - cer 0.000 - cer 0.022 - cer 0.000 - cer 0.000 - cer 0.014 
+s_B60 | CER 3.33%   speaker similarity 0.850   params 309,535,266   fraction 0.6190   clips stopped at the length cap 0   (call 34/60)
+   - cer 0.020 - cer 0.020 - cer 0.000 - cer 0.000 - cer 0.022 - cer 0.029 - cer 0.033 - cer 0.014 
+QUEUE_DONE
+s_P | CER 3.28%   speaker similarity 0.911   params 346,258,978   fraction 0.6925   clips stopped at the length cap 0   (call 35/60)
+   - cer 0.079 - cer 0.010 - cer 0.000 - cer 0.000 - cer 0.044 - cer 0.000 - cer 0.011 - cer 0.041 
+s_X1 | CER 6.37%   speaker similarity 0.836   params 283,102,754   fraction 0.5662   clips stopped at the length cap 0   (call 36/60)
+   - cer 0.040 - cer 0.098 - cer 0.000 - cer 0.025 - cer 0.089 - cer 0.019 - cer 0.022 - cer 0.041 
+s_T_early20 | CER 5.49%   speaker similarity 0.838   params 439,640,610   fraction 0.8792   clips stopped at the length cap 0   (call 37/60)
+   - cer 0.040 - cer 0.010 - cer 0.000 - cer 0.000 - cer 0.163 - cer 0.039 - cer 0.363 - cer 0.041 
+QUEUE_DONE
+s_D50 | CER 8.77%   speaker similarity 0.877   params 254,455,330   fraction 0.5089   clips stopped at the length cap 0   (call 38/60)
+   - cer 0.020 - cer 0.039 - cer 0.053 - cer 0.000 - cer 0.281 - cer 0.039 - cer 0.022 - cer 0.014 
+s_E50 | CER 6.05%   speaker similarity 0.806   params 250,425,890   fraction 0.5008   clips stopped at the length cap 0   (call 39/60)
+   - cer 0.099 - cer 0.059 - cer 0.013 - cer 0.025 - cer 0.044 - cer 0.029 - cer 0.099 - cer 0.041 
+QUEUE_DONE
+s_G50 | CER 5.41%   speaker similarity 0.872   params 254,710,306   fraction 0.5094   clips stopped at the length cap 0   (call 40/60)
+   - cer 0.089 - cer 0.039 - cer 0.053 - cer 0.000 - cer 0.022 - cer 0.000 - cer 0.132 - cer 0.014 
+s_H50 | CER 9.60%   speaker similarity 0.876   params 254,455,330   fraction 0.5089   clips stopped at the length cap 0   (call 41/60)
+   - cer 0.069 - cer 0.049 - cer 0.080 - cer 0.033 - cer 0.141 - cer 0.058 - cer 0.055 - cer 0.137 
+s_T_e33_l50 | CER 6.39%   speaker similarity 0.894   params 411,722,274   fraction 0.8234   clips stopped at the length cap 0   (call 42/60)
+   - cer 0.010 - cer 0.000 - cer 0.093 - cer 0.008 - cer 0.037 - cer 0.029 - cer 0.055 - cer 0.027 
+QUEUE_DONE
+s_R33a | CER 351.78%   speaker similarity 0.254   params 169,837,090   fraction 0.3396   clips stopped at the length cap 6   (call 43/60)
+   - cer 2.040 - cer 4.529 - cer 9.640 - cer 0.680 - cer 3.052 - cer 12.010 - cer 7.593 - cer 0.767 
+s_R25a | CER 321.14%   speaker similarity 0.145   params 129,823,266   fraction 0.2596   clips stopped at the length cap 0   (call 44/60)
+   - cer 1.119 - cer 6.196 - cer 0.707 - cer 4.836 - cer 4.948 - cer 0.699 - cer 0.758 - cer 10.260 
+s_K_65 | CER 2.35%   speaker similarity 0.908   params 324,856,354   fraction 0.6497   clips stopped at the length cap 0   (call 45/60)
+   - cer 0.010 - cer 0.029 - cer 0.000 - cer 0.000 - cer 0.007 - cer 0.000 - cer 0.011 - cer 0.041 
+s_K_60 | CER 2.57%   speaker similarity 0.905   params 299,850,274   fraction 0.5997   clips stopped at the length cap 0   (call 46/60)
+   - cer 0.010 - cer 0.010 - cer 0.000 - cer 0.033 - cer 0.015 - cer 0.000 - cer 0.099 - cer 0.041 
+QUEUE_DONE
+s_K_55 | CER 4.80%   speaker similarity 0.894   params 274,859,554   fraction 0.5497   clips stopped at the length cap 0   (call 47/60)
+   - cer 0.020 - cer 0.010 - cer 0.080 - cer 0.000 - cer 0.133 - cer 0.019 - cer 0.143 - cer 0.041 
+s_dropP2 | CER 3.53%   speaker similarity 0.910   params 484,829,730   fraction 0.9696   clips stopped at the length cap 0   (call 48/60)
+   - cer 0.010 - cer 0.059 - cer 0.000 - cer 0.016 - cer 0.015 - cer 0.019 - cer 0.022 - cer 0.014 
+s_R33b | CER 343.77%   speaker similarity 0.139   params 169,866,786   fraction 0.3397   clips stopped at the length cap 5   (call 49/60)
+   - cer 6.693 - cer 6.098 - cer 2.707 - cer 5.475 - cer 0.807 - cer 0.689 - cer 0.791 - cer 1.301 
+QUEUE_DONE
+s_M50 | CER 4.24%   speaker similarity 0.867   params 254,860,834   fraction 0.5097   clips stopped at the length cap 0   (call 50/60)
+   - cer 0.079 - cer 0.049 - cer 0.093 - cer 0.000 - cer 0.015 - cer 0.068 - cer 0.000 - cer 0.041 
+QUEUE_DONE
+final_0.75 | CER 1.98%   speaker similarity 0.916   params 376,960,546   fraction 0.7539   clips stopped at the length cap 0   (call 51/60)
+final_0.65 | CER 2.40%   speaker similarity 0.907   params 324,856,354   fraction 0.6497   clips stopped at the length cap 0   (call 52/60)
+final_0.60 | CER 3.55%   speaker similarity 0.908   params 299,850,274   fraction 0.5997   clips stopped at the length cap 0   (call 53/60)
+final_0.50 | CER 5.12%   speaker similarity 0.867   params 254,860,834   fraction 0.5097   clips stopped at the length cap 0   (call 54/60)
+final_0.33 | CER 423.93%   speaker similarity 0.256   params 169,837,090   fraction 0.3396   clips stopped at the length cap 10   (call 55/60)
+final_0.25 | CER 190.33%   speaker similarity 0.140   params 129,823,266   fraction 0.2596   clips stopped at the length cap 0   (call 56/60)
+FINAL_DONE

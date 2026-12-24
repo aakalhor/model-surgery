@@ -464,6 +464,75 @@
     "n_capped": 0,
     "file_mb": 879.9
    }
+  },
+  "t2_magnitude_0.65": {
+   "method": "magnitude",
+   "fraction_target": 0.65,
+   "params": 323869218,
+   "fraction": 0.6476916338025415,
+   "within_target": true,
+   "test_fa": {
+    "cer": 2.2720922109675166,
+    "cer_per_draw": [
+     2.2720922109675166
+    ],
+    "spk": 0.1879634260137876,
+    "spk_per_draw": [
+     0.1879634260137876
+    ],
+    "params": 323869218,
+    "rtf": 0.13444370633866187,
+    "first_audio_s": 0.09306,
+    "peak_mem_mb": 945.7,
+    "n_capped": 0,
+    "file_mb": 617.7
+   }
+  },
+  "t2_activity_0.65": {
+   "method": "activity",
+   "fraction_target": 0.65,
+   "params": 323869218,
+   "fraction": 0.6476916338025415,
+   "within_target": true,
+   "test_fa": {
+    "cer": 0.48515543136570033,
+    "cer_per_draw": [
+     0.48515543136570033
+    ],
+    "spk": 0.7425573909282684,
+    "spk_per_draw": [
+     0.7425573909282684
+    ],
+    "params": 323869218,
+    "rtf": 0.12979277303163242,
+    "first_audio_s": 0.10719333333333336,
+    "peak_mem_mb": 945.9,
+    "n_capped": 0,
+    "file_mb": 617.7
+   }
+  },
+  "t2_layer_importance_0.65": {
+   "method": "layer_importance",
+   "fraction_target": 0.65,
+   "params": 324522530,
+   "fraction": 0.6489981633927132,
+   "within_target": true,
+   "test_fa": {
+    "cer": 0.5163814180929095,
+    "cer_per_draw": [
+     0.5163814180929095
+    ],
+    "spk": 0.5147993683815002,
+    "spk_per_draw": [
+     0.5147993683815002
+    ],
+    "params": 324522530,
+    "rtf": 0.10422589320015363,
+    "first_audio_s": 0.07328000000000001,
+    "peak_mem_mb": 934.0,
+    "n_capped": 0,
+    "file_mb": 619.0
+   }
   }
  },
  "baselines_t1": {
@@ -974,5 +1043,8 @@
     "file_mb": 883.4
    }
   }
- }
+ },
+ "extra_fractions": [
+  0.65
+ ]
 }
